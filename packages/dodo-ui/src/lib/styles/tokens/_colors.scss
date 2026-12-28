@@ -1,0 +1,372 @@
+@layer tokens {
+  :root,
+  [data-theme='light'] {
+    color-scheme: light;
+
+    /* Palette - Gray (Radix Gray) */
+    --dodo-ui-color-palette-gray-1: #fcfcfc;
+    --dodo-ui-color-palette-gray-2: #f9f9f9;
+    --dodo-ui-color-palette-gray-3: #f0f0f0;
+    --dodo-ui-color-palette-gray-4: #e8e8e8;
+    --dodo-ui-color-palette-gray-5: #e0e0e0;
+    --dodo-ui-color-palette-gray-6: #d9d9d9;
+    --dodo-ui-color-palette-gray-7: #cecece;
+    --dodo-ui-color-palette-gray-8: #bbbbbb;
+    --dodo-ui-color-palette-gray-9: #8d8d8d;
+    --dodo-ui-color-palette-gray-10: #838383;
+    --dodo-ui-color-palette-gray-11: #646464;
+    --dodo-ui-color-palette-gray-12: #202020;
+
+    /* Palette - Primary (Blue) */
+    --dodo-ui-color-palette-primary-1: #fbfdff;
+    --dodo-ui-color-palette-primary-2: #f4faff;
+    --dodo-ui-color-palette-primary-3: #e6f4fe;
+    --dodo-ui-color-palette-primary-4: #d5efff;
+    --dodo-ui-color-palette-primary-5: #c2e5ff;
+    --dodo-ui-color-palette-primary-6: #acd8fc;
+    --dodo-ui-color-palette-primary-7: #8ec8f6;
+    --dodo-ui-color-palette-primary-8: #5eb1ef;
+    --dodo-ui-color-palette-primary-9: #0090ff;
+    --dodo-ui-color-palette-primary-10: #0588f0;
+    --dodo-ui-color-palette-primary-11: #0d74ce;
+    --dodo-ui-color-palette-primary-12: #113264;
+
+    /* Palette - Success (Green) */
+    --dodo-ui-color-palette-success-1: #fbfefc;
+    --dodo-ui-color-palette-success-2: #f4fbf6;
+    --dodo-ui-color-palette-success-3: #e6f6eb;
+    --dodo-ui-color-palette-success-4: #d6f1df;
+    --dodo-ui-color-palette-success-5: #c4e8d1;
+    --dodo-ui-color-palette-success-6: #adddc0;
+    --dodo-ui-color-palette-success-7: #8eceaa;
+    --dodo-ui-color-palette-success-8: #5bb98b;
+    --dodo-ui-color-palette-success-9: #30a46c;
+    --dodo-ui-color-palette-success-10: #2b9a66;
+    --dodo-ui-color-palette-success-11: #218358;
+    --dodo-ui-color-palette-success-12: #193b2d;
+
+    /* Palette - Warning (Amber) */
+    --dodo-ui-color-palette-warning-1: #fefdfb;
+    --dodo-ui-color-palette-warning-2: #fefbe9;
+    --dodo-ui-color-palette-warning-3: #fff7c2;
+    --dodo-ui-color-palette-warning-4: #ffee9c;
+    --dodo-ui-color-palette-warning-5: #fbe577;
+    --dodo-ui-color-palette-warning-6: #f3d673;
+    --dodo-ui-color-palette-warning-7: #e9c162;
+    --dodo-ui-color-palette-warning-8: #e2a336;
+    --dodo-ui-color-palette-warning-9: #ffc53d;
+    --dodo-ui-color-palette-warning-10: #ffba18;
+    --dodo-ui-color-palette-warning-11: #ab6400;
+    --dodo-ui-color-palette-warning-12: #4f3422;
+
+    /* Palette - Danger (Red) */
+    --dodo-ui-color-palette-danger-1: #fffcfc;
+    --dodo-ui-color-palette-danger-2: #fff7f7;
+    --dodo-ui-color-palette-danger-3: #feebec;
+    --dodo-ui-color-palette-danger-4: #ffdbdc;
+    --dodo-ui-color-palette-danger-5: #ffcdce;
+    --dodo-ui-color-palette-danger-6: #fdbdbe;
+    --dodo-ui-color-palette-danger-7: #f4a9aa;
+    --dodo-ui-color-palette-danger-8: #eb8e90;
+    --dodo-ui-color-palette-danger-9: #e5484d;
+    --dodo-ui-color-palette-danger-10: #dc3e42;
+    --dodo-ui-color-palette-danger-11: #ce2c31;
+    --dodo-ui-color-palette-danger-12: #641723;
+
+    /* Palette - Info (Sky) */
+    --dodo-ui-color-palette-info-1: #f9feff;
+    --dodo-ui-color-palette-info-2: #f1fafd;
+    --dodo-ui-color-palette-info-3: #e1f6fd;
+    --dodo-ui-color-palette-info-4: #d1f0fa;
+    --dodo-ui-color-palette-info-5: #bee7f5;
+    --dodo-ui-color-palette-info-6: #a9daed;
+    --dodo-ui-color-palette-info-7: #8dcae3;
+    --dodo-ui-color-palette-info-8: #60b3d7;
+    --dodo-ui-color-palette-info-9: #7ce2fe;
+    --dodo-ui-color-palette-info-10: #74daf8;
+    --dodo-ui-color-palette-info-11: #00749e;
+    --dodo-ui-color-palette-info-12: #1d3e56;
+
+    /* Semantic - base */
+    --dodo-ui-color-bg: #ffffff;
+    --dodo-ui-color-bg-subtle: var(--dodo-ui-color-palette-gray-2);
+    --dodo-ui-color-surface: #ffffff;
+    --dodo-ui-color-surface-raised: #ffffff;
+    --dodo-ui-color-border: var(--dodo-ui-color-palette-gray-6);
+    --dodo-ui-color-border-subtle: var(--dodo-ui-color-palette-gray-4);
+    --dodo-ui-color-text: var(--dodo-ui-color-palette-gray-12);
+    --dodo-ui-color-text-muted: var(--dodo-ui-color-palette-gray-11);
+    --dodo-ui-color-text-inverse: #ffffff;
+    --dodo-ui-color-focus-ring: var(--dodo-ui-color-palette-primary-8);
+
+    /* Semantic - neutral */
+    --dodo-ui-color-neutral-solid: var(--dodo-ui-color-palette-gray-9);
+    --dodo-ui-color-neutral-solid-hover: var(--dodo-ui-color-palette-gray-10);
+    --dodo-ui-color-neutral-solid-active: var(--dodo-ui-color-palette-gray-11);
+    --dodo-ui-color-neutral-solid-fg: #ffffff;
+    --dodo-ui-color-neutral-soft: var(--dodo-ui-color-palette-gray-3);
+    --dodo-ui-color-neutral-soft-hover: var(--dodo-ui-color-palette-gray-4);
+    --dodo-ui-color-neutral-soft-active: var(--dodo-ui-color-palette-gray-5);
+    --dodo-ui-color-neutral-soft-fg: var(--dodo-ui-color-palette-gray-12);
+    --dodo-ui-color-neutral-border: var(--dodo-ui-color-palette-gray-7);
+    --dodo-ui-color-neutral-border-strong: var(--dodo-ui-color-palette-gray-8);
+
+    /* Semantic - primary */
+    --dodo-ui-color-primary-solid: var(--dodo-ui-color-palette-primary-9);
+    --dodo-ui-color-primary-solid-hover: var(--dodo-ui-color-palette-primary-10);
+    --dodo-ui-color-primary-solid-active: var(--dodo-ui-color-palette-primary-11);
+    --dodo-ui-color-primary-solid-fg: #ffffff;
+    --dodo-ui-color-primary-soft: var(--dodo-ui-color-palette-primary-3);
+    --dodo-ui-color-primary-soft-hover: var(--dodo-ui-color-palette-primary-4);
+    --dodo-ui-color-primary-soft-active: var(--dodo-ui-color-palette-primary-5);
+    --dodo-ui-color-primary-soft-fg: var(--dodo-ui-color-palette-primary-11);
+    --dodo-ui-color-primary-border: var(--dodo-ui-color-palette-primary-7);
+    --dodo-ui-color-primary-border-strong: var(--dodo-ui-color-palette-primary-8);
+
+    /* Semantic - success */
+    --dodo-ui-color-success-solid: var(--dodo-ui-color-palette-success-9);
+    --dodo-ui-color-success-solid-hover: var(--dodo-ui-color-palette-success-10);
+    --dodo-ui-color-success-solid-active: var(--dodo-ui-color-palette-success-11);
+    --dodo-ui-color-success-solid-fg: #ffffff;
+    --dodo-ui-color-success-soft: var(--dodo-ui-color-palette-success-3);
+    --dodo-ui-color-success-soft-hover: var(--dodo-ui-color-palette-success-4);
+    --dodo-ui-color-success-soft-active: var(--dodo-ui-color-palette-success-5);
+    --dodo-ui-color-success-soft-fg: var(--dodo-ui-color-palette-success-11);
+    --dodo-ui-color-success-border: var(--dodo-ui-color-palette-success-7);
+    --dodo-ui-color-success-border-strong: var(--dodo-ui-color-palette-success-8);
+
+    /* Semantic - warning */
+    --dodo-ui-color-warning-solid: var(--dodo-ui-color-palette-warning-9);
+    --dodo-ui-color-warning-solid-hover: var(--dodo-ui-color-palette-warning-10);
+    --dodo-ui-color-warning-solid-active: #f5ae00;
+    --dodo-ui-color-warning-solid-fg: #21201c;
+    --dodo-ui-color-warning-soft: var(--dodo-ui-color-palette-warning-3);
+    --dodo-ui-color-warning-soft-hover: var(--dodo-ui-color-palette-warning-4);
+    --dodo-ui-color-warning-soft-active: var(--dodo-ui-color-palette-warning-5);
+    --dodo-ui-color-warning-soft-fg: var(--dodo-ui-color-palette-warning-11);
+    --dodo-ui-color-warning-border: var(--dodo-ui-color-palette-warning-7);
+    --dodo-ui-color-warning-border-strong: var(--dodo-ui-color-palette-warning-8);
+
+    /* Semantic - danger */
+    --dodo-ui-color-danger-solid: var(--dodo-ui-color-palette-danger-9);
+    --dodo-ui-color-danger-solid-hover: var(--dodo-ui-color-palette-danger-10);
+    --dodo-ui-color-danger-solid-active: var(--dodo-ui-color-palette-danger-11);
+    --dodo-ui-color-danger-solid-fg: #ffffff;
+    --dodo-ui-color-danger-soft: var(--dodo-ui-color-palette-danger-3);
+    --dodo-ui-color-danger-soft-hover: var(--dodo-ui-color-palette-danger-4);
+    --dodo-ui-color-danger-soft-active: var(--dodo-ui-color-palette-danger-5);
+    --dodo-ui-color-danger-soft-fg: var(--dodo-ui-color-palette-danger-11);
+    --dodo-ui-color-danger-border: var(--dodo-ui-color-palette-danger-7);
+    --dodo-ui-color-danger-border-strong: var(--dodo-ui-color-palette-danger-8);
+
+    /* Semantic - info */
+    --dodo-ui-color-info-solid: var(--dodo-ui-color-palette-info-9);
+    --dodo-ui-color-info-solid-hover: var(--dodo-ui-color-palette-info-10);
+    --dodo-ui-color-info-solid-active: #5fd4f4;
+    --dodo-ui-color-info-solid-fg: #1d3e56;
+    --dodo-ui-color-info-soft: var(--dodo-ui-color-palette-info-3);
+    --dodo-ui-color-info-soft-hover: var(--dodo-ui-color-palette-info-4);
+    --dodo-ui-color-info-soft-active: var(--dodo-ui-color-palette-info-5);
+    --dodo-ui-color-info-soft-fg: var(--dodo-ui-color-palette-info-11);
+    --dodo-ui-color-info-border: var(--dodo-ui-color-palette-info-7);
+    --dodo-ui-color-info-border-strong: var(--dodo-ui-color-palette-info-8);
+
+    /* Shadows (light) */
+    --dodo-ui-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
+    --dodo-ui-shadow-md: 0 2px 8px rgb(0 0 0 / 0.12), 0 1px 2px rgb(0 0 0 / 0.06);
+    --dodo-ui-shadow-lg: 0 8px 24px rgb(0 0 0 / 0.16), 0 2px 6px rgb(0 0 0 / 0.08);
+    --dodo-ui-shadow-xl: 0 16px 40px rgb(0 0 0 / 0.2), 0 4px 10px rgb(0 0 0 / 0.1);
+    --dodo-ui-shadow-2xl: 0 24px 56px rgb(0 0 0 / 0.24), 0 8px 16px rgb(0 0 0 / 0.12);
+
+    --dodo-ui-highlight-subtle: inset 0 1px 0 rgb(255 255 255 / 0.18);
+    --dodo-ui-highlight-strong:
+      inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 -1px 0 rgb(0 0 0 / 0.12);
+
+    --dodo-ui-color-overlay-backdrop: rgb(0 0 0 / 0.5);
+  }
+
+  [data-theme='dark'] {
+    color-scheme: dark;
+
+    /* Palette - Gray (Radix Gray dark) */
+    --dodo-ui-color-palette-gray-1: #111111;
+    --dodo-ui-color-palette-gray-2: #191919;
+    --dodo-ui-color-palette-gray-3: #222222;
+    --dodo-ui-color-palette-gray-4: #2a2a2a;
+    --dodo-ui-color-palette-gray-5: #313131;
+    --dodo-ui-color-palette-gray-6: #3a3a3a;
+    --dodo-ui-color-palette-gray-7: #484848;
+    --dodo-ui-color-palette-gray-8: #606060;
+    --dodo-ui-color-palette-gray-9: #6e6e6e;
+    --dodo-ui-color-palette-gray-10: #7b7b7b;
+    --dodo-ui-color-palette-gray-11: #b4b4b4;
+    --dodo-ui-color-palette-gray-12: #eeeeee;
+
+    /* Palette - Primary (Blue dark) */
+    --dodo-ui-color-palette-primary-1: #0d1520;
+    --dodo-ui-color-palette-primary-2: #111927;
+    --dodo-ui-color-palette-primary-3: #0d2847;
+    --dodo-ui-color-palette-primary-4: #003362;
+    --dodo-ui-color-palette-primary-5: #004074;
+    --dodo-ui-color-palette-primary-6: #104d87;
+    --dodo-ui-color-palette-primary-7: #205d9e;
+    --dodo-ui-color-palette-primary-8: #2870bd;
+    --dodo-ui-color-palette-primary-9: #0090ff;
+    --dodo-ui-color-palette-primary-10: #3b9eff;
+    --dodo-ui-color-palette-primary-11: #70b8ff;
+    --dodo-ui-color-palette-primary-12: #c2e6ff;
+
+    /* Palette - Success (Green dark) */
+    --dodo-ui-color-palette-success-1: #0e1512;
+    --dodo-ui-color-palette-success-2: #121b17;
+    --dodo-ui-color-palette-success-3: #132d21;
+    --dodo-ui-color-palette-success-4: #113b29;
+    --dodo-ui-color-palette-success-5: #174933;
+    --dodo-ui-color-palette-success-6: #20573e;
+    --dodo-ui-color-palette-success-7: #28684a;
+    --dodo-ui-color-palette-success-8: #2f7c57;
+    --dodo-ui-color-palette-success-9: #30a46c;
+    --dodo-ui-color-palette-success-10: #33b074;
+    --dodo-ui-color-palette-success-11: #3dd68c;
+    --dodo-ui-color-palette-success-12: #b1f1cb;
+
+    /* Palette - Warning (Amber dark) */
+    --dodo-ui-color-palette-warning-1: #16120c;
+    --dodo-ui-color-palette-warning-2: #1d180f;
+    --dodo-ui-color-palette-warning-3: #302008;
+    --dodo-ui-color-palette-warning-4: #3f2700;
+    --dodo-ui-color-palette-warning-5: #4d3000;
+    --dodo-ui-color-palette-warning-6: #5c3d05;
+    --dodo-ui-color-palette-warning-7: #714f19;
+    --dodo-ui-color-palette-warning-8: #8f6424;
+    --dodo-ui-color-palette-warning-9: #ffc53d;
+    --dodo-ui-color-palette-warning-10: #ffd60a;
+    --dodo-ui-color-palette-warning-11: #ffca16;
+    --dodo-ui-color-palette-warning-12: #ffe7b3;
+
+    /* Palette - Danger (Red dark) */
+    --dodo-ui-color-palette-danger-1: #191111;
+    --dodo-ui-color-palette-danger-2: #201314;
+    --dodo-ui-color-palette-danger-3: #3b1219;
+    --dodo-ui-color-palette-danger-4: #500f1c;
+    --dodo-ui-color-palette-danger-5: #611623;
+    --dodo-ui-color-palette-danger-6: #72232d;
+    --dodo-ui-color-palette-danger-7: #8c333a;
+    --dodo-ui-color-palette-danger-8: #b54548;
+    --dodo-ui-color-palette-danger-9: #e5484d;
+    --dodo-ui-color-palette-danger-10: #ec5d5e;
+    --dodo-ui-color-palette-danger-11: #ff9592;
+    --dodo-ui-color-palette-danger-12: #ffd1d9;
+
+    /* Palette - Info (Sky dark) */
+    --dodo-ui-color-palette-info-1: #0d141f;
+    --dodo-ui-color-palette-info-2: #111a27;
+    --dodo-ui-color-palette-info-3: #112840;
+    --dodo-ui-color-palette-info-4: #113555;
+    --dodo-ui-color-palette-info-5: #154467;
+    --dodo-ui-color-palette-info-6: #1b537b;
+    --dodo-ui-color-palette-info-7: #1f6692;
+    --dodo-ui-color-palette-info-8: #197cae;
+    --dodo-ui-color-palette-info-9: #7ce2fe;
+    --dodo-ui-color-palette-info-10: #a8eeff;
+    --dodo-ui-color-palette-info-11: #75c7f0;
+    --dodo-ui-color-palette-info-12: #c2f3ff;
+
+    /* Semantic - base */
+    --dodo-ui-color-bg: #111111;
+    --dodo-ui-color-bg-subtle: var(--dodo-ui-color-palette-gray-2);
+    --dodo-ui-color-surface: var(--dodo-ui-color-palette-gray-2);
+    --dodo-ui-color-surface-raised: var(--dodo-ui-color-palette-gray-3);
+    --dodo-ui-color-border: var(--dodo-ui-color-palette-gray-6);
+    --dodo-ui-color-border-subtle: var(--dodo-ui-color-palette-gray-4);
+    --dodo-ui-color-text: var(--dodo-ui-color-palette-gray-12);
+    --dodo-ui-color-text-muted: var(--dodo-ui-color-palette-gray-11);
+    --dodo-ui-color-text-inverse: #111111;
+    --dodo-ui-color-focus-ring: var(--dodo-ui-color-palette-primary-8);
+
+    /* Semantic - neutral */
+    --dodo-ui-color-neutral-solid: var(--dodo-ui-color-palette-gray-9);
+    --dodo-ui-color-neutral-solid-hover: var(--dodo-ui-color-palette-gray-10);
+    --dodo-ui-color-neutral-solid-active: var(--dodo-ui-color-palette-gray-11);
+    --dodo-ui-color-neutral-solid-fg: #111111;
+    --dodo-ui-color-neutral-soft: var(--dodo-ui-color-palette-gray-3);
+    --dodo-ui-color-neutral-soft-hover: var(--dodo-ui-color-palette-gray-4);
+    --dodo-ui-color-neutral-soft-active: var(--dodo-ui-color-palette-gray-5);
+    --dodo-ui-color-neutral-soft-fg: var(--dodo-ui-color-palette-gray-12);
+    --dodo-ui-color-neutral-border: var(--dodo-ui-color-palette-gray-7);
+    --dodo-ui-color-neutral-border-strong: var(--dodo-ui-color-palette-gray-8);
+
+    /* Semantic - primary */
+    --dodo-ui-color-primary-solid: var(--dodo-ui-color-palette-primary-9);
+    --dodo-ui-color-primary-solid-hover: var(--dodo-ui-color-palette-primary-10);
+    --dodo-ui-color-primary-solid-active: #2f8fff;
+    --dodo-ui-color-primary-solid-fg: #ffffff;
+    --dodo-ui-color-primary-soft: var(--dodo-ui-color-palette-primary-3);
+    --dodo-ui-color-primary-soft-hover: var(--dodo-ui-color-palette-primary-4);
+    --dodo-ui-color-primary-soft-active: var(--dodo-ui-color-palette-primary-5);
+    --dodo-ui-color-primary-soft-fg: var(--dodo-ui-color-palette-primary-11);
+    --dodo-ui-color-primary-border: var(--dodo-ui-color-palette-primary-7);
+    --dodo-ui-color-primary-border-strong: var(--dodo-ui-color-palette-primary-8);
+
+    /* Semantic - success */
+    --dodo-ui-color-success-solid: var(--dodo-ui-color-palette-success-9);
+    --dodo-ui-color-success-solid-hover: var(--dodo-ui-color-palette-success-10);
+    --dodo-ui-color-success-solid-active: #2ea36a;
+    --dodo-ui-color-success-solid-fg: #ffffff;
+    --dodo-ui-color-success-soft: var(--dodo-ui-color-palette-success-3);
+    --dodo-ui-color-success-soft-hover: var(--dodo-ui-color-palette-success-4);
+    --dodo-ui-color-success-soft-active: var(--dodo-ui-color-palette-success-5);
+    --dodo-ui-color-success-soft-fg: var(--dodo-ui-color-palette-success-11);
+    --dodo-ui-color-success-border: var(--dodo-ui-color-palette-success-7);
+    --dodo-ui-color-success-border-strong: var(--dodo-ui-color-palette-success-8);
+
+    /* Semantic - warning */
+    --dodo-ui-color-warning-solid: var(--dodo-ui-color-palette-warning-9);
+    --dodo-ui-color-warning-solid-hover: var(--dodo-ui-color-palette-warning-10);
+    --dodo-ui-color-warning-solid-active: #f5b800;
+    --dodo-ui-color-warning-solid-fg: #2a1f00;
+    --dodo-ui-color-warning-soft: var(--dodo-ui-color-palette-warning-3);
+    --dodo-ui-color-warning-soft-hover: var(--dodo-ui-color-palette-warning-4);
+    --dodo-ui-color-warning-soft-active: var(--dodo-ui-color-palette-warning-5);
+    --dodo-ui-color-warning-soft-fg: var(--dodo-ui-color-palette-warning-11);
+    --dodo-ui-color-warning-border: var(--dodo-ui-color-palette-warning-7);
+    --dodo-ui-color-warning-border-strong: var(--dodo-ui-color-palette-warning-8);
+
+    /* Semantic - danger */
+    --dodo-ui-color-danger-solid: var(--dodo-ui-color-palette-danger-9);
+    --dodo-ui-color-danger-solid-hover: var(--dodo-ui-color-palette-danger-10);
+    --dodo-ui-color-danger-solid-active: #d63d42;
+    --dodo-ui-color-danger-solid-fg: #ffffff;
+    --dodo-ui-color-danger-soft: var(--dodo-ui-color-palette-danger-3);
+    --dodo-ui-color-danger-soft-hover: var(--dodo-ui-color-palette-danger-4);
+    --dodo-ui-color-danger-soft-active: var(--dodo-ui-color-palette-danger-5);
+    --dodo-ui-color-danger-soft-fg: var(--dodo-ui-color-palette-danger-11);
+    --dodo-ui-color-danger-border: var(--dodo-ui-color-palette-danger-7);
+    --dodo-ui-color-danger-border-strong: var(--dodo-ui-color-palette-danger-8);
+
+    /* Semantic - info */
+    --dodo-ui-color-info-solid: var(--dodo-ui-color-palette-info-9);
+    --dodo-ui-color-info-solid-hover: var(--dodo-ui-color-palette-info-10);
+    --dodo-ui-color-info-solid-active: #66d8f7;
+    --dodo-ui-color-info-solid-fg: #082636;
+    --dodo-ui-color-info-soft: var(--dodo-ui-color-palette-info-3);
+    --dodo-ui-color-info-soft-hover: var(--dodo-ui-color-palette-info-4);
+    --dodo-ui-color-info-soft-active: var(--dodo-ui-color-palette-info-5);
+    --dodo-ui-color-info-soft-fg: var(--dodo-ui-color-palette-info-11);
+    --dodo-ui-color-info-border: var(--dodo-ui-color-palette-info-7);
+    --dodo-ui-color-info-border-strong: var(--dodo-ui-color-palette-info-8);
+
+    /* Shadows (dark) */
+    --dodo-ui-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+    --dodo-ui-shadow-md: 0 2px 8px rgb(0 0 0 / 0.45), 0 1px 2px rgb(0 0 0 / 0.3);
+    --dodo-ui-shadow-lg: 0 8px 24px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.35);
+    --dodo-ui-shadow-xl: 0 16px 40px rgb(0 0 0 / 0.6), 0 4px 10px rgb(0 0 0 / 0.4);
+    --dodo-ui-shadow-2xl: 0 24px 56px rgb(0 0 0 / 0.68), 0 8px 16px rgb(0 0 0 / 0.45);
+
+    --dodo-ui-highlight-subtle: inset 0 1px 0 rgb(255 255 255 / 0.12);
+    --dodo-ui-highlight-strong:
+      inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 -1px 0 rgb(0 0 0 / 0.35);
+
+    --dodo-ui-color-overlay-backdrop: rgb(0 0 0 / 0.7);
+  }
+}

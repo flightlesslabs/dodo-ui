@@ -2,4 +2,12 @@
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
+
+# Build outputs
+dist
+build
+storybook-static
+.svelte-kit
 .netlify
+coverage
+node_modules

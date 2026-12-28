@@ -1,0 +1,23 @@
+{
+  "name": "dodo-ui-workspace",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "dev": "pnpm --filter @flightlesslabs/dodo-ui storybook",
+    "build": "pnpm -r build",
+    "build:packages": "pnpm --filter @flightlesslabs/* build",
+    "check": "pnpm -r check",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "storybook": "pnpm --filter @flightlesslabs/dodo-ui storybook",
+    "build-storybook": "pnpm --filter @flightlesslabs/dodo-ui build-storybook",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build:packages && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.7"
+  }
+}

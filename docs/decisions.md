@@ -34,8 +34,12 @@ Confirmed decisions for Dodo UI v2. Update this file when a decision is made or 
 - **Token contract**: namespaced CSS variables `--dodo-ui-*` with sensible defaults in `src/lib/styles/tokens.scss`.
 - **Token value references**: may copy/adapt established values from Tailwind / Open Props / Radix as reference. Do not install these systems.
 - **Color direction**: Radix Colors as reference/base mapping.
+- **Color architecture**: semantic tokens for components + Radix scale as palette layer underneath.
+- **Color token naming**: `--dodo-ui-color-*` (includes `color` segment).
+- **Neutral gray**: Radix `Gray` scale.
 - **Dark mode mechanism**: `data-theme="light" | "dark"` on provider wrapper + `color-scheme`. Nestable/local overrides supported.
 - **Color customization v1**: CSS variables as primary contract + provider escape hatch (typed override object mapping to CSS vars). No Vite plugin now.
+- **Locked initial defaults**: focus ring (`2px` width, `2px` offset, solid, primary-derived color), disabled opacity `0.5`, radius (`0/0.25rem/0.5rem/0.75rem/9999px`), border widths (`1px/2px/3px`), control heights (`2rem/2.5rem/3rem`), icon sizes (`1rem/1.25rem/1.5rem`), overlay backdrop black-alpha, semantic color role minimum set. (All tunable during implementation.)
 - **Spacing (locked)**: rem-based fixed scale (`4px = 0.25rem` base). Primitives `--dodo-ui-space-*` (`0, 0-5, 1, 1-5, 2, 2-5, 3, 4, 5, 6, 8, 10, 12, 16`). Components consume semantic/control tokens mapped to the scale. No inline spacing calc chains in components (`calc()` only for local layout math). Density (`comfortable/compact`) remaps semantic/component spacing tokens via scope, not global multiplication. Borders stay px.
 - **Typography (locked direction)**: user chooses font (static or variable); Dodo UI bundles no fonts. Font slots: `--dodo-ui-font-primary` (UI/body), `--dodo-ui-font-secondary` (headings/expressive, defaults to primary), `--dodo-ui-font-mono` (code) with system-safe fallback stacks. Rem font-size scale, semantic weight tokens (400/500/600/700 defaults, tunable), line-height/letter-spacing primitives, small semantic text roles as needed. Variable-font friendly: standard CSS properties first (`font-weight`/`font-stretch`/`font-style`/`font-optical-sizing`), no required `font-variation-settings`, no custom-axis core tokens.
 - **Shadow/elevation (locked, simple)**: theme-aware outer shadow scale `none/sm/md/lg/xl/2xl` (simple 2-layer key+ambient). Inner highlight separate: `none/subtle/strong` (composable). Dark mode elevation = shadow + surface bg lift + subtle edge/highlight/border (not shadow alone). Light mode = shadow-led. Components expose subsets (Button: `none/sm/md/lg`; overlays default `lg/xl`).
@@ -62,6 +66,7 @@ Confirmed decisions for Dodo UI v2. Update this file when a decision is made or 
 - **Role overrides**: `DodoProvider` accepts partial `iconRoles` override/merge.
 - **Icon sub-roles/styles**: `iconStyle` naming. Default `iconStyle`: `"line"`. `line` required + fallback; other styles (`solid`, `duotone`, `color`) optional per role.
 - **Default icon set**: Phosphor (`ph:`) (confirmed).
+- **Icon delivery**: bundle/download internal role icon data so core components work offline (no runtime API dependency for built-in roles). Install `@iconify/svelte` as a regular dependency (not peer) for public `Icon name="..."` support; internal role icons remain bundled locally.
 - **Custom icons**: any Iconify set via `name`; any custom SVG/component via `children` snippet or direct slot content.
 - **Color**: inherit/currentColor by default for v1 (no `color` prop yet).
 

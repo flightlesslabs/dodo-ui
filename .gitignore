@@ -1,0 +1,25 @@
+node_modules
+dist
+build
+storybook-static
+.svelte-kit
+
+# Output
+*.log
+.DS_Store
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Test
+coverage
+
+# OS
+Thumbs.db

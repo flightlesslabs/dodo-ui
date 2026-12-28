@@ -128,9 +128,58 @@ Rules:
   - Wrapper component? (e.g. `Icon` component) with token-driven `size`/`color`.
   - How Button consumes icons (prefix/suffix slots accept any snippet vs an `icon` prop).
 
+## Locked initial defaults (foundation)
+
+These are sensible starting defaults (tunable during implementation).
+
+### Focus ring
+- `--dodo-ui-focus-ring-color`: semantic focus color (primary-derived)
+- `--dodo-ui-focus-ring-width`: `2px`
+- `--dodo-ui-focus-ring-offset`: `2px`
+- `--dodo-ui-focus-ring-style`: `solid`
+- Always use `:focus-visible` (not `:focus`).
+
+### Disabled
+- `--dodo-ui-opacity-disabled`: `0.5`
+- Disabled controls use `cursor: not-allowed` and suppress hover/active visual changes.
+
+### Radius
+- `none`: `0`
+- `sm`: `0.25rem` (4px)
+- `md`: `0.5rem` (8px)
+- `lg`: `0.75rem` (12px)
+- `full`: `9999px`
+
+### Border widths
+- `thin`: `1px`
+- `md`: `2px`
+- `thick`: `3px`
+
+### Control heights (initial)
+- `sm`: `2rem` (32px)
+- `md`: `2.5rem` (40px)
+- `lg`: `3rem` (48px)
+- Min hit target target: >= 40px where practical (md/lg satisfy by default).
+
+### Icon sizes (initial)
+- `sm`: `1rem` (16px)
+- `md`: `1.25rem` (20px)
+- `lg`: `1.5rem` (24px)
+- `inherit`: `1em` / current font size
+
+### Overlay/backdrop
+- `--dodo-ui-overlay-backdrop`: black alpha token (initial e.g. `rgb(0 0 0 / 0.5)`, tuned per theme)
+
+### Semantic color roles (minimum set)
+- Palette layer: Radix scales (Gray + chosen accent/status scales).
+- Semantic layer (component-facing): `bg`, `bg-subtle`, `surface`, `surface-raised`, `border`, `border-subtle`, `text`, `text-muted`, `text-inverse`, `focus-ring`, plus per-intent roles (`primary/success/warning/danger/info/neutral`) with `solid`, `solid-hover`, `solid-active`, `solid-fg` (on-color), `soft`, `soft-hover`, `soft-active`, `soft-fg`, `border`, `border-strong`.
+
 ## Open design questions
 
-- Semantic token naming convention (e.g. `--dodo-ui-color-primary-...` vs `--dodo-ui-primary-...`).
-- How to expose Radix scales while keeping a stable semantic API.
-- Dark mode mechanism: class/data attribute on provider (`.dodo-theme--dark` / `[data-theme="dark"]`) and CSS variable overrides. (Decision: `data-theme` confirmed; confirm root `:root/html` behavior during scaffold.)
+- Exact Radix scale -> semantic role mapping table (step-by-step).
+- Root theme application behavior for portals (`:root/html` vs wrapper-only) — confirm during scaffold.
 - Which tokens are public/stable vs internal.
+
+## Naming decision
+
+- Color tokens use the `color` segment: `--dodo-ui-color-*` (e.g. `--dodo-ui-color-primary-solid`).

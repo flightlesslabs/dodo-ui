@@ -1,0 +1,46 @@
+@layer components {
+  .dodo-ui-Icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    flex-shrink: 0;
+    color: currentColor;
+    vertical-align: middle;
+  }
+
+  .dodo-ui-Icon.size--sm {
+    font-size: var(--dodo-ui-icon-size-sm);
+  }
+
+  .dodo-ui-Icon.size--md {
+    font-size: var(--dodo-ui-icon-size-md);
+  }
+
+  .dodo-ui-Icon.size--lg {
+    font-size: var(--dodo-ui-icon-size-lg);
+  }
+
+  .dodo-ui-Icon.size--inherit {
+    font-size: var(--dodo-ui-icon-size-inherit);
+  }
+
+  .dodo-ui-Icon.spin {
+    animation: dodo-ui-icon-spin 1s linear infinite;
+  }
+
+  @keyframes dodo-ui-icon-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dodo-ui-Icon.spin {
+      animation-duration: 0s;
+    }
+  }
+}
