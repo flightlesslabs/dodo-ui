@@ -9,7 +9,7 @@ Confirmed decisions for Dodo UI v2. Update this file when a decision is made or 
 - **Structure**: Monorepo structure now (future packages like data grid possible). Core package: `packages/dodo-ui`.
 - **Docs**: Storybook-only documentation. Deploy to GitHub Pages at `https://flightlesslabs.github.io/dodo-ui/*` (base path required). No separate docs app. Homepage update later.
 - **Storybook quality rule**: every public component must have full prop documentation in Storybook (all props documented) and plenty of meaningful examples/stories (variants, states, sizes, real use cases, edge cases). No useless/filler examples. Agent writes this documentation.
-- **Changesets**: Use Changesets. Agent writes every changeset `.md` for every change and handles versioning flow. User will not write changesets by hand.
+- **Changesets (rule)**: Use Changesets. For **every change**, the agent must add a changeset `.md` entry (no hand-written changesets by user). Agent also handles versioning flow when requested.
 
 ## Tech / tooling
 
