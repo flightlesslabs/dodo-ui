@@ -33,6 +33,7 @@ Core interactive button component. Intentionally "over-engineered" in the first 
 - **Default type**: `type="button"` when rendering as button (avoid accidental form submits).
 - **Motion**: transitions use motion tokens and respect `prefers-reduced-motion`.
 - **Text color**: no hardcoded white; use contrast/on-color tokens.
+- **Spacing (prefix/suffix)**: the gap between button content (label) and a prefix/suffix icon must be <= the gap between that icon and the button's outer edge (left/right padding). The icon should feel attached to the content, not centered in the padding.
 
 ## Border behavior (confirmed)
 

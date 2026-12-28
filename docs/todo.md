@@ -17,7 +17,7 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[?]` blocked/needs de
 
 - [ ] Final DodoProvider token override prop shape (CSS-var escape hatch details; recommended simple `tokens` record + normal `style/class`).
 - [ ] Portal/overlay strategy for future Modal/Toast (use store/context + apply `data-theme` on portal root; confirm root `:root` behavior during scaffold).
-- [ ] Exact token naming/taxonomy and Radix scale mapping.
+- [ ] Exact token naming/taxonomy and Radix scale mapping (spacing scale locked; color/semantic naming still open).
 - [ ] Final global store action names/API shape (keep small/explicit).
 
 ## Backlog

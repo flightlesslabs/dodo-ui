@@ -36,7 +36,11 @@ Confirmed decisions for Dodo UI v2. Update this file when a decision is made or 
 - **Color direction**: Radix Colors as reference/base mapping.
 - **Dark mode mechanism**: `data-theme="light" | "dark"` on provider wrapper + `color-scheme`. Nestable/local overrides supported.
 - **Color customization v1**: CSS variables as primary contract + provider escape hatch (typed override object mapping to CSS vars). No Vite plugin now.
-- **Shadow/elevation**: theme-aware shadow tokens. `highlight` (inner reflection) is separate from outer `shadow`. Dark mode uses tuned shadows/edge definition; surface elevation may lighten bg in dark mode (token-driven).
+- **Spacing (locked)**: rem-based fixed scale (`4px = 0.25rem` base). Primitives `--dodo-ui-space-*` (`0, 0-5, 1, 1-5, 2, 2-5, 3, 4, 5, 6, 8, 10, 12, 16`). Components consume semantic/control tokens mapped to the scale. No inline spacing calc chains in components (`calc()` only for local layout math). Density (`comfortable/compact`) remaps semantic/component spacing tokens via scope, not global multiplication. Borders stay px.
+- **Typography (locked direction)**: user chooses font (static or variable); Dodo UI bundles no fonts. Font slots: `--dodo-ui-font-primary` (UI/body), `--dodo-ui-font-secondary` (headings/expressive, defaults to primary), `--dodo-ui-font-mono` (code) with system-safe fallback stacks. Rem font-size scale, semantic weight tokens (400/500/600/700 defaults, tunable), line-height/letter-spacing primitives, small semantic text roles as needed. Variable-font friendly: standard CSS properties first (`font-weight`/`font-stretch`/`font-style`/`font-optical-sizing`), no required `font-variation-settings`, no custom-axis core tokens.
+- **Shadow/elevation (locked, simple)**: theme-aware outer shadow scale `none/sm/md/lg/xl/2xl` (simple 2-layer key+ambient). Inner highlight separate: `none/subtle/strong` (composable). Dark mode elevation = shadow + surface bg lift + subtle edge/highlight/border (not shadow alone). Light mode = shadow-led. Components expose subsets (Button: `none/sm/md/lg`; overlays default `lg/xl`).
+- **Motion (locked)**: tokens for duration (`fast 120ms / normal 180ms / slow 240ms`) and easing (`standard / in-out / emphasized` sparingly). Subtle functional motion; shadow transitions 120-180ms between nearby levels. `prefers-reduced-motion` required. Prefer `opacity/transform`; `box-shadow` ok for small surfaces.
+- **Z-index (locked, simple)**: semantic token scale (`hide/base/raised/dropdown/overlay/modal/toast/tooltip` = -1/0/10/1000/1100/1200/1300/1400). Components use tokens only; z-index separate from shadow.
 
 ## Provider (DodoProvider)
 
@@ -77,6 +81,7 @@ Confirmed decisions for Dodo UI v2. Update this file when a decision is made or 
 - **borderWidth**: `thin | md | thick` (default `thin`).
 - **Border behavior**: `solid` uses contrast/on-solid border token when bordered; other variants use role/neutral tinted border tokens. `borderTone` controls strength.
 - **Content**: `children`, `prefix`, `suffix` snippets.
+- **Spacing (prefix/suffix)**: gap between label and prefix/suffix icon <= gap between that icon and the button outer edge (icon stays visually attached to content, not floating in padding).
 - **Behavior**: `loading`, `disabled`, `fullWidth`, `href` (link mode), default `type="button"`, focus ring always on `:focus-visible`, motion tokens + reduced-motion support.
 - **Loading visual**: when `loading=true`, show role-based `spinner` icon in prefix (or loading indicator) + keep label visible + `aria-busy` + block interaction.
 - **Icon-only**: no `iconOnly` prop on Button; separate `IconButton` later. Prefix/suffix supported.
