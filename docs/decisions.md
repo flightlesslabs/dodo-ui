@@ -1,4 +1,4 @@
-# Decisions
+﻿# Decisions
 
 Confirmed decisions for Dodo UI v2. Update this file when a decision is made or changed.
 
@@ -27,7 +27,7 @@ Confirmed decisions for Dodo UI v2. Update this file when a decision is made or 
 - `src/lib/index.ts` is the only barrel (explicit named exports only).
 - Shared code promoted out of component folders goes to appropriate `src/lib/` folder by responsibility (`utils/`, `types/`, `styles/`, `stores/`, `config/` as needed).
 - Stores: reactive state only, small explicit API (state + actions), no ad-hoc mutation. State changes go through explicit actions/logic.
-- Global scope is one (root provider). Local/nested providers are context-only.
+- Global scope is explicit (`<DodoProvider global>`). Local/nested providers are context-only.
 
 ## Design tokens
 
@@ -38,7 +38,8 @@ Confirmed decisions for Dodo UI v2. Update this file when a decision is made or 
 - **Color token naming**: `--dodo-ui-color-*` (includes `color` segment).
 - **Neutral gray**: Radix `Gray` scale.
 - **Dark mode mechanism**: `data-theme="light" | "dark"` on provider wrapper + `color-scheme`. Nestable/local overrides supported.
-- **Color customization v1**: CSS variables as primary contract + provider escape hatch (typed override object mapping to CSS vars). No Vite plugin now.
+- **Color customization v1**: CSS variables as primary contract + provider escape hatch (typed override object mapping to CSS vars). No Vite plugin (not planned as primary path; global/local customization stays CSS-var + DodoProvider based).
+- **Overrides API (v1)**: `DodoProvider` accepts `overrides={{ colors, radius, font, tokens }}`. `colors` accepts role scales (12-step, array/object, or `{light,dark}`) mapped to palette + semantic `--dodo-ui-color-*` vars; `radius`/`font` map to friendly tokens; `overrides.tokens` (and top-level `tokens`) remain raw escape hatches. Merge: generated overrides < manual tokens.
 - **Locked initial defaults**: focus ring (`2px` width, `2px` offset, solid, primary-derived color), disabled opacity `0.5`, radius (`0/0.25rem/0.5rem/0.75rem/9999px`), border widths (`1px/2px/3px`), control heights (`2rem/2.5rem/3rem`), icon sizes (`1rem/1.25rem/1.5rem`), overlay backdrop black-alpha, semantic color role minimum set. (All tunable during implementation.)
 - **Spacing (locked)**: rem-based fixed scale (`4px = 0.25rem` base). Primitives `--dodo-ui-space-*` (`0, 0-5, 1, 1-5, 2, 2-5, 3, 4, 5, 6, 8, 10, 12, 16`). Components consume semantic/control tokens mapped to the scale. No inline spacing calc chains in components (`calc()` only for local layout math). Density (`comfortable/compact`) remaps semantic/component spacing tokens via scope, not global multiplication. Borders stay px.
 - **Typography (locked direction)**: user chooses font (static or variable); Dodo UI bundles no fonts. Font slots: `--dodo-ui-font-primary` (UI/body), `--dodo-ui-font-secondary` (headings/expressive, defaults to primary), `--dodo-ui-font-mono` (code) with system-safe fallback stacks. Rem font-size scale, semantic weight tokens (400/500/600/700 defaults, tunable), line-height/letter-spacing primitives, small semantic text roles as needed. Variable-font friendly: standard CSS properties first (`font-weight`/`font-stretch`/`font-style`/`font-optical-sizing`), no required `font-variation-settings`, no custom-axis core tokens.
@@ -51,12 +52,14 @@ Confirmed decisions for Dodo UI v2. Update this file when a decision is made or 
 - **Name**: `DodoProvider`.
 - **Category**: `Layout`.
 - **Purpose**: multi-purpose provider (global root + local nested scope).
-- **Theme**: `'light' | 'dark' | 'auto'` only. Default `'auto'`. Controlled + `defaultTheme` supported (+ bindable `theme` ergonomics in Svelte 5). Expose `theme` and `resolvedTheme`.
+- **Theme**: `'light' | 'dark' | 'auto'` only. Default `'auto'`. Controlled + `defaultTheme` supported. `theme` is Svelte 5 bindable and `onThemeChange` callback is available. Expose `theme` and `resolvedTheme` via context/store.
 - **Density**: `'comfortable' | 'compact'` (default `'comfortable'`), global default + local override.
-- **Nesting**: nearest provider wins for context. Local provider does not overwrite global store.
-- **Global store**: export `dodoTheme` (rune-based global store) usable in `.svelte.ts` (small explicit API). Root provider syncs global store; local providers affect context only.
+- **Global/local scope**: `global?: boolean` (default `false`). Only a global provider syncs `dodoTheme` and may apply theme/density to `document.documentElement`. Local providers provide context only (no store/root DOM side effects). Nested `global` inside an existing provider is treated as local.
+- **Nesting/inheritance**: nearest provider wins. Local providers inherit parent `theme/density/iconStyle` when not explicitly overridden; `iconRoles` merge over parent/defaults.
+- **Global store**: export `dodoTheme` (rune-based global store) usable in `.svelte.ts` (small explicit API). Global uncontrolled provider uses store as source of truth for mode; global provider mirrors state to store. `setResolvedTheme` kept as explicit root-sync action.
+- **Context actions**: context exposes `isGlobal` and `setTheme(next)` (nearest-scope action).
 - **Wrapper**: provider renders a DOM wrapper (`div`, `display: contents` by default) to scope CSS vars/theme/density.
-- **Portals/overlays (future)**: modals/toasts may render outside provider wrapper; they should use `dodoTheme`/context to read theme/options and apply `data-theme` + token scope on their portal root. Root provider may also apply global theme to `:root`/`html` (implementation detail to confirm during scaffold).
+- **Portals/overlays (future)**: root/global provider can apply theme/density to `document.documentElement` (`applyThemeToRoot`, default true for global). Portaled overlays should still apply `data-theme` on their portal root using `dodoTheme`/context (needed for nested-scope portals).
 
 ## Icon system
 
@@ -97,3 +100,4 @@ Confirmed decisions for Dodo UI v2. Update this file when a decision is made or 
 - Share tokens + SCSS mixins + TS types (when reused by 2+ components).
 - Do not use global un-anchored utility classes (conflicts with hashira selector anchoring rule).
 - Reuse same visual prop names/types/mixins for future `IconButton` etc.
+

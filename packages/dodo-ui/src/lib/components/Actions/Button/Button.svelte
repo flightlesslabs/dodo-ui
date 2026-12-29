@@ -1,0 +1,120 @@
+﻿<script lang="ts" module>
+  export type {
+    ButtonBorderColor,
+    ButtonBorderStyle,
+    ButtonBorderTone,
+    ButtonBorderWidth,
+    ButtonColor,
+    ButtonHighlight,
+    ButtonProps,
+    ButtonRadius,
+    ButtonShadow,
+    ButtonSize,
+    ButtonVariant,
+  } from './types.js';
+</script>
+
+<script lang="ts">
+  import { Button as BitsButton } from 'bits-ui';
+  import './Button.scss';
+  import Icon from '../../Media/Icon/Icon.svelte';
+  import { cn } from '../../../utils/cn/cn.js';
+  import type { ButtonProps } from './types.js';
+
+  let {
+    children,
+    prefix,
+    suffix,
+    variant = 'solid',
+    color = 'primary',
+    size = 'md',
+    radius = 'md',
+    shadow = 'none',
+    highlight = 'none',
+    border = false,
+    borderTone = 'soft',
+    borderStyle = 'solid',
+    borderWidth = 'thin',
+    borderColor = 'role',
+    loading = false,
+    fullWidth = false,
+    disabled = false,
+    type = 'button',
+    href,
+    class: className = '',
+    ref = $bindable(null),
+    ...restProps
+  }: ButtonProps = $props();
+
+  const isDisabled = $derived(disabled || loading);
+  const forwardedProps = $derived(restProps as unknown as Record<string, unknown>);
+
+  const classes = $derived(
+    cn(
+      'dodo-ui-Button',
+      `variant--${variant}`,
+      `color--${color}`,
+      `size--${size}`,
+      `radius--${radius}`,
+      `shadow--${shadow}`,
+      `highlight--${highlight}`,
+      `border-tone--${borderTone}`,
+      `border-style--${borderStyle}`,
+      `border-width--${borderWidth}`,
+      `border-color--${borderColor}`,
+      border && 'has-border',
+      loading && 'is-loading',
+      fullWidth && 'full-width',
+      className,
+    ),
+  );
+</script>
+
+{#if href}
+  <BitsButton.Root
+    bind:ref
+    class={classes}
+    href={isDisabled ? undefined : href}
+    aria-busy={loading || undefined}
+    aria-disabled={isDisabled || undefined}
+    data-loading={loading || undefined}
+    tabindex={isDisabled ? -1 : undefined}
+    {...forwardedProps}
+  >
+    {#if loading}
+      <span class="dodo-ui-Button__spinner" aria-hidden="true">
+        <Icon role="spinner" spin />
+      </span>
+    {/if}
+    {#if prefix}
+      <span class="dodo-ui-Button__prefix">{@render prefix()}</span>
+    {/if}
+    <span class="dodo-ui-Button__label">{@render children?.()}</span>
+    {#if suffix}
+      <span class="dodo-ui-Button__suffix">{@render suffix()}</span>
+    {/if}
+  </BitsButton.Root>
+{:else}
+  <BitsButton.Root
+    bind:ref
+    class={classes}
+    {type}
+    disabled={isDisabled}
+    aria-busy={loading || undefined}
+    data-loading={loading || undefined}
+    {...forwardedProps}
+  >
+    {#if loading}
+      <span class="dodo-ui-Button__spinner" aria-hidden="true">
+        <Icon role="spinner" spin />
+      </span>
+    {/if}
+    {#if prefix}
+      <span class="dodo-ui-Button__prefix">{@render prefix()}</span>
+    {/if}
+    <span class="dodo-ui-Button__label">{@render children?.()}</span>
+    {#if suffix}
+      <span class="dodo-ui-Button__suffix">{@render suffix()}</span>
+    {/if}
+  </BitsButton.Root>
+{/if}

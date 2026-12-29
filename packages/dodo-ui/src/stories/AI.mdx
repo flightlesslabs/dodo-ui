@@ -1,0 +1,97 @@
+﻿import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="AI / Reference" />
+
+# Dodo UI — AI Reference
+
+Compact reference for AI/tools generating code with Dodo UI.
+
+> Source of truth in repo: `docs/ai/component-manifest.json` (keep in sync with types/docs).
+
+## Package
+
+- Package: `@flightlesslabs/dodo-ui`
+- Framework: Svelte 5
+- Styling: SCSS + design tokens (`--dodo-ui-*`)
+- Theming: `DodoProvider` (scope/global), `DodoPreview` (local preview frame)
+- Primary color: Radix Indigo
+
+## Install / Import
+
+```bash
+pnpm add @flightlesslabs/dodo-ui
+```
+
+```svelte
+<script>
+  import { DodoProvider, DodoPreview, Button, Link, Icon } from '@flightlesslabs/dodo-ui';
+</script>
+```
+
+## App setup
+
+```svelte
+<script>
+  import { DodoProvider } from '@flightlesslabs/dodo-ui';
+  let { children } = $props();
+</script>
+
+<DodoProvider global theme="light">
+  {@render children()}
+</DodoProvider>
+```
+
+## DodoProvider (key props)
+
+- `global`: boolean (default `false`)
+- `theme`: `light | dark | auto` (bindable)
+- `defaultTheme`: `light | dark | auto`
+- `density`: `comfortable | compact`
+- `overrides`: friendly token overrides
+- `tokens`: raw `--dodo-ui-*` overrides
+
+## Button
+
+```svelte
+<Button variant="solid" color="primary">Save</Button>
+<Button variant="soft" color="primary" border borderColor="neutral">Neutral border</Button>
+<Button loading>Loading</Button>
+<Button href="https://example.com">Open link</Button>
+<Button>
+  {#snippet prefix()}<Icon name="ph:paper-plane-right" />{/snippet}
+  Send
+</Button>
+```
+
+Main props: `variant`, `color`, `size`, `radius`, `shadow`, `highlight`, `border`, `borderTone`, `borderStyle`, `borderWidth`, `borderColor`, `loading`, `fullWidth`, `disabled`, `href`, `prefix`, `suffix`.
+
+## Link
+
+```svelte
+<Link href="https://example.com" underline="always">Link</Link>
+<Link onclick={() => doSomething()}>Action</Link>
+```
+
+Main props: `color`, `underline`, `size`, `external`, `loading`, `disabled`, `href`, `prefix`, `suffix`.
+
+## DodoPreview
+
+```svelte
+<DodoPreview theme="dark">
+  <Button color="primary">Button</Button>
+</DodoPreview>
+```
+
+## Do / Don't
+
+Do:
+
+- Use Dodo components and `--dodo-ui-*` tokens.
+- Use `DodoProvider` at app root for global theme control.
+- Use `Icon` (`name="ph:..."` or `role="..."`).
+
+Don't:
+
+- Don't use Bits UI types directly.
+- Don't hardcode random colors/spacing when tokens exist.
+- Don't wrap every story with provider when global preview/root provider exists.

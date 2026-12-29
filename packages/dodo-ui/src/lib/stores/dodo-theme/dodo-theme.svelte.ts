@@ -36,16 +36,16 @@ function createDodoThemeStore(): DodoThemeStore {
       return iconStyle;
     },
     setTheme(next: DodoThemeMode): void {
-      theme = next;
+      if (theme !== next) theme = next;
     },
     setResolvedTheme(next: DodoResolvedTheme): void {
-      resolvedTheme = next;
+      if (resolvedTheme !== next) resolvedTheme = next;
     },
     setDensity(next: DodoDensity): void {
-      density = next;
+      if (density !== next) density = next;
     },
     setIconStyle(next: DodoIconStyle): void {
-      iconStyle = next;
+      if (iconStyle !== next) iconStyle = next;
     },
   };
 }

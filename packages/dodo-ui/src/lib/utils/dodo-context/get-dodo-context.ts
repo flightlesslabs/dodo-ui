@@ -1,4 +1,5 @@
 import { getContext } from 'svelte';
+import type { IconRoleMap } from '../../config/icon-roles/icon-roles.js';
 import type {
   DodoDensity,
   DodoIconStyle,
@@ -11,6 +12,10 @@ export interface DodoContext {
   readonly resolvedTheme: DodoResolvedTheme;
   readonly density: DodoDensity;
   readonly iconStyle: DodoIconStyle;
+  readonly iconRoles: IconRoleMap;
+  readonly isGlobal: boolean;
+  /** Set theme mode on the nearest provider scope. */
+  setTheme: (next: DodoThemeMode) => void;
 }
 
 export const DODO_CONTEXT_KEY = Symbol('dodo-ui.context');

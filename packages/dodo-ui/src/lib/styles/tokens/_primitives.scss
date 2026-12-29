@@ -62,11 +62,6 @@
     --dodo-ui-border-width-md: 2px;
     --dodo-ui-border-width-thick: 3px;
 
-    /* Control heights */
-    --dodo-ui-control-height-sm: 2rem;
-    --dodo-ui-control-height-md: 2.5rem;
-    --dodo-ui-control-height-lg: 3rem;
-
     /* Icon sizes */
     --dodo-ui-icon-size-sm: 1rem;
     --dodo-ui-icon-size-md: 1.25rem;
@@ -99,5 +94,31 @@
     --dodo-ui-z-modal: 1200;
     --dodo-ui-z-toast: 1300;
     --dodo-ui-z-tooltip: 1400;
+  }
+
+  /* Density-scoped semantic/control tokens (locked: density remaps semantic tokens) */
+  :root,
+  [data-density='comfortable'] {
+    --dodo-ui-control-height-sm: 2rem;
+    --dodo-ui-control-height-md: 2.5rem;
+    --dodo-ui-control-height-lg: 3rem;
+    --dodo-ui-control-px-sm: var(--dodo-ui-space-2);
+    --dodo-ui-control-px-md: var(--dodo-ui-space-4);
+    --dodo-ui-control-px-lg: var(--dodo-ui-space-5);
+    --dodo-ui-control-gap-sm: var(--dodo-ui-space-1);
+    --dodo-ui-control-gap-md: var(--dodo-ui-space-2);
+    --dodo-ui-control-gap-lg: var(--dodo-ui-space-2-5);
+  }
+
+  [data-density='compact'] {
+    --dodo-ui-control-height-sm: 1.75rem;
+    --dodo-ui-control-height-md: 2rem;
+    --dodo-ui-control-height-lg: 2.25rem;
+    --dodo-ui-control-px-sm: var(--dodo-ui-space-1-5);
+    --dodo-ui-control-px-md: var(--dodo-ui-space-3);
+    --dodo-ui-control-px-lg: var(--dodo-ui-space-4);
+    --dodo-ui-control-gap-sm: var(--dodo-ui-space-0-5);
+    --dodo-ui-control-gap-md: var(--dodo-ui-space-1-5);
+    --dodo-ui-control-gap-lg: var(--dodo-ui-space-2);
   }
 }

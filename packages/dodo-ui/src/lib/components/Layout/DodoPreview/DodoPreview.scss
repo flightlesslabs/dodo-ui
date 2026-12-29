@@ -1,0 +1,33 @@
+﻿@layer components {
+  .dodo-ui-DodoPreview {
+    background: var(--dodo-ui-color-bg);
+    color: var(--dodo-ui-color-text);
+    border-radius: var(--dodo-ui-radius-lg);
+    min-width: 0;
+  }
+
+  .dodo-ui-DodoPreview.has-border {
+    border: 1px solid var(--dodo-ui-color-border-subtle);
+  }
+
+  .dodo-ui-DodoPreview.padding--sm {
+    padding: var(--dodo-ui-space-4);
+  }
+  .dodo-ui-DodoPreview.padding--md {
+    padding: var(--dodo-ui-space-6);
+  }
+  .dodo-ui-DodoPreview.padding--lg {
+    padding: var(--dodo-ui-space-8);
+  }
+
+  .dodo-ui-DodoPreview__label {
+    margin-bottom: var(--dodo-ui-space-3);
+    font-size: var(--dodo-ui-font-size-1);
+    line-height: var(--dodo-ui-line-height-2);
+    color: var(--dodo-ui-color-text-muted);
+  }
+
+  .dodo-ui-DodoPreview__content {
+    min-width: 0;
+  }
+}

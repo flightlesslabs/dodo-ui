@@ -1,0 +1,49 @@
+﻿import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Docs / Introduction" />
+
+# Dodo UI
+
+Dodo UI is a Svelte 5 component library focused on clean, token-driven design.
+
+## What you get
+
+- **Svelte 5 components** with a simple API
+- **Design tokens** (`--dodo-ui-*`) for colors, spacing, radius, shadows, and motion
+- **Theming** with `DodoProvider` (light / dark / auto)
+- **Composable building blocks** like Button, Link, Icon, and preview helpers
+
+## Quick start
+
+```svelte
+<script>
+  import { DodoProvider, Button } from '@flightlesslabs/dodo-ui';
+  let { children } = $props();
+</script>
+
+<DodoProvider global theme="light">
+  {@render children()}
+  <Button color="primary">Hello Dodo</Button>
+</DodoProvider>
+```
+
+## Principles
+
+- **Consistent**: components follow the same visual and prop patterns.
+- **Token-driven**: styling comes from Dodo tokens, not random values.
+- **Accessible by default**: focus states, disabled/loading states, semantic behavior.
+- **Flexible**: customize with props, tokens, and `DodoProvider` overrides.
+
+## Dark previews
+
+Use `DodoPreview` when you want to show a dark-themed example inside a light page.
+
+```svelte
+<script>
+  import { DodoPreview, Button } from '@flightlesslabs/dodo-ui';
+</script>
+
+<DodoPreview theme="dark">
+  <Button color="primary">Dark preview</Button>
+</DodoPreview>
+```

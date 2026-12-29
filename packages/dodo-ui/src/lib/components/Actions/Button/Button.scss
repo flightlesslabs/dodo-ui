@@ -1,0 +1,314 @@
+﻿@layer components {
+  .dodo-ui-Button {
+    /* defaults / tokens */
+    --_btn-height: var(--dodo-ui-control-height-md);
+    --_btn-px: var(--dodo-ui-control-px-md);
+    --_btn-gap: var(--dodo-ui-control-gap-md);
+    --_btn-font-size: var(--dodo-ui-font-size-2);
+    --_btn-radius: var(--dodo-ui-radius-md);
+    --_btn-shadow: none;
+    --_btn-highlight: none;
+    --_btn-bg: transparent;
+    --_btn-bg-hover: transparent;
+    --_btn-bg-active: transparent;
+    --_btn-fg: var(--dodo-ui-color-text);
+    --_btn-border-color: transparent;
+    --_btn-border-width: var(--dodo-ui-border-width-thin);
+    --_btn-border-style: solid;
+
+    appearance: none;
+    border: 0;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--_btn-gap);
+    min-height: var(--_btn-height);
+    padding-inline: var(--_btn-px);
+    padding-block: var(--dodo-ui-space-1);
+    border-radius: var(--_btn-radius);
+    background: var(--_btn-bg);
+    color: var(--_btn-fg);
+    box-shadow: var(--_btn-shadow), var(--_btn-highlight);
+    font-family: var(--dodo-ui-font-primary);
+    font-size: var(--_btn-font-size);
+    font-weight: var(--dodo-ui-font-weight-medium);
+    line-height: var(--dodo-ui-line-height-1);
+    letter-spacing: var(--dodo-ui-letter-spacing-normal);
+    text-decoration: none;
+    white-space: nowrap;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    transition:
+      background-color var(--dodo-ui-duration-fast) var(--dodo-ui-ease-standard),
+      color var(--dodo-ui-duration-fast) var(--dodo-ui-ease-standard),
+      border-color var(--dodo-ui-duration-fast) var(--dodo-ui-ease-standard),
+      box-shadow var(--dodo-ui-duration-normal) var(--dodo-ui-ease-standard),
+      opacity var(--dodo-ui-duration-fast) var(--dodo-ui-ease-standard);
+
+    &:hover:not(:disabled):not([aria-disabled='true']) {
+      background: var(--_btn-bg-hover);
+    }
+
+    &:active:not(:disabled):not([aria-disabled='true']) {
+      background: var(--_btn-bg-active);
+    }
+
+    &:focus-visible {
+      outline: var(--dodo-ui-focus-ring-width) var(--dodo-ui-focus-ring-style)
+        var(--dodo-ui-color-focus-ring);
+      outline-offset: var(--dodo-ui-focus-ring-offset);
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+      opacity: var(--dodo-ui-opacity-disabled);
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    &.full-width {
+      width: 100%;
+    }
+  }
+
+  .dodo-ui-Button__label {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .dodo-ui-Button__prefix,
+  .dodo-ui-Button__suffix,
+  .dodo-ui-Button__spinner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: inherit;
+  }
+
+  /* Spacing rule: icon/affix gap to label must be <= outer padding.
+     We use gap for label<->affix and keep padding as outer edge. */
+  .dodo-ui-Button.size--sm {
+    --_btn-height: var(--dodo-ui-control-height-sm);
+    --_btn-px: var(--dodo-ui-control-px-sm);
+    --_btn-gap: var(--dodo-ui-control-gap-sm);
+    --_btn-font-size: var(--dodo-ui-font-size-1);
+  }
+  .dodo-ui-Button.size--md {
+    --_btn-height: var(--dodo-ui-control-height-md);
+    --_btn-px: var(--dodo-ui-control-px-md);
+    --_btn-gap: var(--dodo-ui-control-gap-md);
+    --_btn-font-size: var(--dodo-ui-font-size-2);
+  }
+  .dodo-ui-Button.size--lg {
+    --_btn-height: var(--dodo-ui-control-height-lg);
+    --_btn-px: var(--dodo-ui-control-px-lg);
+    --_btn-gap: var(--dodo-ui-control-gap-lg);
+    --_btn-font-size: var(--dodo-ui-font-size-3);
+  }
+
+  /* Radius */
+  .dodo-ui-Button.radius--none {
+    --_btn-radius: var(--dodo-ui-radius-none);
+  }
+  .dodo-ui-Button.radius--sm {
+    --_btn-radius: var(--dodo-ui-radius-sm);
+  }
+  .dodo-ui-Button.radius--md {
+    --_btn-radius: var(--dodo-ui-radius-md);
+  }
+  .dodo-ui-Button.radius--lg {
+    --_btn-radius: var(--dodo-ui-radius-lg);
+  }
+  .dodo-ui-Button.radius--full {
+    --_btn-radius: var(--dodo-ui-radius-full);
+  }
+
+  /* Shadow */
+  .dodo-ui-Button.shadow--none {
+    --_btn-shadow: none;
+  }
+  .dodo-ui-Button.shadow--sm {
+    --_btn-shadow: var(--dodo-ui-shadow-sm);
+  }
+  .dodo-ui-Button.shadow--md {
+    --_btn-shadow: var(--dodo-ui-shadow-md);
+  }
+  .dodo-ui-Button.shadow--lg {
+    --_btn-shadow: var(--dodo-ui-shadow-lg);
+  }
+
+  /* Highlight */
+  .dodo-ui-Button.highlight--none {
+    --_btn-highlight: none;
+  }
+  .dodo-ui-Button.highlight--subtle {
+    --_btn-highlight: var(--dodo-ui-highlight-subtle);
+  }
+  .dodo-ui-Button.highlight--strong {
+    --_btn-highlight: var(--dodo-ui-highlight-strong);
+  }
+
+  /* Border width/style */
+  .dodo-ui-Button.border-width--thin {
+    --_btn-border-width: var(--dodo-ui-border-width-thin);
+  }
+  .dodo-ui-Button.border-width--md {
+    --_btn-border-width: var(--dodo-ui-border-width-md);
+  }
+  .dodo-ui-Button.border-width--thick {
+    --_btn-border-width: var(--dodo-ui-border-width-thick);
+  }
+  .dodo-ui-Button.border-style--solid {
+    --_btn-border-style: solid;
+  }
+  .dodo-ui-Button.border-style--dashed {
+    --_btn-border-style: dashed;
+  }
+  .dodo-ui-Button.border-style--dotted {
+    --_btn-border-style: dotted;
+  }
+  .dodo-ui-Button.border-style--double {
+    --_btn-border-style: double;
+  }
+
+  .dodo-ui-Button.has-border {
+    border: var(--_btn-border-width) var(--_btn-border-style) var(--_btn-border-color);
+  }
+
+  /* Color + variant mappings */
+  .dodo-ui-Button.color--primary {
+    --_role-solid: var(--dodo-ui-color-primary-solid);
+    --_role-solid-hover: var(--dodo-ui-color-primary-solid-hover);
+    --_role-solid-active: var(--dodo-ui-color-primary-solid-active);
+    --_role-solid-fg: var(--dodo-ui-color-primary-solid-fg);
+    --_role-soft: var(--dodo-ui-color-primary-soft);
+    --_role-soft-hover: var(--dodo-ui-color-primary-soft-hover);
+    --_role-soft-active: var(--dodo-ui-color-primary-soft-active);
+    --_role-soft-fg: var(--dodo-ui-color-primary-soft-fg);
+    --_role-border: var(--dodo-ui-color-primary-border);
+    --_role-border-strong: var(--dodo-ui-color-primary-border-strong);
+  }
+  .dodo-ui-Button.color--neutral {
+    --_role-solid: var(--dodo-ui-color-neutral-solid);
+    --_role-solid-hover: var(--dodo-ui-color-neutral-solid-hover);
+    --_role-solid-active: var(--dodo-ui-color-neutral-solid-active);
+    --_role-solid-fg: var(--dodo-ui-color-neutral-solid-fg);
+    --_role-soft: var(--dodo-ui-color-neutral-soft);
+    --_role-soft-hover: var(--dodo-ui-color-neutral-soft-hover);
+    --_role-soft-active: var(--dodo-ui-color-neutral-soft-active);
+    --_role-soft-fg: var(--dodo-ui-color-neutral-soft-fg);
+    --_role-border: var(--dodo-ui-color-neutral-border);
+    --_role-border-strong: var(--dodo-ui-color-neutral-border-strong);
+  }
+  .dodo-ui-Button.color--success {
+    --_role-solid: var(--dodo-ui-color-success-solid);
+    --_role-solid-hover: var(--dodo-ui-color-success-solid-hover);
+    --_role-solid-active: var(--dodo-ui-color-success-solid-active);
+    --_role-solid-fg: var(--dodo-ui-color-success-solid-fg);
+    --_role-soft: var(--dodo-ui-color-success-soft);
+    --_role-soft-hover: var(--dodo-ui-color-success-soft-hover);
+    --_role-soft-active: var(--dodo-ui-color-success-soft-active);
+    --_role-soft-fg: var(--dodo-ui-color-success-soft-fg);
+    --_role-border: var(--dodo-ui-color-success-border);
+    --_role-border-strong: var(--dodo-ui-color-success-border-strong);
+  }
+  .dodo-ui-Button.color--warning {
+    --_role-solid: var(--dodo-ui-color-warning-solid);
+    --_role-solid-hover: var(--dodo-ui-color-warning-solid-hover);
+    --_role-solid-active: var(--dodo-ui-color-warning-solid-active);
+    --_role-solid-fg: var(--dodo-ui-color-warning-solid-fg);
+    --_role-soft: var(--dodo-ui-color-warning-soft);
+    --_role-soft-hover: var(--dodo-ui-color-warning-soft-hover);
+    --_role-soft-active: var(--dodo-ui-color-warning-soft-active);
+    --_role-soft-fg: var(--dodo-ui-color-warning-soft-fg);
+    --_role-border: var(--dodo-ui-color-warning-border);
+    --_role-border-strong: var(--dodo-ui-color-warning-border-strong);
+  }
+  .dodo-ui-Button.color--danger {
+    --_role-solid: var(--dodo-ui-color-danger-solid);
+    --_role-solid-hover: var(--dodo-ui-color-danger-solid-hover);
+    --_role-solid-active: var(--dodo-ui-color-danger-solid-active);
+    --_role-solid-fg: var(--dodo-ui-color-danger-solid-fg);
+    --_role-soft: var(--dodo-ui-color-danger-soft);
+    --_role-soft-hover: var(--dodo-ui-color-danger-soft-hover);
+    --_role-soft-active: var(--dodo-ui-color-danger-soft-active);
+    --_role-soft-fg: var(--dodo-ui-color-danger-soft-fg);
+    --_role-border: var(--dodo-ui-color-danger-border);
+    --_role-border-strong: var(--dodo-ui-color-danger-border-strong);
+  }
+  .dodo-ui-Button.color--info {
+    --_role-solid: var(--dodo-ui-color-info-solid);
+    --_role-solid-hover: var(--dodo-ui-color-info-solid-hover);
+    --_role-solid-active: var(--dodo-ui-color-info-solid-active);
+    --_role-solid-fg: var(--dodo-ui-color-info-solid-fg);
+    --_role-soft: var(--dodo-ui-color-info-soft);
+    --_role-soft-hover: var(--dodo-ui-color-info-soft-hover);
+    --_role-soft-active: var(--dodo-ui-color-info-soft-active);
+    --_role-soft-fg: var(--dodo-ui-color-info-soft-fg);
+    --_role-border: var(--dodo-ui-color-info-border);
+    --_role-border-strong: var(--dodo-ui-color-info-border-strong);
+  }
+
+  .dodo-ui-Button.variant--solid {
+    --_btn-bg: var(--_role-solid);
+    --_btn-bg-hover: var(--_role-solid-hover);
+    --_btn-bg-active: var(--_role-solid-active);
+    --_btn-fg: var(--_role-solid-fg);
+    --_btn-border-color: color-mix(in srgb, var(--_role-solid-fg) 30%, transparent);
+  }
+  .dodo-ui-Button.variant--solid.border-tone--strong {
+    --_btn-border-color: color-mix(in srgb, var(--_role-solid-fg) 55%, transparent);
+  }
+
+  .dodo-ui-Button.variant--soft {
+    --_btn-bg: var(--_role-soft);
+    --_btn-bg-hover: var(--_role-soft-hover);
+    --_btn-bg-active: var(--_role-soft-active);
+    --_btn-fg: var(--_role-soft-fg);
+    --_btn-border-color: var(--_role-border);
+  }
+  .dodo-ui-Button.variant--soft.border-tone--strong {
+    --_btn-border-color: var(--_role-border-strong);
+  }
+
+  .dodo-ui-Button.variant--ghost {
+    --_btn-bg: transparent;
+    --_btn-bg-hover: var(--_role-soft);
+    --_btn-bg-active: var(--_role-soft-hover);
+    --_btn-fg: var(--_role-soft-fg);
+    --_btn-border-color: var(--_role-border);
+  }
+  .dodo-ui-Button.variant--ghost.border-tone--strong {
+    --_btn-border-color: var(--_role-border-strong);
+  }
+
+  .dodo-ui-Button.variant--surface {
+    --_btn-bg: color-mix(in srgb, var(--dodo-ui-color-surface) 92%, var(--_role-soft));
+    --_btn-bg-hover: var(--_role-soft);
+    --_btn-bg-active: var(--_role-soft-hover);
+    --_btn-fg: var(--_role-soft-fg);
+    --_btn-border-color: var(--_role-border);
+  }
+  .dodo-ui-Button.variant--surface.border-tone--strong {
+    --_btn-border-color: var(--_role-border-strong);
+  }
+
+  /* Border color override (optional) */
+  .dodo-ui-Button.border-color--neutral {
+    --_btn-border-color: var(--dodo-ui-color-neutral-border);
+  }
+  .dodo-ui-Button.border-color--neutral.border-tone--strong {
+    --_btn-border-color: var(--dodo-ui-color-neutral-border-strong);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dodo-ui-Button {
+      transition: none;
+    }
+  }
+}

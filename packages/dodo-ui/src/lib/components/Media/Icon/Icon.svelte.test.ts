@@ -16,4 +16,10 @@ describe('Icon', () => {
     expect(icon?.getAttribute('aria-label')).toBe('Success');
     expect(icon?.getAttribute('role')).toBe('img');
   });
+
+  it('renders a role icon using bundled local data', () => {
+    const { container } = render(Icon, { props: { role: 'check' } });
+    const svg = container.querySelector('.dodo-ui-Icon svg');
+    expect(svg).not.toBeNull();
+  });
 });

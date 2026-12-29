@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "dodo-ui-workspace",
   "private": true,
   "version": "0.0.0",
@@ -13,6 +13,7 @@
     "test": "pnpm -r test",
     "storybook": "pnpm --filter @flightlesslabs/dodo-ui storybook",
     "build-storybook": "pnpm --filter @flightlesslabs/dodo-ui build-storybook",
+    "gen:ai-docs": "node scripts/generate-ai-docs.mjs",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "pnpm build:packages && changeset publish"
@@ -21,3 +22,4 @@
     "@changesets/cli": "^2.29.7"
   }
 }
+

@@ -7,7 +7,10 @@ This folder is the source of truth for design decisions, tasks, and component sp
 - [Decisions](./decisions.md) — confirmed decisions and open questions
 - [TODO / Tasks](./todo.md) — planned work and status
 - [Design Tokens](./design-tokens.md) — token system plan (color, icons, spacing, etc.)
+- [References / Inspiration](./references.md) — curated UI/interaction references
+- [UI Polish Notes](./ui-polish-notes.md) — practical motion/visual polish rules
 - [Components / Button](./components/button.md) — Button spec
+- [Components / Link](./components/link.md) — Link spec
 - [Components / DodoProvider](./components/dodo-provider.md) — DodoProvider spec
 - [Components / Icon](./components/icon.md) — Icon spec
 

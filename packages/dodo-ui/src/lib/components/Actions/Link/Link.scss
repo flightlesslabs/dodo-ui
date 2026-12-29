@@ -1,0 +1,139 @@
+﻿@layer components {
+  .dodo-ui-Link {
+    --_link-color: var(--dodo-ui-color-primary-solid);
+    --_link-color-hover: var(--dodo-ui-color-primary-solid-hover);
+    --_link-color-active: var(--dodo-ui-color-primary-solid-active);
+    --_link-underline: transparent;
+    --_link-underline-hover: currentColor;
+    --_link-font-size: inherit;
+    --_link-line-height: inherit;
+    --_link-gap: 0.35em;
+
+    appearance: none;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--_link-color);
+    font: inherit;
+    font-family: var(--dodo-ui-font-primary);
+    font-size: var(--_link-font-size);
+    line-height: var(--_link-line-height);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--_link-gap);
+    text-decoration-line: underline;
+    text-decoration-color: var(--_link-underline);
+    text-decoration-thickness: max(1px, 0.08em);
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+    vertical-align: baseline;
+    transition:
+      color var(--dodo-ui-duration-fast) var(--dodo-ui-ease-standard),
+      text-decoration-color var(--dodo-ui-duration-fast) var(--dodo-ui-ease-standard),
+      opacity var(--dodo-ui-duration-fast) var(--dodo-ui-ease-standard);
+
+    &:hover:not(:disabled):not([aria-disabled='true']) {
+      color: var(--_link-color-hover);
+      text-decoration-color: var(--_link-underline-hover);
+    }
+
+    &:active:not(:disabled):not([aria-disabled='true']) {
+      color: var(--_link-color-active);
+    }
+
+    &:focus-visible {
+      outline: var(--dodo-ui-focus-ring-width) var(--dodo-ui-focus-ring-style)
+        var(--dodo-ui-color-focus-ring);
+      outline-offset: 2px;
+      border-radius: var(--dodo-ui-radius-sm);
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+      opacity: var(--dodo-ui-opacity-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  .dodo-ui-Link__label,
+  .dodo-ui-Link__prefix,
+  .dodo-ui-Link__suffix,
+  .dodo-ui-Link__spinner {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .dodo-ui-Link__prefix,
+  .dodo-ui-Link__suffix,
+  .dodo-ui-Link__spinner {
+    flex-shrink: 0;
+  }
+
+  .dodo-ui-Link.underline--none {
+    --_link-underline: transparent;
+    --_link-underline-hover: transparent;
+  }
+  .dodo-ui-Link.underline--hover {
+    --_link-underline: transparent;
+    --_link-underline-hover: currentColor;
+  }
+  .dodo-ui-Link.underline--always {
+    --_link-underline: color-mix(in srgb, currentColor 45%, transparent);
+    --_link-underline-hover: currentColor;
+  }
+
+  .dodo-ui-Link.size--inherit {
+    --_link-font-size: inherit;
+    --_link-line-height: inherit;
+  }
+  .dodo-ui-Link.size--sm {
+    --_link-font-size: var(--dodo-ui-font-size-1);
+    --_link-line-height: var(--dodo-ui-line-height-2);
+  }
+  .dodo-ui-Link.size--md {
+    --_link-font-size: var(--dodo-ui-font-size-2);
+    --_link-line-height: var(--dodo-ui-line-height-2);
+  }
+  .dodo-ui-Link.size--lg {
+    --_link-font-size: var(--dodo-ui-font-size-3);
+    --_link-line-height: var(--dodo-ui-line-height-2);
+  }
+
+  .dodo-ui-Link.color--primary {
+    --_link-color: var(--dodo-ui-color-primary-solid);
+    --_link-color-hover: var(--dodo-ui-color-primary-solid-hover);
+    --_link-color-active: var(--dodo-ui-color-primary-solid-active);
+  }
+  .dodo-ui-Link.color--neutral {
+    --_link-color: var(--dodo-ui-color-text);
+    --_link-color-hover: var(--dodo-ui-color-neutral-solid-hover);
+    --_link-color-active: var(--dodo-ui-color-neutral-solid-active);
+  }
+  .dodo-ui-Link.color--success {
+    --_link-color: var(--dodo-ui-color-success-solid);
+    --_link-color-hover: var(--dodo-ui-color-success-solid-hover);
+    --_link-color-active: var(--dodo-ui-color-success-solid-active);
+  }
+  .dodo-ui-Link.color--warning {
+    --_link-color: var(--dodo-ui-color-warning-solid);
+    --_link-color-hover: var(--dodo-ui-color-warning-solid-hover);
+    --_link-color-active: var(--dodo-ui-color-warning-solid-active);
+  }
+  .dodo-ui-Link.color--danger {
+    --_link-color: var(--dodo-ui-color-danger-solid);
+    --_link-color-hover: var(--dodo-ui-color-danger-solid-hover);
+    --_link-color-active: var(--dodo-ui-color-danger-solid-active);
+  }
+  .dodo-ui-Link.color--info {
+    --_link-color: var(--dodo-ui-color-info-solid);
+    --_link-color-hover: var(--dodo-ui-color-info-solid-hover);
+    --_link-color-active: var(--dodo-ui-color-info-solid-active);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dodo-ui-Link {
+      transition: none;
+    }
+  }
+}
