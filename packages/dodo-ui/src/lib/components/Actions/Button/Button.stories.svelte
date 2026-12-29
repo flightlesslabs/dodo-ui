@@ -1,8 +1,22 @@
-﻿<script module>
+<script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
+  import type { ComponentProps } from 'svelte';
   import Button from './Button.svelte';
   import Icon from '../../Media/Icon/Icon.svelte';
   import DodoPreview from '../../Layout/DodoPreview/DodoPreview.svelte';
+
+  type ButtonStoryProps = ComponentProps<typeof Button>;
+
+  const description = `
+Button is the primary action component in Dodo UI. It wraps Bits UI Button behavior but exposes a Dodo-owned API.
+
+Use it for actions (submit, confirm, open, save). When \`href\` is provided it renders as an anchor while keeping button styling.
+
+\`\`\`ts
+import { Button } from '@flightlesslabs/dodo-ui';
+import type { ButtonProps, ButtonVariant, ButtonColor, ButtonSize } from '@flightlesslabs/dodo-ui';
+\`\`\`
+`;
 
   const { Story } = defineMeta({
     title: 'Actions/Button',
@@ -10,66 +24,213 @@
     tags: ['autodocs'],
     parameters: {
       docs: {
-        description: {
-          component:
-            'Button is the primary action component in Dodo UI. It wraps Bits UI Button behavior but exposes a Dodo-owned API. Use it for actions (submit, confirm, open, save) and also as an anchor when `href` is provided. Supports variants, semantic colors, sizes, radius, shadow/highlight, border options, loading, disabled, and prefix/suffix snippets for icons/content.',
-        },
+        description: { component: description },
         source: {
-          language: 'html',
+          language: 'svelte',
           code: `<Button variant="solid" color="primary">Button</Button>`,
         },
       },
     },
     argTypes: {
+      // Content
+      children: {
+        control: false,
+        description: 'Button label/content.',
+        table: { category: 'Content', type: { summary: 'Snippet' } },
+      },
+      prefix: {
+        control: false,
+        description: 'Content rendered before the label (icon/content).',
+        table: { category: 'Content', type: { summary: 'Snippet' } },
+      },
+      suffix: {
+        control: false,
+        description: 'Content rendered after the label (icon/content).',
+        table: { category: 'Content', type: { summary: 'Snippet' } },
+      },
+
+      // Appearance
       variant: {
-        control: 'select',
+        control: { type: 'select' },
         options: ['solid', 'soft', 'ghost', 'surface'],
         description: 'Visual style of the button.',
+        table: {
+          category: 'Appearance',
+          type: { summary: "'solid' | 'soft' | 'ghost' | 'surface'" },
+          defaultValue: { summary: 'solid' },
+        },
       },
       color: {
-        control: 'select',
+        control: { type: 'select' },
         options: ['primary', 'neutral', 'success', 'warning', 'danger', 'info'],
         description: 'Semantic color role.',
+        table: {
+          category: 'Appearance',
+          type: { summary: "'primary' | 'neutral' | 'success' | 'warning' | 'danger' | 'info'" },
+          defaultValue: { summary: 'primary' },
+        },
       },
-      size: { control: 'select', options: ['sm', 'md', 'lg'], description: 'Button size.' },
+      size: {
+        control: { type: 'select' },
+        options: ['sm', 'md', 'lg'],
+        description: 'Button size.',
+        table: {
+          category: 'Appearance',
+          type: { summary: "'sm' | 'md' | 'lg'" },
+          defaultValue: { summary: 'md' },
+        },
+      },
       radius: {
-        control: 'select',
+        control: { type: 'select' },
         options: ['none', 'sm', 'md', 'lg', 'full'],
-        description: 'Corner radius.',
+        description: 'Corner radius size.',
+        table: {
+          category: 'Appearance',
+          type: { summary: "'none' | 'sm' | 'md' | 'lg' | 'full'" },
+          defaultValue: { summary: 'md' },
+        },
+      },
+      cornerShape: {
+        control: { type: 'select' },
+        options: [undefined, 'round', 'squircle'],
+        description:
+          'Corner shape. `squircle` is a progressive enhancement (falls back to round when unsupported).',
+        table: {
+          category: 'Appearance',
+          type: { summary: "'round' | 'squircle'" },
+          defaultValue: { summary: 'round (token)' },
+        },
       },
       shadow: {
-        control: 'select',
+        control: { type: 'select' },
         options: ['none', 'sm', 'md', 'lg'],
-        description: 'Shadow/elevation.',
+        description: 'Outer shadow elevation.',
+        table: {
+          category: 'Appearance',
+          type: { summary: "'none' | 'sm' | 'md' | 'lg'" },
+          defaultValue: { summary: 'none' },
+        },
       },
       highlight: {
-        control: 'select',
+        control: { type: 'select' },
         options: ['none', 'subtle', 'strong'],
-        description: 'Top highlight treatment.',
+        description: 'Inner highlight/reflection intensity.',
+        table: {
+          category: 'Appearance',
+          type: { summary: "'none' | 'subtle' | 'strong'" },
+          defaultValue: { summary: 'none' },
+        },
       },
-      border: { control: 'boolean', description: 'Show border.' },
-      borderTone: { control: 'select', options: ['soft', 'strong'], description: 'Border tone.' },
+
+      // Border
+      border: {
+        control: { type: 'boolean' },
+        description: 'Enable border.',
+        table: {
+          category: 'Border',
+          type: { summary: 'boolean' },
+          defaultValue: { summary: 'false' },
+        },
+      },
+      borderTone: {
+        control: { type: 'select' },
+        options: ['soft', 'strong'],
+        description: 'Border tone/strength.',
+        table: {
+          category: 'Border',
+          type: { summary: "'soft' | 'strong'" },
+          defaultValue: { summary: 'soft' },
+        },
+      },
       borderStyle: {
-        control: 'select',
+        control: { type: 'select' },
         options: ['solid', 'dashed', 'dotted', 'double'],
-        description: 'Border style.',
+        description: 'Border line style.',
+        table: {
+          category: 'Border',
+          type: { summary: "'solid' | 'dashed' | 'dotted' | 'double'" },
+          defaultValue: { summary: 'solid' },
+        },
       },
       borderWidth: {
-        control: 'select',
+        control: { type: 'select' },
         options: ['thin', 'md', 'thick'],
         description: 'Border width.',
+        table: {
+          category: 'Border',
+          type: { summary: "'thin' | 'md' | 'thick'" },
+          defaultValue: { summary: 'thin' },
+        },
       },
       borderColor: {
-        control: 'select',
+        control: { type: 'select' },
         options: ['role', 'neutral'],
-        description: 'Border color source. `neutral` keeps border gray for colored buttons.',
+        description:
+          'Border color source. `neutral` keeps the border gray regardless of color role.',
+        table: {
+          category: 'Border',
+          type: { summary: "'role' | 'neutral'" },
+          defaultValue: { summary: 'role' },
+        },
       },
-      loading: { control: 'boolean', description: 'Shows spinner and disables interaction.' },
+
+      // State
+      loading: {
+        control: { type: 'boolean' },
+        description: 'Shows spinner, keeps label, and blocks interaction.',
+        table: {
+          category: 'State',
+          type: { summary: 'boolean' },
+          defaultValue: { summary: 'false' },
+        },
+      },
+      disabled: {
+        control: { type: 'boolean' },
+        description: 'Disables the button.',
+        table: {
+          category: 'State',
+          type: { summary: 'boolean' },
+          defaultValue: { summary: 'false' },
+        },
+      },
       fullWidth: {
-        control: 'boolean',
-        description: 'Makes button stretch to full container width.',
+        control: { type: 'boolean' },
+        description: 'Stretches the button to full container width.',
+        table: {
+          category: 'State',
+          type: { summary: 'boolean' },
+          defaultValue: { summary: 'false' },
+        },
       },
-      disabled: { control: 'boolean', description: 'Disables the button.' },
+
+      // Behavior
+      href: {
+        control: { type: 'text' },
+        description: 'When provided, renders the button as an anchor.',
+        table: { category: 'Behavior', type: { summary: 'string' } },
+      },
+      type: {
+        control: { type: 'select' },
+        options: ['button', 'submit', 'reset'],
+        description: 'Native button type (button mode only).',
+        table: {
+          category: 'Behavior',
+          type: { summary: "'button' | 'submit' | 'reset'" },
+          defaultValue: { summary: 'button' },
+        },
+      },
+
+      // Advanced
+      class: {
+        control: { type: 'text' },
+        description: 'Custom CSS class name.',
+        table: { category: 'Advanced', type: { summary: 'string' } },
+      },
+      ref: {
+        control: false,
+        description: 'Bindable element reference (HTMLButtonElement/HTMLAnchorElement).',
+        table: { category: 'Advanced', type: { summary: 'HTMLElement | null' } },
+      },
     },
     args: {
       variant: 'solid',
@@ -84,133 +245,103 @@
       borderWidth: 'thin',
       borderColor: 'role',
       loading: false,
-      fullWidth: false,
       disabled: false,
+      fullWidth: false,
+      type: 'button',
     },
   });
 </script>
 
-{#snippet template(args)}
+{#snippet template(args: ButtonStoryProps)}
   <Button {...args}>Button</Button>
 {/snippet}
 
-{#snippet iconTemplate(args)}
-  <Button {...args}>
-    {#snippet prefix()}<Icon name="ph:paper-plane-right" />{/snippet}
-    Send
-  </Button>
-{/snippet}
-
-{#snippet darkTemplate(args)}
+{#snippet darkTemplate(args: ButtonStoryProps)}
   <DodoPreview theme="dark">
     <Button {...args}>Button</Button>
   </DodoPreview>
 {/snippet}
 
 <Story name="Playground" args={{}} {template} />
+
+<Story name="Variants">
+  <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+    <Button variant="solid" color="primary">Solid</Button>
+    <Button variant="soft" color="primary">Soft</Button>
+    <Button variant="ghost" color="primary">Ghost</Button>
+    <Button variant="surface" color="primary">Surface</Button>
+  </div>
+</Story>
+
+<Story name="Semantic Colors">
+  <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+    <Button color="primary">Primary</Button>
+    <Button color="neutral">Neutral</Button>
+    <Button color="success">Success</Button>
+    <Button color="warning">Warning</Button>
+    <Button color="danger">Danger</Button>
+    <Button color="info">Info</Button>
+  </div>
+</Story>
+
+<Story name="Sizes">
+  <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+    <Button size="sm">Small</Button>
+    <Button size="md">Medium</Button>
+    <Button size="lg">Large</Button>
+  </div>
+</Story>
+
+<Story name="With Icons">
+  <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+    <Button>
+      {#snippet prefix()}<Icon role="add" />{/snippet}
+      Add item
+    </Button>
+    <Button variant="soft" color="neutral">
+      Continue
+      {#snippet suffix()}<Icon role="chevron-right" />{/snippet}
+    </Button>
+  </div>
+</Story>
+
+<Story name="Loading and Disabled">
+  <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+    <Button loading>Saving</Button>
+    <Button disabled>Disabled</Button>
+    <Button disabled variant="soft">Disabled soft</Button>
+  </div>
+</Story>
+
+<Story name="Border Options">
+  <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+    <Button variant="surface" color="neutral" border borderTone="soft">Soft border</Button>
+    <Button variant="surface" color="neutral" border borderTone="strong">Strong border</Button>
+    <Button variant="ghost" color="primary" border borderStyle="dashed">Dashed</Button>
+  </div>
+</Story>
+
+<Story name="Squircle Radius">
+  <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+    <Button cornerShape="squircle" radius="md">Squircle md</Button>
+    <Button cornerShape="squircle" radius="lg">Squircle lg</Button>
+    <Button cornerShape="squircle" radius="full" variant="soft">Squircle full</Button>
+  </div>
+</Story>
+
+<Story name="As Link">
+  <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+    <Button href="https://example.com" target="_blank" rel="noreferrer">Open link</Button>
+    <Button href="https://example.com" variant="soft" color="neutral">Soft link</Button>
+  </div>
+</Story>
+
 <Story
-  name="Solid"
-  args={{ variant: 'solid', color: 'primary' }}
-  {template}
-  parameters={{
-    docs: { source: { code: `<Button variant="solid" color="primary">Button</Button>` } },
-  }}
-/>
-<Story
-  name="Soft"
-  args={{ variant: 'soft', color: 'primary' }}
-  {template}
-  parameters={{
-    docs: { source: { code: `<Button variant="soft" color="primary">Button</Button>` } },
-  }}
-/>
-<Story
-  name="Ghost"
-  args={{ variant: 'ghost', color: 'primary' }}
-  {template}
-  parameters={{
-    docs: { source: { code: `<Button variant="ghost" color="primary">Button</Button>` } },
-  }}
-/>
-<Story
-  name="Surface"
-  args={{ variant: 'surface', color: 'primary', border: true }}
-  {template}
-  parameters={{
-    docs: { source: { code: `<Button variant="surface" color="primary" border>Button</Button>` } },
-  }}
-/>
-<Story
-  name="Soft Neutral Border"
-  args={{ variant: 'soft', color: 'primary', border: true, borderColor: 'neutral' }}
-  {template}
-  parameters={{
-    docs: {
-      source: {
-        code: `<Button variant="soft" color="primary" border borderColor="neutral">Button</Button>`,
-      },
-    },
-  }}
-/>
-<Story
-  name="With Icon"
-  args={{ variant: 'soft', color: 'primary' }}
-  template={iconTemplate}
-  parameters={{
-    docs: {
-      source: {
-        code: `<Button variant="soft" color="primary">\n  {#snippet prefix()}<Icon name="ph:paper-plane-right" />{/snippet}\n  Send\n</Button>`,
-      },
-    },
-  }}
-/>
-<Story
-  name="Danger"
-  args={{ variant: 'solid', color: 'danger' }}
-  {template}
-  parameters={{
-    docs: { source: { code: `<Button variant="solid" color="danger">Delete</Button>` } },
-  }}
-/>
-<Story
-  name="Success"
-  args={{ variant: 'solid', color: 'success' }}
-  {template}
-  parameters={{
-    docs: { source: { code: `<Button variant="solid" color="success">Confirm</Button>` } },
-  }}
-/>
-<Story
-  name="Loading"
-  args={{ loading: true }}
-  {template}
-  parameters={{ docs: { source: { code: `<Button loading>Loading</Button>` } } }}
-/>
-<Story
-  name="Disabled"
-  args={{ disabled: true }}
-  {template}
-  parameters={{ docs: { source: { code: `<Button disabled>Button</Button>` } } }}
-/>
-<Story
-  name="Full Width"
-  args={{ fullWidth: true }}
-  {template}
-  parameters={{ docs: { source: { code: `<Button fullWidth>Full width</Button>` } } }}
-/>
-<Story
-  name="As Link"
-  args={{ href: 'https://example.com' }}
-  {template}
-  parameters={{
-    docs: { source: { code: `<Button href="https://example.com">Open link</Button>` } },
-  }}
-/>
-<Story
-  name="Dark Preview"
+  name="Dark"
   args={{ variant: 'solid', color: 'primary' }}
   template={darkTemplate}
   parameters={{
+    backgrounds: { default: 'dark' },
     docs: {
       source: {
         code: `<DodoPreview theme="dark">\n  <Button variant="solid" color="primary">Button</Button>\n</DodoPreview>`,

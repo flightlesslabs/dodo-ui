@@ -1,4 +1,4 @@
-﻿# Link (spec draft)
+# Link (spec draft)
 
 Status: **planned (alongside Button, over-engineered like Button)**
 

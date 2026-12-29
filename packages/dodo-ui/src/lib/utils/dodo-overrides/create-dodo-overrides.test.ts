@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { createDodoOverrideTokens } from './create-dodo-overrides.js';
 
 const scale = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'] as const;
@@ -17,16 +17,18 @@ describe('createDodoOverrideTokens', () => {
     expect(tokens['--dodo-ui-color-neutral-solid']).toBe('var(--dodo-ui-color-palette-gray-9)');
   });
 
-  it('includes radius/font and lets raw tokens win', () => {
+  it('includes radius/font/cornerShape and lets raw tokens win', () => {
     const tokens = createDodoOverrideTokens(
       {
         radius: { md: '0.75rem' },
         font: { primary: 'Inter' },
+        cornerShape: 'squircle',
         tokens: { '--dodo-ui-radius-md': '1rem' },
       },
       'light',
     );
     expect(tokens['--dodo-ui-font-primary']).toBe('Inter');
+    expect(tokens['--dodo-ui-corner-shape']).toBe('squircle');
     expect(tokens['--dodo-ui-radius-md']).toBe('1rem');
   });
 });

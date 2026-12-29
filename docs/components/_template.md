@@ -1,4 +1,4 @@
-﻿# Component Spec Template
+# Component Spec Template
 
 ## Purpose
 What this component is for.

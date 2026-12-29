@@ -1,4 +1,4 @@
-﻿@layer components {
+@layer components {
   .dodo-ui-Button {
     /* defaults / tokens */
     --_btn-height: var(--dodo-ui-control-height-md);
@@ -27,6 +27,9 @@
     padding-inline: var(--_btn-px);
     padding-block: var(--dodo-ui-space-1);
     border-radius: var(--_btn-radius);
+    @supports (corner-shape: round) {
+      corner-shape: var(--dodo-ui-corner-shape, round);
+    }
     background: var(--_btn-bg);
     color: var(--_btn-fg);
     box-shadow: var(--_btn-shadow), var(--_btn-highlight);

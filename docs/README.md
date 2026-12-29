@@ -13,6 +13,8 @@ This folder is the source of truth for design decisions, tasks, and component sp
 - [Components / Link](./components/link.md) — Link spec
 - [Components / DodoProvider](./components/dodo-provider.md) — DodoProvider spec
 - [Components / Icon](./components/icon.md) — Icon spec
+- [Storybook template](./storybook-template.md) — standard story/docs pattern (props, types, dark mode)
+- [Research / Haptics and elevation](./research/haptics-and-elevation.md) — parked research notes (corner-shape, vibration/sound feedback, elevation shadows)
 
 ## Project goal (current)
 

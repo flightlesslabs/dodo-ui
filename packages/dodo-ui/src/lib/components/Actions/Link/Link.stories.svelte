@@ -1,7 +1,21 @@
-﻿<script module>
+<script module lang="ts">
   import { defineMeta } from '@storybook/addon-svelte-csf';
+  import type { ComponentProps } from 'svelte';
   import Link from './Link.svelte';
   import DodoPreview from '../../Layout/DodoPreview/DodoPreview.svelte';
+
+  type LinkStoryProps = ComponentProps<typeof Link>;
+
+  const description = `
+Link is an anchor-first component in Dodo UI. It uses Bits UI Button behavior internally but exposes a Dodo-owned API.
+
+When \`href\` is provided it renders as an anchor. Without \`href\` it can act as a button-style action while keeping link styling.
+
+\`\`\`ts
+import { Link } from '@flightlesslabs/dodo-ui';
+import type { LinkProps, LinkColor, LinkUnderline, LinkSize } from '@flightlesslabs/dodo-ui';
+\`\`\`
+`;
 
   const { Story } = defineMeta({
     title: 'Actions/Link',
@@ -9,38 +23,120 @@
     tags: ['autodocs'],
     parameters: {
       docs: {
-        description: {
-          component:
-            'Link is an anchor-first component in Dodo UI. It uses Bits UI Button behavior internally but exposes a Dodo-owned API. When `href` is provided it renders as a link; without `href` it can act as a button-style action while keeping link styling. Supports semantic colors, underline styles, sizes, and prefix/suffix snippets.',
-        },
+        description: { component: description },
         source: {
-          language: 'html',
+          language: 'svelte',
           code: `<Link href="https://example.com">Link</Link>`,
         },
       },
     },
     argTypes: {
+      // Content
+      children: {
+        control: false,
+        description: 'Link label/content.',
+        table: { category: 'Content', type: { summary: 'Snippet' } },
+      },
+      prefix: {
+        control: false,
+        description: 'Content rendered before the label.',
+        table: { category: 'Content', type: { summary: 'Snippet' } },
+      },
+      suffix: {
+        control: false,
+        description: 'Content rendered after the label.',
+        table: { category: 'Content', type: { summary: 'Snippet' } },
+      },
+
+      // Appearance
       color: {
-        control: 'select',
+        control: { type: 'select' },
         options: ['primary', 'neutral', 'success', 'warning', 'danger', 'info'],
         description: 'Semantic link color.',
+        table: {
+          category: 'Appearance',
+          type: { summary: "'primary' | 'neutral' | 'success' | 'warning' | 'danger' | 'info'" },
+          defaultValue: { summary: 'primary' },
+        },
       },
       underline: {
-        control: 'select',
+        control: { type: 'select' },
         options: ['none', 'hover', 'always'],
         description: 'Underline behavior.',
+        table: {
+          category: 'Appearance',
+          type: { summary: "'none' | 'hover' | 'always'" },
+          defaultValue: { summary: 'hover' },
+        },
       },
       size: {
-        control: 'select',
+        control: { type: 'select' },
         options: ['inherit', 'sm', 'md', 'lg'],
-        description: 'Text size.',
+        description: 'Text size. `inherit` matches surrounding text.',
+        table: {
+          category: 'Appearance',
+          type: { summary: "'inherit' | 'sm' | 'md' | 'lg'" },
+          defaultValue: { summary: 'inherit' },
+        },
+      },
+
+      // State
+      loading: {
+        control: { type: 'boolean' },
+        description: 'Shows loading spinner and blocks interaction.',
+        table: {
+          category: 'State',
+          type: { summary: 'boolean' },
+          defaultValue: { summary: 'false' },
+        },
+      },
+      disabled: {
+        control: { type: 'boolean' },
+        description: 'Disables the link/action (works in anchor and button modes).',
+        table: {
+          category: 'State',
+          type: { summary: 'boolean' },
+          defaultValue: { summary: 'false' },
+        },
+      },
+
+      // Behavior
+      href: {
+        control: { type: 'text' },
+        description: 'When provided, renders as an anchor.',
+        table: { category: 'Behavior', type: { summary: 'string' } },
       },
       external: {
-        control: 'boolean',
-        description: 'Opens external link in a new tab with safe rel.',
+        control: { type: 'boolean' },
+        description: 'Opens external links in a new tab and adds safe rel defaults.',
+        table: {
+          category: 'Behavior',
+          type: { summary: 'boolean' },
+          defaultValue: { summary: 'false' },
+        },
       },
-      loading: { control: 'boolean', description: 'Shows spinner and disables interaction.' },
-      disabled: { control: 'boolean', description: 'Disables the link/action.' },
+      type: {
+        control: { type: 'select' },
+        options: ['button', 'submit', 'reset'],
+        description: 'Native button type (button mode only).',
+        table: {
+          category: 'Behavior',
+          type: { summary: "'button' | 'submit' | 'reset'" },
+          defaultValue: { summary: 'button' },
+        },
+      },
+
+      // Advanced
+      class: {
+        control: { type: 'text' },
+        description: 'Custom CSS class name.',
+        table: { category: 'Advanced', type: { summary: 'string' } },
+      },
+      ref: {
+        control: false,
+        description: 'Bindable element reference.',
+        table: { category: 'Advanced', type: { summary: 'HTMLElement | null' } },
+      },
     },
     args: {
       color: 'primary',
@@ -54,51 +150,47 @@
   });
 </script>
 
-{#snippet template(args)}
+{#snippet template(args: LinkStoryProps)}
   <Link {...args}>Link</Link>
 {/snippet}
 
-{#snippet darkTemplate(args)}
+{#snippet darkTemplate(args: LinkStoryProps)}
   <DodoPreview theme="dark">
     <Link {...args}>Link</Link>
   </DodoPreview>
 {/snippet}
 
 <Story name="Playground" args={{}} {template} />
+
+<Story name="Underline Styles">
+  <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+    <Link href="https://example.com" underline="hover">Hover underline</Link>
+    <Link href="https://example.com" underline="always">Always underline</Link>
+    <Link href="https://example.com" underline="none">No underline</Link>
+  </div>
+</Story>
+
+<Story name="Semantic Colors">
+  <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+    <Link href="https://example.com" color="primary">Primary</Link>
+    <Link href="https://example.com" color="neutral">Neutral</Link>
+    <Link href="https://example.com" color="success">Success</Link>
+    <Link href="https://example.com" color="warning">Warning</Link>
+    <Link href="https://example.com" color="danger">Danger</Link>
+    <Link href="https://example.com" color="info">Info</Link>
+  </div>
+</Story>
+
+<Story name="States">
+  <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+    <Link href="https://example.com" loading>Loading</Link>
+    <Link href="https://example.com" disabled>Disabled</Link>
+    <Link disabled>Disabled action</Link>
+  </div>
+</Story>
+
 <Story
-  name="Always Underline"
-  args={{ underline: 'always' }}
-  {template}
-  parameters={{
-    docs: { source: { code: `<Link href="https://example.com" underline="always">Link</Link>` } },
-  }}
-/>
-<Story
-  name="No Underline"
-  args={{ underline: 'none' }}
-  {template}
-  parameters={{
-    docs: { source: { code: `<Link href="https://example.com" underline="none">Link</Link>` } },
-  }}
-/>
-<Story
-  name="Neutral"
-  args={{ color: 'neutral' }}
-  {template}
-  parameters={{
-    docs: { source: { code: `<Link href="https://example.com" color="neutral">Link</Link>` } },
-  }}
-/>
-<Story
-  name="Danger"
-  args={{ color: 'danger' }}
-  {template}
-  parameters={{
-    docs: { source: { code: `<Link href="https://example.com" color="danger">Link</Link>` } },
-  }}
-/>
-<Story
-  name="Dark Preview"
+  name="Dark"
   args={{ color: 'primary', underline: 'always' }}
   template={darkTemplate}
   parameters={{

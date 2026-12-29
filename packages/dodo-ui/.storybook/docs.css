@@ -1,0 +1,108 @@
+/* Playful-but-clean Storybook docs styling */
+:root {
+  --dodo-docs-green: #11855d;
+  --dodo-docs-blue: #1f66d1;
+  --dodo-docs-yellow: #f2c94c;
+  --dodo-docs-red: #e05a47;
+  --dodo-docs-ink: #1f2a26;
+  --dodo-docs-muted: #5f726a;
+  --dodo-docs-surface: #ffffff;
+  --dodo-docs-surface-soft: #f6fbf9;
+  --dodo-docs-border: #dbe7e2;
+}
+
+.sbdocs.sbdocs-wrapper {
+  background:
+    radial-gradient(circle at 10% 0%, rgba(31, 102, 209, 0.06), transparent 35%),
+    radial-gradient(circle at 90% 10%, rgba(17, 133, 93, 0.06), transparent 30%), #fcfefd;
+  padding: 32px 20px;
+}
+
+.sbdocs.sbdocs-content {
+  max-width: 1100px;
+}
+
+.sbdocs h1,
+.sbdocs h2,
+.sbdocs h3,
+.sbdocs h4 {
+  color: var(--dodo-docs-ink);
+  letter-spacing: -0.01em;
+}
+
+.sbdocs h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.75rem;
+}
+
+.sbdocs p,
+.sbdocs li {
+  color: #31403a;
+}
+
+.sbdocs a {
+  color: var(--dodo-docs-blue);
+}
+
+.sbdocs .docblock-source {
+  border: 1px solid var(--dodo-docs-border);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.sbdocs .docblock-argstable {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.sbdocs .sbdocs-preview {
+  border: 1px solid var(--dodo-docs-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(20, 30, 26, 0.04);
+}
+
+/* Friendly callout blocks in MDX */
+.dodo-callout {
+  border: 1px solid var(--dodo-docs-border);
+  background: var(--dodo-docs-surface-soft);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 16px 0;
+}
+
+.dodo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.dodo-card {
+  border: 1px solid var(--dodo-docs-border);
+  background: var(--dodo-docs-surface);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.dodo-card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.dodo-card p {
+  margin: 0;
+  color: var(--dodo-docs-muted);
+  font-size: 0.95rem;
+}
+
+.dodo-kicker {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dodo-docs-green);
+  background: rgba(17, 133, 93, 0.1);
+  border: 1px solid rgba(17, 133, 93, 0.18);
+  border-radius: 999px;
+  padding: 4px 10px;
+  margin-bottom: 10px;
+}

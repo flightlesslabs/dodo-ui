@@ -1,4 +1,4 @@
-﻿# Decisions
+# Decisions
 
 Confirmed decisions for Dodo UI v2. Update this file when a decision is made or changed.
 

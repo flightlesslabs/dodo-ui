@@ -1,0 +1,83 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Docs / Tokens" />
+
+<div className="dodo-kicker">Design primitives</div>
+
+# Tokens
+
+Dodo UI styles are powered by CSS custom properties (`--dodo-ui-*`). Components should use tokens, not hardcoded values.
+
+## Token groups
+
+<div className="dodo-grid">
+  <div className="dodo-card">
+    <h3>Colors</h3>
+    <p>
+      Semantic roles (primary, neutral, success, warning, danger, info) mapped from palette scales.
+    </p>
+  </div>
+  <div className="dodo-card">
+    <h3>Spacing</h3>
+    <p>Rem-based spacing scale for padding, gaps, and layout rhythm.</p>
+  </div>
+  <div className="dodo-card">
+    <h3>Radius + Shape</h3>
+    <p>
+      Radius sizes (<code>sm/md/lg/full</code>) and corner shape (<code>round/squircle</code>).
+    </p>
+  </div>
+  <div className="dodo-card">
+    <h3>Typography</h3>
+    <p>Font families, sizes, weights, line heights, and letter spacing.</p>
+  </div>
+  <div className="dodo-card">
+    <h3>Motion</h3>
+    <p>Durations and easing for consistent interaction feedback.</p>
+  </div>
+  <div className="dodo-card">
+    <h3>Elevation / Focus</h3>
+    <p>Shadows and focus-ring tokens for depth and accessibility.</p>
+  </div>
+</div>
+
+## Common examples
+
+```css
+:root {
+  --dodo-ui-radius-md: 0.5rem;
+  --dodo-ui-corner-shape: round; /* or squircle (progressive enhancement) */
+  --dodo-ui-control-height-md: 2.5rem;
+  --dodo-ui-color-primary-solid: ...;
+}
+```
+
+## Override with `DodoProvider`
+
+```svelte
+<DodoProvider
+  overrides={{
+    cornerShape: 'squircle',
+    radius: { md: '12px' },
+    tokens: {
+      '--dodo-ui-color-primary-solid': '#11855d',
+    },
+  }}
+>
+  {@render children()}
+</DodoProvider>
+```
+
+## Naming convention
+
+- Prefix: `--dodo-ui-*`
+- Colors: `--dodo-ui-color-*`
+- Palette: `--dodo-ui-color-palette-*`
+- Radius: `--dodo-ui-radius-*`
+- Spacing: `--dodo-ui-space-*`
+- Typography: `--dodo-ui-font-*`
+
+<div className="dodo-callout">
+  <strong>Rule of thumb:</strong> if a component needs a visual value, prefer a token. New
+  component-specific tokens are OK when they map back to the system.
+</div>

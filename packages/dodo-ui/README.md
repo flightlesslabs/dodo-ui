@@ -1,4 +1,4 @@
-﻿# @flightlesslabs/dodo-ui
+# @flightlesslabs/dodo-ui
 
 Dodo UI v2 — a Svelte 5 component library (token-driven, Bits UI wrapped internally).
 

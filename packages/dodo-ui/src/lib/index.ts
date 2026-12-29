@@ -8,13 +8,17 @@ export type {
 } from './components/Layout/DodoProvider/DodoProvider.svelte';
 
 export { default as DodoPreview } from './components/Layout/DodoPreview/DodoPreview.svelte';
-export type { DodoPreviewProps } from './components/Layout/DodoPreview/types.js';
+export type {
+  DodoPreviewProps,
+  DodoPreviewPadding,
+} from './components/Layout/DodoPreview/types.js';
 
 export { createDodoOverrideTokens } from './utils/dodo-overrides/create-dodo-overrides.js';
 export type {
   DodoColorRole,
   DodoColorRoleInput,
   DodoColorScale,
+  DodoCornerShape,
   DodoFontOverrides,
   DodoOverrides,
   DodoRadiusOverrides,
@@ -35,6 +39,7 @@ export type {
   ButtonColor,
   ButtonSize,
   ButtonRadius,
+  ButtonCornerShape,
   ButtonShadow,
   ButtonHighlight,
   ButtonBorderTone,

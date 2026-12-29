@@ -1,10 +1,11 @@
-﻿<script lang="ts" module>
+<script lang="ts" module>
   export type {
     ButtonBorderColor,
     ButtonBorderStyle,
     ButtonBorderTone,
     ButtonBorderWidth,
     ButtonColor,
+    ButtonCornerShape,
     ButtonHighlight,
     ButtonProps,
     ButtonRadius,
@@ -29,6 +30,7 @@
     color = 'primary',
     size = 'md',
     radius = 'md',
+    cornerShape,
     shadow = 'none',
     highlight = 'none',
     border = false,
@@ -42,12 +44,18 @@
     type = 'button',
     href,
     class: className = '',
+    style: styleProp = undefined,
     ref = $bindable(null),
     ...restProps
-  }: ButtonProps = $props();
+  }: ButtonProps & { style?: string } = $props();
 
   const isDisabled = $derived(disabled || loading);
   const forwardedProps = $derived(restProps as unknown as Record<string, unknown>);
+  const mergedStyle = $derived(
+    [cornerShape ? `--dodo-ui-corner-shape: ${cornerShape}` : undefined, styleProp]
+      .filter(Boolean)
+      .join('; ') || undefined,
+  );
 
   const classes = $derived(
     cn(
@@ -74,6 +82,7 @@
   <BitsButton.Root
     bind:ref
     class={classes}
+    style={mergedStyle}
     href={isDisabled ? undefined : href}
     aria-busy={loading || undefined}
     aria-disabled={isDisabled || undefined}
@@ -98,6 +107,7 @@
   <BitsButton.Root
     bind:ref
     class={classes}
+    style={mergedStyle}
     {type}
     disabled={isDisabled}
     aria-busy={loading || undefined}

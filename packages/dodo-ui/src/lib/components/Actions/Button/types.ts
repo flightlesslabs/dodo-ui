@@ -1,10 +1,11 @@
-﻿import type { Snippet } from 'svelte';
+import type { Snippet } from 'svelte';
 import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 
 export type ButtonVariant = 'solid' | 'soft' | 'ghost' | 'surface';
 export type ButtonColor = 'primary' | 'neutral' | 'success' | 'warning' | 'danger' | 'info';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 export type ButtonRadius = 'none' | 'sm' | 'md' | 'lg' | 'full';
+export type ButtonCornerShape = 'round' | 'squircle';
 export type ButtonShadow = 'none' | 'sm' | 'md' | 'lg';
 export type ButtonHighlight = 'none' | 'subtle' | 'strong';
 export type ButtonBorderTone = 'soft' | 'strong';
@@ -27,6 +28,8 @@ type CommonProps = {
   size?: ButtonSize;
   /** Corner radius. */
   radius?: ButtonRadius;
+  /** Corner shape (progressive enhancement; falls back to normal round corners). */
+  cornerShape?: ButtonCornerShape;
   /** Outer shadow elevation. */
   shadow?: ButtonShadow;
   /** Inner highlight/reflection. */

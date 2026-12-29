@@ -57,6 +57,9 @@
     --dodo-ui-radius-lg: 0.75rem;
     --dodo-ui-radius-full: 9999px;
 
+    /* Corner shape (progressive enhancement; browsers fallback to round corners) */
+    --dodo-ui-corner-shape: round;
+
     /* Border widths */
     --dodo-ui-border-width-thin: 1px;
     --dodo-ui-border-width-md: 2px;

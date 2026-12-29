@@ -1,8 +1,11 @@
-﻿@layer components {
+@layer components {
   .dodo-ui-DodoPreview {
     background: var(--dodo-ui-color-bg);
     color: var(--dodo-ui-color-text);
     border-radius: var(--dodo-ui-radius-lg);
+    @supports (corner-shape: round) {
+      corner-shape: var(--dodo-ui-corner-shape, round);
+    }
     min-width: 0;
   }
 

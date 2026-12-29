@@ -13,9 +13,13 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[?]` blocked/needs de
 - [x] Implement `Icon` (name/role/children, role map, provider integration).
 - [x] Close foundation gaps before Button: provider `iconRoles` merge + token escape hatch, icon uses provider role map, density semantic token overrides, confirm store API shape.
 - [x] Bundle local icon data for built-in role icons (offline/no runtime fetch) while keeping `@iconify/svelte` for public `name=...` (Phosphor roles bundled; add more as needed).
-- [ ] Implement `Button` (Bits UI base, full visual props, tokens, stories/tests). *(keep Button clean; no built-in toggle state)*
-- [ ] Implement `Link` (anchor-first component; Bits UI Button base, renders anchor when `href` present / button when action-only; link styling with color options + underline `none|hover|always`).
+- [x] Implement `Button` (Bits UI base, full visual props, tokens, stories/tests). *(keep Button clean; no built-in toggle state)*
+- [x] Implement `Link` (anchor-first component; Bits UI Button base, renders anchor when `href` present / button when action-only; link styling with color options + underline `none|hover|always`).
+- [x] Implement `DodoPreview` (public themed preview frame for Storybook/docs/side-by-side examples).
+- [x] Add AI/agent docs baseline (`AGENTS.md`, component manifest, llms, Storybook intro/AI pages, generate-ai-docs script).
+- [x] Storybook docs quality pass: full prop docs + meaningful examples for every public component (`DodoProvider`, `Icon`, `Button`, `Link`, `DodoPreview`).
 - [ ] Implement `Toggle` (generic boolean state component; snippet-only; `off/on` snippets; `pressed` bindable + `defaultPressed` + `onPressedChange`).
+- [x] Fix/confirm BOM-free source files (UTF-8 BOM found in multiple files; removed in this session) and keep formatting/tooling clean.
 
 ## Decisions still open (small)
 
@@ -28,11 +32,10 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[?]` blocked/needs de
 
 ## Backlog
 
-- [ ] `DodoPreview` component (public): themed preview frame for Storybook/docs/side-by-side examples (uses DodoProvider + token surface styles).
 - [ ] `IconButton` component.
 - [ ] More core components after token system stabilizes.
-- [ ] Storybook docs: full prop docs + plenty of examples for every component (agent-authored).
 - [ ] Storybook docs polish + GitHub Pages deploy workflow (`/dodo-ui/` base path).
 - [ ] Future packages in monorepo (e.g. data grid).
 - [ ] Publish pipeline / npm release flow with Changesets.
 - [ ] Migration notes from v1 (optional).
+- [ ] (Parked research) Decide on elevation/shadow interaction tokens and optional haptic/sound feedback API (`docs/research/haptics-and-elevation.md`).

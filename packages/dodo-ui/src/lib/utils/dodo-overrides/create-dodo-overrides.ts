@@ -1,4 +1,4 @@
-﻿import type { DodoResolvedTheme } from '../../types/theme.js';
+import type { DodoResolvedTheme } from '../../types/theme.js';
 
 export type DodoColorScale =
   | readonly [
@@ -53,10 +53,14 @@ export type DodoFontOverrides = Partial<{
   mono: string;
 }>;
 
+export type DodoCornerShape = 'round' | 'squircle';
+
 export type DodoOverrides = {
   colors?: Partial<Record<DodoColorRole, DodoColorRoleInput>>;
   radius?: DodoRadiusOverrides;
   font?: DodoFontOverrides;
+  /** Corner shape for rounded corners (progressive enhancement). */
+  cornerShape?: DodoCornerShape;
   /** Raw --dodo-ui-* CSS var escape hatch (wins over friendly keys). */
   tokens?: Partial<Record<`--dodo-ui-${string}`, string | number>>;
 };
@@ -139,6 +143,10 @@ export function createDodoOverrideTokens(
     for (const [key, value] of Object.entries(overrides.font)) {
       if (value != null) out[`--dodo-ui-font-${key}`] = String(value);
     }
+  }
+
+  if (overrides.cornerShape) {
+    out['--dodo-ui-corner-shape'] = overrides.cornerShape;
   }
 
   if (overrides.tokens) {

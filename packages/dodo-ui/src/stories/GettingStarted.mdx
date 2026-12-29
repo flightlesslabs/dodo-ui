@@ -1,0 +1,64 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Docs / Getting Started" />
+
+<div className="dodo-kicker">Start here</div>
+
+# Getting Started
+
+Set up Dodo UI in a Svelte 5 app with a global provider and token-driven styles.
+
+## 1) Install
+
+```bash
+pnpm add @flightlesslabs/dodo-ui
+```
+
+## 2) Wrap your app with `DodoProvider`
+
+Use one **global** provider at the app root. This gives components theme/density context and (by default) syncs theme to the document root.
+
+```svelte
+<script lang="ts">
+  import { DodoProvider } from '@flightlesslabs/dodo-ui';
+  let { children } = $props();
+</script>
+
+<DodoProvider global theme="light" density="comfortable">
+  {@render children()}
+</DodoProvider>
+```
+
+## 3) Use components
+
+```svelte
+<script lang="ts">
+  import { Button, Icon, Link } from '@flightlesslabs/dodo-ui';
+</script>
+
+<Button color="primary">
+  {#snippet prefix()}<Icon role="add" />{/snippet}
+  Create
+</Button>
+
+<Link href="https://example.com" underline="always">Learn more</Link>
+```
+
+## 4) Try dark mode and density
+
+```svelte
+<DodoProvider global theme="dark" density="compact">
+  {@render children()}
+</DodoProvider>
+```
+
+<div className="dodo-callout">
+  <strong>Tip:</strong> Use local <code>DodoProvider</code> / <code>DodoPreview</code> for scoped
+  previews. Use <code>global</code> only for the app root provider.
+</div>
+
+## Next
+
+- See **Docs / Theming** for overrides and token customization
+- See **Docs / Tokens** for the token system
+- Browse **Components** for props and examples

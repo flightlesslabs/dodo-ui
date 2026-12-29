@@ -1,4 +1,4 @@
-﻿<script lang="ts" module>
+<script lang="ts" module>
   export type { LinkColor, LinkProps, LinkSize, LinkUnderline } from './types.js';
 </script>
 

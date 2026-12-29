@@ -1,4 +1,4 @@
-﻿# Design Tokens
+# Design Tokens
 
 Goal: a token-driven design system. Components should consume tokens (CSS custom properties) rather than hardcoded values.
 

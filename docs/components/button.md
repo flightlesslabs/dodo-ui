@@ -1,4 +1,4 @@
-﻿# Button (spec)
+# Button (spec)
 
 Status: **implemented (v1, polishing)**
 

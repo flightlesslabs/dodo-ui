@@ -1,4 +1,4 @@
-﻿<script lang="ts" module>
+<script lang="ts" module>
   import type { Snippet } from 'svelte';
   import type { IconRoleMap, IconRoleValue } from '../../../config/icon-roles/icon-roles.js';
   import type {

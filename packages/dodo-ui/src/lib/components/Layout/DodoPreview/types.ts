@@ -1,7 +1,9 @@
-﻿import type { Snippet } from 'svelte';
+import type { Snippet } from 'svelte';
 import type { DodoDensity, DodoIconStyle, DodoThemeMode } from '../../../types/theme.js';
 import type { DodoOverrides } from '../../../utils/dodo-overrides/create-dodo-overrides.js';
 import type { IconRoleValue } from '../../../config/icon-roles/icon-roles.js';
+
+export type DodoPreviewPadding = 'sm' | 'md' | 'lg';
 
 export interface DodoPreviewProps {
   /** Preview content. */
@@ -19,7 +21,7 @@ export interface DodoPreviewProps {
   /** Optional label shown above preview content. */
   label?: string;
   /** Padding size. */
-  padding?: 'sm' | 'md' | 'lg';
+  padding?: DodoPreviewPadding;
   /** Show border. */
   border?: boolean;
   /** Custom class name. */

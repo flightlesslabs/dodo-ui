@@ -1,0 +1,94 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Docs / Theming" />
+
+<div className="dodo-kicker">Make it yours</div>
+
+# Theming
+
+Dodo UI is token-driven. Most visual changes should come from **tokens**, **provider settings**, or **overrides**.
+
+## Theme modes
+
+`DodoProvider` supports:
+
+- `light`
+- `dark`
+- `auto` (follows system preference)
+
+```svelte
+<DodoProvider global theme="auto">
+  {@render children()}
+</DodoProvider>
+```
+
+## Density
+
+Density remaps semantic control/spacing tokens.
+
+- `comfortable` (default)
+- `compact`
+
+```svelte
+<DodoProvider density="compact">
+  <Button>Compact button</Button>
+</DodoProvider>
+```
+
+## Global vs scoped providers
+
+- **Global provider** (`global`): app root. Can sync store and root `data-theme` / `data-density`.
+- **Scoped provider**: local theme/density override for a section or preview.
+
+```svelte
+<DodoProvider global theme="light">
+  <App />
+
+  <DodoProvider theme="dark">
+    <SidebarPreview />
+  </DodoProvider>
+</DodoProvider>
+```
+
+## Overrides (friendly)
+
+Use `overrides` for common customization (colors, radius, font, corner shape).
+
+```svelte
+<DodoProvider
+  global
+  theme="light"
+  overrides={{
+    cornerShape: 'squircle',
+    radius: { md: '0.75rem' },
+    font: { primary: 'Inter, sans-serif' },
+  }}
+>
+  {@render children()}
+</DodoProvider>
+```
+
+## Raw token escape hatch
+
+For full control, use `tokens` (or `overrides.tokens`). Raw token values win over friendly overrides.
+
+```svelte
+<DodoProvider
+  tokens={{
+    '--dodo-ui-color-primary-solid': '#7c3aed',
+    '--dodo-ui-radius-md': '1rem',
+  }}
+>
+  {@render children()}
+</DodoProvider>
+```
+
+## Dark previews in docs
+
+Use `DodoPreview` to show a dark example inside a light page.
+
+```svelte
+<DodoPreview theme="dark" label="Dark">
+  <Button color="primary">Button</Button>
+</DodoPreview>
+```

@@ -1,4 +1,4 @@
-﻿import type { Snippet } from 'svelte';
+import type { Snippet } from 'svelte';
 import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 
 export type LinkColor = 'primary' | 'neutral' | 'success' | 'warning' | 'danger' | 'info';

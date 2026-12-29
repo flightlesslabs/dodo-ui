@@ -1,4 +1,4 @@
-﻿# References / Inspiration
+# References / Inspiration
 
 Curated UI references for Dodo UI v2. Use these as inspiration for patterns, motion, and UX quality — not as copy/paste source.
 

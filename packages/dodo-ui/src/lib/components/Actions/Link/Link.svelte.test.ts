@@ -1,4 +1,4 @@
-﻿import { render } from '@testing-library/svelte';
+import { render } from '@testing-library/svelte';
 import { describe, expect, it } from 'vitest';
 import Harness from './Link.test.svelte';
 

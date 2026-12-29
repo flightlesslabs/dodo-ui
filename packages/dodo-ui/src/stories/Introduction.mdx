@@ -2,48 +2,64 @@
 
 <Meta title="Docs / Introduction" />
 
+<div className="dodo-kicker">Friendly Svelte 5 UI kit</div>
+
 # Dodo UI
 
-Dodo UI is a Svelte 5 component library focused on clean, token-driven design.
+Playful, clean, token-driven components for Svelte 5.
 
-## What you get
+Dodo UI gives you a small but solid foundation: consistent props, semantic tokens, and themeable building blocks you can shape into your own product.
 
-- **Svelte 5 components** with a simple API
-- **Design tokens** (`--dodo-ui-*`) for colors, spacing, radius, shadows, and motion
-- **Theming** with `DodoProvider` (light / dark / auto)
-- **Composable building blocks** like Button, Link, Icon, and preview helpers
+<div className="dodo-grid">
+  <div className="dodo-card">
+    <h3>🎨 Token-driven</h3>
+    <p>
+      Colors, spacing, radius, shadows, and motion come from <code>--dodo-ui-*</code> tokens.
+    </p>
+  </div>
+  <div className="dodo-card">
+    <h3>🌗 Themeable</h3>
+    <p>
+      Light, dark, and auto modes with <code>DodoProvider</code> and scoped previews.
+    </p>
+  </div>
+  <div className="dodo-card">
+    <h3>🧩 Svelte 5-native</h3>
+    <p>Simple APIs built for Svelte 5 snippets and modern app structure.</p>
+  </div>
+  <div className="dodo-card">
+    <h3>♿ Practical defaults</h3>
+    <p>Accessible states, focus rings, and predictable component behavior.</p>
+  </div>
+</div>
 
-## Quick start
+## Quick look
 
 ```svelte
-<script>
-  import { DodoProvider, Button } from '@flightlesslabs/dodo-ui';
+<script lang="ts">
+  import { DodoProvider, Button, Icon } from '@flightlesslabs/dodo-ui';
   let { children } = $props();
 </script>
 
 <DodoProvider global theme="light">
   {@render children()}
-  <Button color="primary">Hello Dodo</Button>
+
+  <Button color="primary">
+    {#snippet prefix()}<Icon role="add" />{/snippet}
+    Create something
+  </Button>
 </DodoProvider>
 ```
 
-## Principles
+## What's in this docs site
 
-- **Consistent**: components follow the same visual and prop patterns.
-- **Token-driven**: styling comes from Dodo tokens, not random values.
-- **Accessible by default**: focus states, disabled/loading states, semantic behavior.
-- **Flexible**: customize with props, tokens, and `DodoProvider` overrides.
+- **Getting Started** — install and app setup
+- **Theming** — theme, density, overrides, tokens
+- **Tokens** — design token system
+- **Components** — props, examples, and playgrounds
+- **AI / Reference** — compact machine-friendly reference
 
-## Dark previews
-
-Use `DodoPreview` when you want to show a dark-themed example inside a light page.
-
-```svelte
-<script>
-  import { DodoPreview, Button } from '@flightlesslabs/dodo-ui';
-</script>
-
-<DodoPreview theme="dark">
-  <Button color="primary">Dark preview</Button>
-</DodoPreview>
-```
+<div className="dodo-callout">
+  <strong>Dodo style tip:</strong> keep it playful in personality, clean in layout. Use tokens for
+  consistency and save the fun for the details.
+</div>

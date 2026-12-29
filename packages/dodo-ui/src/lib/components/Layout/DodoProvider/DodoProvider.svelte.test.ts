@@ -1,4 +1,4 @@
-﻿import { render, waitFor, cleanup } from '@testing-library/svelte';
+import { render, waitFor, cleanup } from '@testing-library/svelte';
 import { describe, expect, it, beforeEach, afterEach } from 'vitest';
 import DodoProvider from './DodoProvider.svelte';
 import { dodoTheme } from '../../../stores/dodo-theme/dodo-theme.svelte.js';

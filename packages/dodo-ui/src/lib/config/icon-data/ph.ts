@@ -1,4 +1,4 @@
-﻿export type BundledIconData = {
+export type BundledIconData = {
   body: string;
   width?: number;
   height?: number;

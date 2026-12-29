@@ -1,4 +1,4 @@
-﻿<script lang="ts">
+<script lang="ts">
   import Link from './Link.svelte';
   import type { LinkProps } from './Link.svelte';
 

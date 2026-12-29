@@ -1,4 +1,4 @@
-﻿# AGENTS.md (Dodo UI v2)
+# AGENTS.md (Dodo UI v2)
 
 This repo is the Dodo UI v2 workspace (`@flightlesslabs/dodo-ui`, Svelte 5).
 

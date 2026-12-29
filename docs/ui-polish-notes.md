@@ -1,4 +1,4 @@
-﻿# UI Polish Notes (Dodo UI v2)
+# UI Polish Notes (Dodo UI v2)
 
 Practical rules to apply when building components. Distilled from references (notably Emil Kowalski / aiforui.dev skills + common UI polish patterns).
 

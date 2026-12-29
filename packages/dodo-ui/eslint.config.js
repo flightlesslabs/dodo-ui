@@ -31,6 +31,6 @@ export default ts.config(
     },
   },
   {
-    ignores: ['dist/', 'build/', 'storybook-static/', 'node_modules/'],
+    ignores: ['dist/', 'build/', 'storybook-static/', 'node_modules/', '.svelte-kit/'],
   },
 );
