@@ -132,7 +132,7 @@ import type { DodoPreviewProps, DodoPreviewPadding } from '@flightlesslabs/dodo-
 
 <Story name="Playground" args={{}} {template} />
 
-<Story name="Light and Dark">
+<Story name="Light and Dark" asChild>
   <div style="display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
     <DodoPreview theme="light" label="Light">
       <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">

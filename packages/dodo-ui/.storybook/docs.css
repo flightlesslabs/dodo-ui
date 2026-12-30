@@ -1,21 +1,16 @@
-/* Playful-but-clean Storybook docs styling */
+/* Subtle, modern Storybook docs styling */
 :root {
-  --dodo-docs-green: #11855d;
-  --dodo-docs-blue: #1f66d1;
-  --dodo-docs-yellow: #f2c94c;
-  --dodo-docs-red: #e05a47;
-  --dodo-docs-ink: #1f2a26;
-  --dodo-docs-muted: #5f726a;
+  --dodo-docs-accent: #3e63dd;
+  --dodo-docs-ink: #1c1f2a;
+  --dodo-docs-muted: #6b7280;
   --dodo-docs-surface: #ffffff;
-  --dodo-docs-surface-soft: #f6fbf9;
-  --dodo-docs-border: #dbe7e2;
+  --dodo-docs-surface-soft: #f8f9fb;
+  --dodo-docs-border: #e6e7eb;
 }
 
 .sbdocs.sbdocs-wrapper {
-  background:
-    radial-gradient(circle at 10% 0%, rgba(31, 102, 209, 0.06), transparent 35%),
-    radial-gradient(circle at 90% 10%, rgba(17, 133, 93, 0.06), transparent 30%), #fcfefd;
-  padding: 32px 20px;
+  padding-top: 24px;
+  padding-bottom: 32px;
 }
 
 .sbdocs.sbdocs-content {
@@ -30,42 +25,32 @@
   letter-spacing: -0.01em;
 }
 
-.sbdocs h1 {
-  font-size: 2.2rem;
-  margin-bottom: 0.75rem;
-}
-
-.sbdocs p,
-.sbdocs li {
-  color: #31403a;
-}
-
 .sbdocs a {
-  color: var(--dodo-docs-blue);
+  color: var(--dodo-docs-accent);
 }
 
 .sbdocs .docblock-source {
   border: 1px solid var(--dodo-docs-border);
-  border-radius: 12px;
+  border-radius: 10px;
   box-shadow: none;
 }
 
 .sbdocs .docblock-argstable {
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
 }
 
 .sbdocs .sbdocs-preview {
   border: 1px solid var(--dodo-docs-border);
-  border-radius: 14px;
-  box-shadow: 0 1px 2px rgba(20, 30, 26, 0.04);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(16, 20, 29, 0.04);
 }
 
-/* Friendly callout blocks in MDX */
+/* Simple callout blocks in MDX */
 .dodo-callout {
   border: 1px solid var(--dodo-docs-border);
   background: var(--dodo-docs-surface-soft);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 14px 16px;
   margin: 16px 0;
 }
@@ -80,7 +65,7 @@
 .dodo-card {
   border: 1px solid var(--dodo-docs-border);
   background: var(--dodo-docs-surface);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 14px 16px;
 }
 
@@ -98,10 +83,10 @@
 .dodo-kicker {
   display: inline-block;
   font-size: 12px;
-  font-weight: 700;
-  color: var(--dodo-docs-green);
-  background: rgba(17, 133, 93, 0.1);
-  border: 1px solid rgba(17, 133, 93, 0.18);
+  font-weight: 600;
+  color: #4f5d78;
+  background: #f3f5f8;
+  border: 1px solid #e6e8ee;
   border-radius: 999px;
   padding: 4px 10px;
   margin-bottom: 10px;

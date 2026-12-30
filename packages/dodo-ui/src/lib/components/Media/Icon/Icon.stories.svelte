@@ -3,6 +3,7 @@
   import type { ComponentProps } from 'svelte';
   import Icon from './Icon.svelte';
   import DodoPreview from '../../Layout/DodoPreview/DodoPreview.svelte';
+  import StoryRow from '../../_internal/StoryRow.svelte';
 
   type IconStoryProps = ComponentProps<typeof Icon>;
 
@@ -125,10 +126,8 @@ import type { IconProps, IconRoleName, IconSize, IconColor } from '@flightlessla
 
 <Story name="Playground" args={{}} {template} />
 
-<Story name="Common Roles">
-  <div
-    style="display:flex; gap:16px; flex-wrap:wrap; align-items:center; color: var(--dodo-ui-color-text);"
-  >
+<Story name="Common Roles" asChild>
+  <StoryRow gap={16} color="var(--dodo-ui-color-text)">
     <Icon role="add" label="Add" />
     <Icon role="close" label="Close" />
     <Icon role="search" label="Search" />
@@ -138,31 +137,29 @@ import type { IconProps, IconRoleName, IconSize, IconColor } from '@flightlessla
     <Icon role="warning" label="Warning" />
     <Icon role="danger" label="Danger" />
     <Icon role="chevron-right" label="Next" />
-  </div>
+  </StoryRow>
 </Story>
 
-<Story name="Sizes">
-  <div
-    style="display:flex; gap:16px; flex-wrap:wrap; align-items:end; color: var(--dodo-ui-color-text);"
-  >
+<Story name="Sizes" asChild>
+  <StoryRow gap={16} align="end" color="var(--dodo-ui-color-text)">
     <Icon role="search" size="sm" label="Small" />
     <Icon role="search" size="md" label="Medium" />
     <Icon role="search" size="lg" label="Large" />
     <span style="font-size: 2rem; line-height: 1;"
       ><Icon role="search" size="inherit" label="Inherit" /></span
     >
-  </div>
+  </StoryRow>
 </Story>
 
-<Story name="Semantic Colors">
-  <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+<Story name="Semantic Colors" asChild>
+  <StoryRow gap={16}>
     <Icon role="info" color="primary" size="md" label="Primary" />
     <Icon role="info" color="neutral" size="md" label="Neutral" />
     <Icon role="check" color="success" size="md" label="Success" />
     <Icon role="warning" color="warning" size="md" label="Warning" />
     <Icon role="danger" color="danger" size="md" label="Danger" />
     <Icon role="info" color="info" size="md" label="Info" />
-  </div>
+  </StoryRow>
 </Story>
 
 <Story

@@ -9,16 +9,16 @@ const theme = create({
   brandImage: 'https://flightlesslabs.github.io/branding/dodo-circle-2.png',
   brandTarget: '_self',
 
-  // Playful but clean
-  colorPrimary: '#11855d', // dodo green
-  colorSecondary: '#1f66d1', // dodo blue
+  // Subtle, modern, light
+  colorPrimary: '#3e63dd',
+  colorSecondary: '#3e63dd',
 
   // UI
-  appBg: '#fbfdfc',
+  appBg: '#fbfbfc',
   appContentBg: '#ffffff',
   appPreviewBg: '#ffffff',
-  appBorderColor: '#dbe7e2',
-  appBorderRadius: 12,
+  appBorderColor: '#e6e7eb',
+  appBorderRadius: 8,
 
   // Typography
   fontBase:
@@ -26,21 +26,21 @@ const theme = create({
   fontCode: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace",
 
   // Text
-  textColor: '#1f2a26',
+  textColor: '#1c1f2a',
   textInverseColor: '#ffffff',
-  textMutedColor: '#5f726a',
+  textMutedColor: '#6b7280',
 
   // Toolbar
-  barTextColor: '#42544d',
-  barHoverColor: '#11855d',
-  barSelectedColor: '#1f66d1',
-  barBg: '#f6fbf9',
+  barTextColor: '#5b6170',
+  barHoverColor: '#3e63dd',
+  barSelectedColor: '#3e63dd',
+  barBg: '#ffffff',
 
   // Form
   inputBg: '#ffffff',
-  inputBorder: '#cfe0d8',
-  inputTextColor: '#1f2a26',
-  inputBorderRadius: 10,
+  inputBorder: '#d9dbe2',
+  inputTextColor: '#1c1f2a',
+  inputBorderRadius: 8,
 });
 
 addons.setConfig({
