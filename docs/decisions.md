@@ -9,6 +9,7 @@ Confirmed decisions for Dodo UI v2. Update this file when a decision is made or 
 - **Structure**: Monorepo structure now (future packages like data grid possible). Core package: `packages/dodo-ui`.
 - **Docs**: Storybook-only documentation. Deploy to GitHub Pages at `https://flightlesslabs.github.io/dodo-ui/*` (base path required). No separate docs app. Homepage update later.
 - **Storybook quality rule**: every public component must have full prop documentation in Storybook (all props documented) and plenty of meaningful examples/stories (variants, states, sizes, real use cases, edge cases). No useless/filler examples. Agent writes this documentation.
+- **Storybook code rule**: copy code must be correct and match the rendered story. No fake/mismatched code, no copying another component's snippet. If a story renders multiple components, the code shows those same components.
 - **Changesets (rule)**: Use Changesets. For **every change**, the agent must add a changeset `.md` entry (no hand-written changesets by user). Agent also handles versioning flow when requested.
 
 ## Tech / tooling
@@ -37,6 +38,7 @@ Confirmed decisions for Dodo UI v2. Update this file when a decision is made or 
 - **Color architecture**: semantic tokens for components + Radix scale as palette layer underneath.
 - **Color token naming**: `--dodo-ui-color-*` (includes `color` segment).
 - **Neutral gray**: Radix `Gray` scale.
+- **Color mapping (locked)**: Primary = Radix Indigo, Neutral = Radix Gray, Success = Radix Green, Warning = Radix Amber, Danger = Radix Red, Info = Radix Blue.
 - **Dark mode mechanism**: `data-theme="light" | "dark"` on provider wrapper + `color-scheme`. Nestable/local overrides supported.
 - **Color customization v1**: CSS variables as primary contract + provider escape hatch (typed override object mapping to CSS vars). No Vite plugin (not planned as primary path; global/local customization stays CSS-var + DodoProvider based).
 - **Overrides API (v1)**: `DodoProvider` accepts `overrides={{ colors, radius, font, tokens }}`. `colors` accepts role scales (12-step, array/object, or `{light,dark}`) mapped to palette + semantic `--dodo-ui-color-*` vars; `radius`/`font` map to friendly tokens; `overrides.tokens` (and top-level `tokens`) remain raw escape hatches. Merge: generated overrides < manual tokens.

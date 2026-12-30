@@ -3,7 +3,7 @@
   import type { ComponentProps } from 'svelte';
   import Button from './Button.svelte';
   import Icon from '../../Media/Icon/Icon.svelte';
-  import DodoPreview from '../../Layout/DodoPreview/DodoPreview.svelte';
+  import StoryRow from '../../_internal/StoryRow.svelte';
 
   type ButtonStoryProps = ComponentProps<typeof Button>;
 
@@ -256,44 +256,102 @@ import type { ButtonProps, ButtonVariant, ButtonColor, ButtonSize } from '@fligh
   <Button {...args}>Button</Button>
 {/snippet}
 
-{#snippet darkTemplate(args: ButtonStoryProps)}
-  <DodoPreview theme="dark">
-    <Button {...args}>Button</Button>
-  </DodoPreview>
-{/snippet}
+
 
 <Story name="Playground" args={{}} {template} />
 
-<Story name="Variants">
-  <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+<Story
+  name="Variants"
+  parameters={{
+    backgrounds: { default: 'light' },
+    docs: {
+      source: {
+        code: `<Button variant="solid" color="primary">Solid</Button>
+<Button variant="soft" color="primary">Soft</Button>
+<Button variant="ghost" color="primary">Ghost</Button>
+<Button variant="surface" color="primary">Surface</Button>`,
+      },
+    },
+  }}
+  asChild
+>
+  <StoryRow padding="4px">
     <Button variant="solid" color="primary">Solid</Button>
     <Button variant="soft" color="primary">Soft</Button>
     <Button variant="ghost" color="primary">Ghost</Button>
     <Button variant="surface" color="primary">Surface</Button>
-  </div>
+  </StoryRow>
 </Story>
 
-<Story name="Semantic Colors">
-  <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+<Story
+  name="Semantic Colors"
+  parameters={{
+    backgrounds: { default: 'light' },
+    docs: {
+      source: {
+        code: `<Button color="primary">Primary</Button>
+<Button color="neutral">Neutral</Button>
+<Button color="success">Success</Button>
+<Button color="warning">Warning</Button>
+<Button color="danger">Danger</Button>
+<Button color="info">Info</Button>`,
+      },
+    },
+  }}
+  asChild
+>
+  <StoryRow padding="4px">
     <Button color="primary">Primary</Button>
     <Button color="neutral">Neutral</Button>
     <Button color="success">Success</Button>
     <Button color="warning">Warning</Button>
     <Button color="danger">Danger</Button>
     <Button color="info">Info</Button>
-  </div>
+  </StoryRow>
 </Story>
 
-<Story name="Sizes">
-  <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+<Story
+  name="Sizes"
+  parameters={{
+    backgrounds: { default: 'light' },
+    docs: {
+      source: {
+        code: `<Button size="sm">Small</Button>
+<Button size="md">Medium</Button>
+<Button size="lg">Large</Button>`,
+      },
+    },
+  }}
+  asChild
+>
+  <StoryRow padding="4px">
     <Button size="sm">Small</Button>
     <Button size="md">Medium</Button>
     <Button size="lg">Large</Button>
-  </div>
+  </StoryRow>
 </Story>
 
-<Story name="With Icons">
-  <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+<Story
+  name="With Icons"
+  parameters={{
+    backgrounds: { default: 'light' },
+    docs: {
+      source: {
+        code: `<Button>
+  {#snippet prefix()}<Icon role="add" />{/snippet}
+  Add item
+</Button>
+
+<Button variant="soft" color="neutral">
+  Continue
+  {#snippet suffix()}<Icon role="chevron-right" />{/snippet}
+</Button>`,
+      },
+    },
+  }}
+  asChild
+>
+  <StoryRow padding="4px">
     <Button>
       {#snippet prefix()}<Icon role="add" />{/snippet}
       Add item
@@ -302,50 +360,88 @@ import type { ButtonProps, ButtonVariant, ButtonColor, ButtonSize } from '@fligh
       Continue
       {#snippet suffix()}<Icon role="chevron-right" />{/snippet}
     </Button>
-  </div>
-</Story>
-
-<Story name="Loading and Disabled">
-  <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-    <Button loading>Saving</Button>
-    <Button disabled>Disabled</Button>
-    <Button disabled variant="soft">Disabled soft</Button>
-  </div>
-</Story>
-
-<Story name="Border Options">
-  <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-    <Button variant="surface" color="neutral" border borderTone="soft">Soft border</Button>
-    <Button variant="surface" color="neutral" border borderTone="strong">Strong border</Button>
-    <Button variant="ghost" color="primary" border borderStyle="dashed">Dashed</Button>
-  </div>
-</Story>
-
-<Story name="Squircle Radius">
-  <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-    <Button cornerShape="squircle" radius="md">Squircle md</Button>
-    <Button cornerShape="squircle" radius="lg">Squircle lg</Button>
-    <Button cornerShape="squircle" radius="full" variant="soft">Squircle full</Button>
-  </div>
-</Story>
-
-<Story name="As Link">
-  <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-    <Button href="https://example.com" target="_blank" rel="noreferrer">Open link</Button>
-    <Button href="https://example.com" variant="soft" color="neutral">Soft link</Button>
-  </div>
+  </StoryRow>
 </Story>
 
 <Story
-  name="Dark"
-  args={{ variant: 'solid', color: 'primary' }}
-  template={darkTemplate}
+  name="Loading and Disabled"
   parameters={{
-    backgrounds: { default: 'dark' },
+    backgrounds: { default: 'light' },
     docs: {
       source: {
-        code: `<DodoPreview theme="dark">\n  <Button variant="solid" color="primary">Button</Button>\n</DodoPreview>`,
+        code: `<Button loading>Saving</Button>
+<Button disabled>Disabled</Button>
+<Button disabled variant="soft">Disabled soft</Button>`,
       },
     },
   }}
-/>
+  asChild
+>
+  <StoryRow padding="4px">
+    <Button loading>Saving</Button>
+    <Button disabled>Disabled</Button>
+    <Button disabled variant="soft">Disabled soft</Button>
+  </StoryRow>
+</Story>
+
+<Story
+  name="Border Options"
+  parameters={{
+    backgrounds: { default: 'light' },
+    docs: {
+      source: {
+        code: `<Button variant="surface" color="neutral" border borderTone="soft">Soft border</Button>
+<Button variant="surface" color="neutral" border borderTone="strong">Strong border</Button>
+<Button variant="ghost" color="primary" border borderStyle="dashed">Dashed</Button>`,
+      },
+    },
+  }}
+  asChild
+>
+  <StoryRow padding="4px">
+    <Button variant="surface" color="neutral" border borderTone="soft">Soft border</Button>
+    <Button variant="surface" color="neutral" border borderTone="strong">Strong border</Button>
+    <Button variant="ghost" color="primary" border borderStyle="dashed">Dashed</Button>
+  </StoryRow>
+</Story>
+
+<Story
+  name="Squircle Radius"
+  parameters={{
+    backgrounds: { default: 'light' },
+    docs: {
+      source: {
+        code: `<Button cornerShape="squircle" radius="md">Squircle md</Button>
+<Button cornerShape="squircle" radius="lg">Squircle lg</Button>
+<Button cornerShape="squircle" radius="full" variant="soft">Squircle full</Button>`,
+      },
+    },
+  }}
+  asChild
+>
+  <StoryRow padding="4px">
+    <Button cornerShape="squircle" radius="md">Squircle md</Button>
+    <Button cornerShape="squircle" radius="lg">Squircle lg</Button>
+    <Button cornerShape="squircle" radius="full" variant="soft">Squircle full</Button>
+  </StoryRow>
+</Story>
+
+<Story
+  name="As Link"
+  parameters={{
+    backgrounds: { default: 'light' },
+    docs: {
+      source: {
+        code: `<Button href="https://example.com" target="_blank" rel="noreferrer">Open link</Button>
+<Button href="https://example.com" variant="soft" color="neutral">Soft link</Button>`,
+      },
+    },
+  }}
+  asChild
+>
+  <StoryRow padding="4px">
+    <Button href="https://example.com" target="_blank" rel="noreferrer">Open link</Button>
+    <Button href="https://example.com" variant="soft" color="neutral">Soft link</Button>
+  </StoryRow>
+</Story>
+

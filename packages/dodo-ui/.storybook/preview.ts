@@ -1,22 +1,30 @@
 import type { Preview } from '@storybook/svelte-vite';
+import { addons } from 'storybook/preview-api';
 import '../src/lib/styles/index.scss';
 import './docs.css';
 
+function applyThemeGlobals(globals: Record<string, unknown> = {}) {
+  const theme = globals.theme === 'dark' ? 'dark' : 'light';
+  const density = globals.density === 'compact' ? 'compact' : 'comfortable';
+
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.dataset.density = density;
+  document.documentElement.style.colorScheme = theme;
+  document.body.style.background = theme === 'dark' ? '#111111' : '#ffffff';
+  document.body.style.color = theme === 'dark' ? '#e5e7eb' : '#1f2a26';
+}
+
+try {
+  const channel = addons.getChannel();
+  channel.on('globalsUpdated', ({ globals }: { globals: Record<string, unknown> }) => {
+    applyThemeGlobals(globals);
+  });
+} catch {
+  // no-op: decorator will still apply theme for stories
+}
+
 const preview: Preview = {
   globalTypes: {
-    theme: {
-      name: 'Theme',
-      description: 'Dodo UI theme',
-      defaultValue: 'light',
-      toolbar: {
-        icon: 'circlehollow',
-        items: [
-          { value: 'light', title: 'Light' },
-          { value: 'dark', title: 'Dark' },
-        ],
-        dynamicTitle: true,
-      },
-    },
     density: {
       name: 'Density',
       description: 'Dodo UI density',
@@ -37,13 +45,7 @@ const preview: Preview = {
   },
   decorators: [
     (Story, context) => {
-      const theme = context.globals.theme === 'dark' ? 'dark' : 'light';
-      const density = context.globals.density === 'compact' ? 'compact' : 'comfortable';
-
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.dataset.density = density;
-      document.documentElement.style.colorScheme = theme;
-
+      applyThemeGlobals(context.globals as Record<string, unknown>);
       return Story();
     },
   ],

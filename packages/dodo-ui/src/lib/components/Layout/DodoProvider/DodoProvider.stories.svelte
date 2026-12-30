@@ -160,7 +160,7 @@ import type { DodoProviderProps, DodoTokenOverrides } from '@flightlesslabs/dodo
 
 <Story name="Playground" args={{ theme: 'light', density: 'comfortable' }} {template} />
 
-<Story name="Dark Scope">
+<Story name="Dark Scope" asChild>
   <DodoProvider theme="dark">
     <div
       style="padding: 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; background: var(--dodo-ui-color-bg); color: var(--dodo-ui-color-text);"
@@ -172,7 +172,7 @@ import type { DodoProviderProps, DodoTokenOverrides } from '@flightlesslabs/dodo
   </DodoProvider>
 </Story>
 
-<Story name="Compact Density">
+<Story name="Compact Density" asChild>
   <DodoProvider theme="light" density="compact">
     <div
       style="padding: 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; background: var(--dodo-ui-color-bg); color: var(--dodo-ui-color-text);"
@@ -185,7 +185,7 @@ import type { DodoProviderProps, DodoTokenOverrides } from '@flightlesslabs/dodo
   </DodoProvider>
 </Story>
 
-<Story name="Token Overrides">
+<Story name="Token Overrides" asChild>
   <DodoProvider
     theme="light"
     overrides={{ radius: { md: '2px' }, font: { primary: 'Georgia, serif' } }}

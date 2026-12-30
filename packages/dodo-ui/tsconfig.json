@@ -21,6 +21,7 @@
     "vite.config.ts",
     "vitest.config.ts",
     "svelte.config.js",
-    ".storybook/**/*.ts"
+    ".storybook/preview.ts",
+    ".storybook/main.ts"
   ]
 }

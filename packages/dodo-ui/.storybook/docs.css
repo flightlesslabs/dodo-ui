@@ -1,92 +1,118 @@
-/* Playful-but-clean Storybook docs styling */
+/* Subtle, modern Storybook docs styling (light/dark aware) */
 :root {
-  --dodo-docs-green: #11855d;
-  --dodo-docs-blue: #1f66d1;
-  --dodo-docs-yellow: #f2c94c;
-  --dodo-docs-red: #e05a47;
-  --dodo-docs-ink: #1f2a26;
-  --dodo-docs-muted: #5f726a;
+  --dodo-docs-accent: #3e63dd;
+  --dodo-docs-ink: #1c1f2a;
+  --dodo-docs-muted: #6b7280;
   --dodo-docs-surface: #ffffff;
-  --dodo-docs-surface-soft: #f6fbf9;
-  --dodo-docs-border: #dbe7e2;
+  --dodo-docs-surface-soft: #f8f9fb;
+  --dodo-docs-border: #e6e7eb;
+  --dodo-docs-page-bg: #fcfcfd;
+  --dodo-docs-text: #3f4552;
+  --dodo-docs-shadow: rgba(16, 20, 29, 0.04);
+}
+
+[data-theme='dark'] {
+  --dodo-docs-accent: #8da5ff;
+  --dodo-docs-ink: #eceef2;
+  --dodo-docs-muted: #a0a6b3;
+  --dodo-docs-surface: #17191f;
+  --dodo-docs-surface-soft: #1d2027;
+  --dodo-docs-border: #2f3440;
+  --dodo-docs-page-bg: #111318;
+  --dodo-docs-text: #c9ced8;
+  --dodo-docs-shadow: rgba(0, 0, 0, 0.24);
 }
 
 .sbdocs.sbdocs-wrapper {
-  background:
-    radial-gradient(circle at 10% 0%, rgba(31, 102, 209, 0.06), transparent 35%),
-    radial-gradient(circle at 90% 10%, rgba(17, 133, 93, 0.06), transparent 30%), #fcfefd;
-  padding: 32px 20px;
+  background: var(--dodo-docs-page-bg);
+  padding-top: 24px;
+  padding-bottom: 32px;
 }
 
 .sbdocs.sbdocs-content {
   max-width: 1100px;
+  color: var(--dodo-docs-text);
 }
 
 .sbdocs h1,
 .sbdocs h2,
 .sbdocs h3,
-.sbdocs h4 {
+.sbdocs h4,
+.sbdocs h5,
+.sbdocs h6 {
   color: var(--dodo-docs-ink);
   letter-spacing: -0.01em;
 }
 
-.sbdocs h1 {
-  font-size: 2.2rem;
+.sbdocs.sbdocs-content h2 {
+  margin-top: 2rem !important;
   margin-bottom: 0.75rem;
+}
+
+.sbdocs.sbdocs-content h3 {
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
 }
 
 .sbdocs p,
 .sbdocs li {
-  color: #31403a;
+  color: var(--dodo-docs-text);
 }
 
-.sbdocs a {
-  color: var(--dodo-docs-blue);
+.sbdocs a:not([class*='dodo-ui-']) {
+  color: var(--dodo-docs-accent);
 }
 
 .sbdocs .docblock-source {
   border: 1px solid var(--dodo-docs-border);
-  border-radius: 12px;
+  border-radius: 10px;
   box-shadow: none;
 }
 
+.sbdocs .docblock-argstable,
+.sbdocs .docblock-argstable-body {
+  border-color: var(--dodo-docs-border);
+}
+
 .sbdocs .docblock-argstable {
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
 }
 
 .sbdocs .sbdocs-preview {
   border: 1px solid var(--dodo-docs-border);
-  border-radius: 14px;
-  box-shadow: 0 1px 2px rgba(20, 30, 26, 0.04);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px var(--dodo-docs-shadow);
 }
 
-/* Friendly callout blocks in MDX */
+/* Simple callout blocks in MDX */
 .dodo-callout {
   border: 1px solid var(--dodo-docs-border);
   background: var(--dodo-docs-surface-soft);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 14px 16px;
   margin: 16px 0;
+  color: var(--dodo-docs-text);
 }
 
-.dodo-grid {
+.sbdocs .dodo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px;
-  margin: 16px 0;
+  margin: 16px 0 28px !important;
 }
 
 .dodo-card {
   border: 1px solid var(--dodo-docs-border);
   background: var(--dodo-docs-surface);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 14px 16px;
 }
 
 .dodo-card h3 {
   margin: 0 0 6px;
   font-size: 1rem;
+  color: var(--dodo-docs-ink);
 }
 
 .dodo-card p {
@@ -98,11 +124,285 @@
 .dodo-kicker {
   display: inline-block;
   font-size: 12px;
-  font-weight: 700;
-  color: var(--dodo-docs-green);
-  background: rgba(17, 133, 93, 0.1);
-  border: 1px solid rgba(17, 133, 93, 0.18);
+  font-weight: 600;
+  color: var(--dodo-docs-muted);
+  background: var(--dodo-docs-surface-soft);
+  border: 1px solid var(--dodo-docs-border);
   border-radius: 999px;
   padding: 4px 10px;
   margin-bottom: 10px;
+}
+
+/* Dark mode adjustments for Storybook docs UI */
+[data-theme='dark'] .sbdocs.sbdocs-wrapper,
+[data-theme='dark'] .sbdocs .sbdocs-content {
+  background: var(--dodo-docs-page-bg);
+  color: var(--dodo-docs-text);
+}
+
+[data-theme='dark'] .sbdocs .docblock-code-toggle,
+[data-theme='dark'] .sbdocs .docblock-argstable th,
+[data-theme='dark'] .sbdocs .docblock-argstable td {
+  background: var(--dodo-docs-surface);
+  color: var(--dodo-docs-text);
+  border-color: var(--dodo-docs-border);
+}
+
+[data-theme='dark'] .sbdocs .docs-story {
+  background: transparent;
+}
+
+
+/* Dark mode: args table / controls / code / preview blocks */
+[data-theme='dark'] .sbdocs .docblock-argstable,
+[data-theme='dark'] .sbdocs .docblock-argstable tbody > tr > *,
+[data-theme='dark'] .sbdocs .docblock-argstable td,
+[data-theme='dark'] .sbdocs .docblock-argstable th {
+  background: #17191f !important;
+  color: #c9ced8 !important;
+  border-color: #2f3440 !important;
+}
+
+[data-theme='dark'] .sbdocs .docblock-argstable-head th,
+[data-theme='dark'] .sbdocs .docblock-argstable-head th span,
+[data-theme='dark'] .sbdocs .docblock-argstable thead th {
+  background: #1d2027 !important;
+  color: #a0a6b3 !important;
+}
+
+[data-theme='dark'] .sbdocs .docblock-argstable input:not([type='checkbox']):not([type='radio']),
+[data-theme='dark'] .sbdocs .docblock-argstable select,
+[data-theme='dark'] .sbdocs .docblock-argstable textarea {
+  background: #111318 !important;
+  color: #eceef2 !important;
+  border: 1px solid #3a3f4a !important;
+  box-shadow: none !important;
+}
+
+[data-theme='dark'] .sbdocs .docblock-argstable input[type='checkbox'],
+[data-theme='dark'] .sbdocs .docblock-argstable input[type='radio'] {
+  accent-color: #6e8eff;
+  border-color: #4a5261 !important;
+  box-shadow: none !important;
+}
+[data-theme='dark'] .sbdocs .docblock-argstable input[type='checkbox']:not(:focus-visible),
+[data-theme='dark'] .sbdocs .docblock-argstable input[type='radio']:not(:focus-visible) {
+  outline: none !important;
+}
+
+[data-theme='dark'] .sbdocs .docblock-argstable button,
+[data-theme='dark'] .sbdocs .docblock-argstable [role='button'] {
+  background: #232730 !important;
+  color: #eceef2 !important;
+  border: 1px solid #3a3f4a !important;
+  box-shadow: none !important;
+}
+
+[data-theme='dark'] .sbdocs .docblock-argstable button:hover,
+[data-theme='dark'] .sbdocs .docblock-argstable [role='button']:hover {
+  background: #2b303a !important;
+}
+
+[data-theme='dark'] .sbdocs .docblock-argstable label,
+[data-theme='dark'] .sbdocs .docblock-argstable p,
+[data-theme='dark'] .sbdocs .docblock-argstable span {
+  color: #c9ced8;
+}
+
+[data-theme='dark'] .sbdocs .docblock-source,
+[data-theme='dark'] .sbdocs .docblock-source > div,
+[data-theme='dark'] .sbdocs .docblock-source pre,
+[data-theme='dark'] .sbdocs pre.prismjs,
+[data-theme='dark'] .sbdocs .docs-story + div,
+[data-theme='dark'] .sbdocs .sbdocs-preview > div:last-child {
+  background: #17191f !important;
+  color: #eceef2 !important;
+  border-color: #2f3440 !important;
+}
+
+[data-theme='dark'] .sbdocs .docblock-source button,
+[data-theme='dark'] .sbdocs .docblock-code-toggle {
+  background: #232730 !important;
+  color: #eceef2 !important;
+  border-color: #3a3f4a !important;
+}
+
+[data-theme='dark'] .sbdocs .sbdocs-preview,
+[data-theme='dark'] .sbdocs .sbdocs-preview > div,
+[data-theme='dark'] .sbdocs .docs-story,
+[data-theme='dark'] .sbdocs .docs-story > div {
+  background: #111318 !important;
+  border-color: #2f3440 !important;
+}
+
+[data-theme='dark'] .sbdocs .sb-bar,
+[data-theme='dark'] .sbdocs .sbdocs-preview .sb-bar {
+  background: #17191f !important;
+  color: #c9ced8 !important;
+  border-color: #2f3440 !important;
+  box-shadow: none !important;
+}
+
+
+/* Dark mode: inline code */
+[data-theme='dark'] .sbdocs code:not(pre code) {
+  background: #1f2430 !important;
+  color: #d7dce6 !important;
+  border: 1px solid #343a46 !important;
+}
+
+/* Dark mode: syntax highlighting tokens (Storybook prism light theme override) */
+[data-theme='dark'] .sbdocs pre.prismjs,
+[data-theme='dark'] .sbdocs .docblock-source pre {
+  color: #e6e8ee !important;
+}
+[data-theme='dark'] .sbdocs .token.comment,
+[data-theme='dark'] .sbdocs .token.prolog,
+[data-theme='dark'] .sbdocs .token.doctype,
+[data-theme='dark'] .sbdocs .token.cdata { color: #8b93a1 !important; }
+[data-theme='dark'] .sbdocs .token.punctuation { color: #c3cad7 !important; }
+[data-theme='dark'] .sbdocs .token.property,
+[data-theme='dark'] .sbdocs .token.tag,
+[data-theme='dark'] .sbdocs .token.boolean,
+[data-theme='dark'] .sbdocs .token.number,
+[data-theme='dark'] .sbdocs .token.constant,
+[data-theme='dark'] .sbdocs .token.symbol,
+[data-theme='dark'] .sbdocs .token.deleted { color: #f29b8f !important; }
+[data-theme='dark'] .sbdocs .token.selector,
+[data-theme='dark'] .sbdocs .token.attr-name,
+[data-theme='dark'] .sbdocs .token.string,
+[data-theme='dark'] .sbdocs .token.char,
+[data-theme='dark'] .sbdocs .token.builtin,
+[data-theme='dark'] .sbdocs .token.inserted { color: #9fd3a6 !important; }
+[data-theme='dark'] .sbdocs .token.operator,
+[data-theme='dark'] .sbdocs .token.entity,
+[data-theme='dark'] .sbdocs .token.url,
+[data-theme='dark'] .sbdocs .language-css .token.string,
+[data-theme='dark'] .sbdocs .style .token.string { color: #d7dce6 !important; }
+[data-theme='dark'] .sbdocs .token.atrule,
+[data-theme='dark'] .sbdocs .token.attr-value,
+[data-theme='dark'] .sbdocs .token.keyword { color: #8db2ff !important; }
+[data-theme='dark'] .sbdocs .token.function,
+[data-theme='dark'] .sbdocs .token.class-name { color: #f0c674 !important; }
+[data-theme='dark'] .sbdocs .token.regex,
+[data-theme='dark'] .sbdocs .token.important,
+[data-theme='dark'] .sbdocs .token.variable { color: #e6b3a2 !important; }
+
+/* Dark mode: boolean toggle control in args table */
+[data-theme='dark'] .sbdocs .docblock-argstable label,
+[data-theme='dark'] .sbdocs .docblock-argstable label[aria-label] {
+  background: #1a1d24 !important;
+  color: #a0a6b3 !important;
+  border: 1px solid #3a3f4a !important;
+}
+[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[type='radio']) {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: #c9ced8 !important;
+}
+[data-theme='dark'] .sbdocs .docblock-argstable label span {
+  color: #a0a6b3 !important;
+  background: transparent !important;
+}
+
+/* Switch track */
+[data-theme='dark'] .sbdocs .docblock-argstable label input[role='switch'],
+[data-theme='dark'] .sbdocs .docblock-argstable label input[type='checkbox'] {
+  appearance: none;
+  background: #4a5261 !important;
+  border: 1px solid #6a7385 !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04) !important;
+}
+[data-theme='dark'] .sbdocs .docblock-argstable label input[role='switch']:checked,
+[data-theme='dark'] .sbdocs .docblock-argstable label input[type='checkbox']:checked {
+  background: #3e63dd !important;
+  border-color: #8da5ff !important;
+}
+
+/* Button-style boolean controls */
+[data-theme='dark'] .sbdocs .docblock-argstable button[role='switch'],
+[data-theme='dark'] .sbdocs .docblock-argstable button[aria-pressed] {
+  background: #2a2f39 !important;
+  color: #c9ced8 !important;
+  border: 1px solid #4a5261 !important;
+  box-shadow: none !important;
+}
+[data-theme='dark'] .sbdocs .docblock-argstable button[role='switch'][aria-checked='true'],
+[data-theme='dark'] .sbdocs .docblock-argstable button[aria-pressed='true'] {
+  background: #3e63dd !important;
+  color: #ffffff !important;
+  border-color: #8da5ff !important;
+}
+
+/* Segmented true/false label control (consistent sizing in both themes) */
+.sbdocs .docblock-argstable label:has(input[role='switch']),
+.sbdocs .docblock-argstable label:has(input[type='checkbox']) {
+  border-radius: 999px !important;
+  padding: 2px !important;
+  gap: 2px;
+}
+.sbdocs .docblock-argstable label:has(input[role='switch']) span,
+.sbdocs .docblock-argstable label:has(input[type='checkbox']) span {
+  border-radius: 999px !important;
+  padding: 2px 8px !important;
+  opacity: 0.45;
+  transition: background-color 120ms ease, color 120ms ease, opacity 120ms ease;
+}
+.sbdocs .docblock-argstable label:has(input[role='switch']:checked) span:last-child,
+.sbdocs .docblock-argstable label:has(input[type='checkbox']:checked) span:last-child,
+.sbdocs .docblock-argstable label:has(input[role='switch']:not(:checked)) span:first-of-type,
+.sbdocs .docblock-argstable label:has(input[type='checkbox']:not(:checked)) span:first-of-type {
+  font-weight: 600;
+  opacity: 1 !important;
+}
+.sbdocs .docblock-argstable label:has(input[role='switch']:checked) span:first-of-type,
+.sbdocs .docblock-argstable label:has(input[type='checkbox']:checked) span:first-of-type,
+.sbdocs .docblock-argstable label:has(input[role='switch']:not(:checked)) span:last-child,
+.sbdocs .docblock-argstable label:has(input[type='checkbox']:not(:checked)) span:last-child {
+  opacity: 0.45 !important;
+  background: transparent !important;
+}
+
+/* Dark theme colors */
+[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[role='switch']),
+[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[type='checkbox']) {
+  background: #1a1d24 !important;
+}
+[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[role='switch']:checked),
+[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[type='checkbox']:checked) {
+  background: #1a2235 !important;
+  border-color: #5f7fe6 !important;
+}
+[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[role='switch']:checked) span:last-child,
+[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[type='checkbox']:checked) span:last-child,
+[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[role='switch']:not(:checked)) span:first-of-type,
+[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[type='checkbox']:not(:checked)) span:first-of-type {
+  color: #ffffff !important;
+  background: #3e63dd !important;
+}
+
+/* Light theme colors */
+[data-theme='light'] .sbdocs .docblock-argstable label:has(input[role='switch']),
+[data-theme='light'] .sbdocs .docblock-argstable label:has(input[type='checkbox']) {
+  background: #f3f4f6 !important;
+}
+[data-theme='light'] .sbdocs .docblock-argstable label:has(input[role='switch']:checked) span:last-child,
+[data-theme='light'] .sbdocs .docblock-argstable label:has(input[type='checkbox']:checked) span:last-child,
+[data-theme='light'] .sbdocs .docblock-argstable label:has(input[role='switch']:not(:checked)) span:first-of-type,
+[data-theme='light'] .sbdocs .docblock-argstable label:has(input[type='checkbox']:not(:checked)) span:first-of-type {
+  color: #ffffff !important;
+  background: #1f66d1 !important;
+}
+
+[data-theme='dark'] .sbdocs .docblock-argstable td > span[class*='css-'] {
+  color: #d7dce6 !important;
+}
+
+/* Fallback: any active highlighted control pill inside args table */
+[data-theme='dark'] .sbdocs .docblock-argstable [class*='control'] [class*='active'],
+[data-theme='dark'] .sbdocs .docblock-argstable [class*='Boolean'] [class*='active'] {
+  background: #3e63dd !important;
+  color: #ffffff !important;
+  border-color: #8da5ff !important;
 }

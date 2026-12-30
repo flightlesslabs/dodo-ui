@@ -16,6 +16,7 @@
     --_btn-border-width: var(--dodo-ui-border-width-thin);
     --_btn-border-style: solid;
 
+    box-sizing: border-box;
     appearance: none;
     border: 0;
     margin: 0;
@@ -65,16 +66,26 @@
       outline-offset: var(--dodo-ui-focus-ring-offset);
     }
 
-    &:disabled,
-    &[aria-disabled='true'] {
+    &:disabled:not([data-loading='true']),
+    &[aria-disabled='true']:not([data-loading='true']) {
       opacity: var(--dodo-ui-opacity-disabled);
       cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    &[data-loading='true'] {
+      cursor: wait;
       box-shadow: none;
     }
 
     &.full-width {
       width: 100%;
     }
+  }
+
+  a.dodo-ui-Button {
+    display: inline-flex;
+    box-sizing: border-box;
   }
 
   .dodo-ui-Button__label {
@@ -91,6 +102,8 @@
     justify-content: center;
     flex-shrink: 0;
     color: inherit;
+    font-size: 1.25em;
+    line-height: 0;
   }
 
   /* Spacing rule: icon/affix gap to label must be <= outer padding.
