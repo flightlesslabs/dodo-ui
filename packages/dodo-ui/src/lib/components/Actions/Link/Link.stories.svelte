@@ -2,7 +2,6 @@
   import { defineMeta } from '@storybook/addon-svelte-csf';
   import type { ComponentProps } from 'svelte';
   import Link from './Link.svelte';
-  import DodoPreview from '../../Layout/DodoPreview/DodoPreview.svelte';
   import StoryRow from '../../_internal/StoryRow.svelte';
 
   type LinkStoryProps = ComponentProps<typeof Link>;
@@ -155,15 +154,22 @@ import type { LinkProps, LinkColor, LinkUnderline, LinkSize } from '@flightlessl
   <Link {...args}>Link</Link>
 {/snippet}
 
-{#snippet darkTemplate(args: LinkStoryProps)}
-  <DodoPreview theme="dark">
-    <Link {...args}>Link</Link>
-  </DodoPreview>
-{/snippet}
 
 <Story name="Playground" args={{}} {template} />
 
-<Story name="Underline Styles" asChild>
+<Story
+  name="Underline Styles"
+  parameters={{
+    docs: {
+      source: {
+        code: `<Link href="https://example.com" underline="hover">Hover underline</Link>
+<Link href="https://example.com" underline="always">Always underline</Link>
+<Link href="https://example.com" underline="none">No underline</Link>`,
+      },
+    },
+  }}
+  asChild
+>
   <StoryRow gap={16}>
     <Link href="https://example.com" underline="hover">Hover underline</Link>
     <Link href="https://example.com" underline="always">Always underline</Link>
@@ -171,7 +177,20 @@ import type { LinkProps, LinkColor, LinkUnderline, LinkSize } from '@flightlessl
   </StoryRow>
 </Story>
 
-<Story name="Semantic Colors" asChild>
+<Story name="Semantic Colors"
+  parameters={{
+    docs: {
+      source: {
+        code: `<Link href="https://example.com" color="primary">Primary</Link>
+<Link href="https://example.com" color="neutral">Neutral</Link>
+<Link href="https://example.com" color="success">Success</Link>
+<Link href="https://example.com" color="warning">Warning</Link>
+<Link href="https://example.com" color="danger">Danger</Link>
+<Link href="https://example.com" color="info">Info</Link>`,
+      },
+    },
+  }}
+  asChild>
   <StoryRow gap={16}>
     <Link href="https://example.com" color="primary">Primary</Link>
     <Link href="https://example.com" color="neutral">Neutral</Link>
@@ -182,7 +201,17 @@ import type { LinkProps, LinkColor, LinkUnderline, LinkSize } from '@flightlessl
   </StoryRow>
 </Story>
 
-<Story name="States" asChild>
+<Story name="States"
+  parameters={{
+    docs: {
+      source: {
+        code: `<Link href="https://example.com" loading>Loading</Link>
+<Link href="https://example.com" disabled>Disabled</Link>
+<Link disabled>Disabled action</Link>`,
+      },
+    },
+  }}
+  asChild>
   <StoryRow gap={16}>
     <Link href="https://example.com" loading>Loading</Link>
     <Link href="https://example.com" disabled>Disabled</Link>
@@ -190,16 +219,3 @@ import type { LinkProps, LinkColor, LinkUnderline, LinkSize } from '@flightlessl
   </StoryRow>
 </Story>
 
-<Story
-  name="Dark"
-  args={{ color: 'primary', underline: 'always' }}
-  template={darkTemplate}
-  parameters={{
-    backgrounds: { default: 'dark' },
-    docs: {
-      source: {
-        code: `<DodoPreview theme="dark">\n  <Link href="https://example.com" underline="always">Link</Link>\n</DodoPreview>`,
-      },
-    },
-  }}
-/>

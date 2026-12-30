@@ -2,7 +2,6 @@
   import { defineMeta } from '@storybook/addon-svelte-csf';
   import type { ComponentProps } from 'svelte';
   import Icon from './Icon.svelte';
-  import DodoPreview from '../../Layout/DodoPreview/DodoPreview.svelte';
   import StoryRow from '../../_internal/StoryRow.svelte';
 
   type IconStoryProps = ComponentProps<typeof Icon>;
@@ -118,15 +117,18 @@ import type { IconProps, IconRoleName, IconSize, IconColor } from '@flightlessla
   <Icon {...args} />
 {/snippet}
 
-{#snippet darkTemplate(args: IconStoryProps)}
-  <DodoPreview theme="dark">
-    <Icon {...args} />
-  </DodoPreview>
-{/snippet}
 
 <Story name="Playground" args={{}} {template} />
 
-<Story name="Common Roles" asChild>
+<Story name="Common Roles"
+  parameters={{
+    docs: { source: { code: `<Icon role="add" />
+<Icon role="close" />
+<Icon role="search" />
+<Icon role="loading" spin />
+<Icon role="check" />` } },
+  }}
+  asChild>
   <StoryRow gap={16} color="var(--dodo-ui-color-text)">
     <Icon role="add" label="Add" />
     <Icon role="close" label="Close" />
@@ -140,7 +142,13 @@ import type { IconProps, IconRoleName, IconSize, IconColor } from '@flightlessla
   </StoryRow>
 </Story>
 
-<Story name="Sizes" asChild>
+<Story name="Sizes"
+  parameters={{
+    docs: { source: { code: `<Icon role="search" size="sm" />
+<Icon role="search" size="md" />
+<Icon role="search" size="lg" />` } },
+  }}
+  asChild>
   <StoryRow gap={16} align="end" color="var(--dodo-ui-color-text)">
     <Icon role="search" size="sm" label="Small" />
     <Icon role="search" size="md" label="Medium" />
@@ -151,7 +159,13 @@ import type { IconProps, IconRoleName, IconSize, IconColor } from '@flightlessla
   </StoryRow>
 </Story>
 
-<Story name="Semantic Colors" asChild>
+<Story name="Semantic Colors"
+  parameters={{
+    docs: { source: { code: `<Icon role="info" color="primary" />
+<Icon role="check" color="success" />
+<Icon role="danger" color="danger" />` } },
+  }}
+  asChild>
   <StoryRow gap={16}>
     <Icon role="info" color="primary" size="md" label="Primary" />
     <Icon role="info" color="neutral" size="md" label="Neutral" />
@@ -162,16 +176,3 @@ import type { IconProps, IconRoleName, IconSize, IconColor } from '@flightlessla
   </StoryRow>
 </Story>
 
-<Story
-  name="Dark"
-  args={{ role: 'search', size: 'md', color: 'primary' }}
-  template={darkTemplate}
-  parameters={{
-    backgrounds: { default: 'dark' },
-    docs: {
-      source: {
-        code: `<DodoPreview theme="dark">\n  <Icon role="search" size="md" color="primary" />\n</DodoPreview>`,
-      },
-    },
-  }}
-/>

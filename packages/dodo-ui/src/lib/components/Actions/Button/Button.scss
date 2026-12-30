@@ -66,10 +66,15 @@
       outline-offset: var(--dodo-ui-focus-ring-offset);
     }
 
-    &:disabled,
-    &[aria-disabled='true'] {
+    &:disabled:not([data-loading='true']),
+    &[aria-disabled='true']:not([data-loading='true']) {
       opacity: var(--dodo-ui-opacity-disabled);
       cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    &[data-loading='true'] {
+      cursor: wait;
       box-shadow: none;
     }
 
@@ -97,6 +102,8 @@
     justify-content: center;
     flex-shrink: 0;
     color: inherit;
+    font-size: 1.25em;
+    line-height: 0;
   }
 
   /* Spacing rule: icon/affix gap to label must be <= outer padding.

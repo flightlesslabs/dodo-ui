@@ -16,7 +16,7 @@ Dodo UI is token-driven. Most visual changes should come from **tokens**, **prov
 - `dark`
 - `auto` (follows system preference)
 
-```svelte
+```html
 <DodoProvider global theme="auto">
   {@render children()}
 </DodoProvider>
@@ -29,7 +29,7 @@ Density remaps semantic control/spacing tokens.
 - `comfortable` (default)
 - `compact`
 
-```svelte
+```html
 <DodoProvider density="compact">
   <Button>Compact button</Button>
 </DodoProvider>
@@ -40,7 +40,7 @@ Density remaps semantic control/spacing tokens.
 - **Global provider** (`global`): app root. Can sync store and root `data-theme` / `data-density`.
 - **Scoped provider**: local theme/density override for a section or preview.
 
-```svelte
+```html
 <DodoProvider global theme="light">
   <App />
 
@@ -54,7 +54,7 @@ Density remaps semantic control/spacing tokens.
 
 Use `overrides` for common customization (colors, radius, font, corner shape).
 
-```svelte
+```html
 <DodoProvider
   global
   theme="light"
@@ -72,7 +72,7 @@ Use `overrides` for common customization (colors, radius, font, corner shape).
 
 For full control, use `tokens` (or `overrides.tokens`). Raw token values win over friendly overrides.
 
-```svelte
+```html
 <DodoProvider
   tokens={{
     '--dodo-ui-color-primary-solid': '#7c3aed',
@@ -87,7 +87,7 @@ For full control, use `tokens` (or `overrides.tokens`). Raw token values win ove
 
 Use `DodoPreview` to show a dark example inside a light page.
 
-```svelte
+```html
 <DodoPreview theme="dark" label="Dark">
   <Button color="primary">Button</Button>
 </DodoPreview>

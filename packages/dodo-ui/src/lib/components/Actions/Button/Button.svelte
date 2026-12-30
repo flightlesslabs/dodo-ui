@@ -86,7 +86,7 @@
     href={isDisabled ? undefined : href}
     aria-busy={loading || undefined}
     aria-disabled={isDisabled || undefined}
-    data-loading={loading || undefined}
+    data-loading={loading ? 'true' : undefined}
     tabindex={isDisabled ? -1 : undefined}
     {...forwardedProps}
   >
@@ -111,7 +111,7 @@
     {type}
     disabled={isDisabled}
     aria-busy={loading || undefined}
-    data-loading={loading || undefined}
+    data-loading={loading ? 'true' : undefined}
     {...forwardedProps}
   >
     {#if loading}

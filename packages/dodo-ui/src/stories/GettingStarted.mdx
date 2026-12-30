@@ -18,7 +18,7 @@ pnpm add @flightlesslabs/dodo-ui
 
 Use one **global** provider at the app root. This gives components theme/density context and (by default) syncs theme to the document root.
 
-```svelte
+```html
 <script lang="ts">
   import { DodoProvider } from '@flightlesslabs/dodo-ui';
   let { children } = $props();
@@ -31,7 +31,7 @@ Use one **global** provider at the app root. This gives components theme/density
 
 ## 3) Use components
 
-```svelte
+```html
 <script lang="ts">
   import { Button, Icon, Link } from '@flightlesslabs/dodo-ui';
 </script>
@@ -46,7 +46,7 @@ Use one **global** provider at the app root. This gives components theme/density
 
 ## 4) Try dark mode and density
 
-```svelte
+```html
 <DodoProvider global theme="dark" density="compact">
   {@render children()}
 </DodoProvider>

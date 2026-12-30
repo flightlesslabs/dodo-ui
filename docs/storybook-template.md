@@ -19,8 +19,14 @@ Use this template for every public component. Goal: full prop docs, meaningful e
   - key variants/sizes/states
   - one real composition example (slot/icon/content) when relevant
   - edge case only if real
-- **Dark mode**: include at least one `Dark` story using `DodoPreview theme="dark"`.
+- **Dark mode**: include at least one `Dark` story using `DodoPreview theme="dark"` when needed (skip if global theme toolbar already covers it and no dark-specific behavior).
 - Use Storybook global theme toolbar for interactive preview; use `DodoPreview` for explicit dark examples in docs.
+- **Copy code must be correct** (no bullshit):
+  - `docs.source.code` must be copy-pasteable and match what the story renders.
+  - If the story shows multiple components, the code must show those same components.
+  - If the story shows one component, the code shows one.
+  - Never copy another component's code into a different component story.
+  - Keep imports/names/props real (`Button` code for Button stories, `Link` for Link, etc.).
 
 ## Prop groups (standard)
 

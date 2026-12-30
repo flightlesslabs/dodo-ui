@@ -2,7 +2,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="AI / Reference" />
 
-# Dodo UI — AI Reference
+# Dodo UI â€” AI Reference
 
 Compact reference for AI/tools generating code with Dodo UI.
 
@@ -22,7 +22,7 @@ Compact reference for AI/tools generating code with Dodo UI.
 pnpm add @flightlesslabs/dodo-ui
 ```
 
-```svelte
+```html
 <script>
   import { DodoProvider, DodoPreview, Button, Link, Icon } from '@flightlesslabs/dodo-ui';
 </script>
@@ -30,7 +30,7 @@ pnpm add @flightlesslabs/dodo-ui
 
 ## App setup
 
-```svelte
+```html
 <script>
   import { DodoProvider } from '@flightlesslabs/dodo-ui';
   let { children } = $props();
@@ -52,7 +52,7 @@ pnpm add @flightlesslabs/dodo-ui
 
 ## Button
 
-```svelte
+```html
 <Button variant="solid" color="primary">Save</Button>
 <Button variant="soft" color="primary" border borderColor="neutral">Neutral border</Button>
 <Button loading>Loading</Button>
@@ -67,7 +67,7 @@ Main props: `variant`, `color`, `size`, `radius`, `shadow`, `highlight`, `border
 
 ## Link
 
-```svelte
+```html
 <Link href="https://example.com" underline="always">Link</Link>
 <Link onclick={() => doSomething()}>Action</Link>
 ```
@@ -76,7 +76,7 @@ Main props: `color`, `underline`, `size`, `external`, `loading`, `disabled`, `hr
 
 ## DodoPreview
 
-```svelte
+```html
 <DodoPreview theme="dark">
   <Button color="primary">Button</Button>
 </DodoPreview>

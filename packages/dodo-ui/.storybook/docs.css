@@ -44,6 +44,16 @@
   letter-spacing: -0.01em;
 }
 
+.sbdocs.sbdocs-content h2 {
+  margin-top: 2rem !important;
+  margin-bottom: 0.75rem;
+}
+
+.sbdocs.sbdocs-content h3 {
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
 .sbdocs p,
 .sbdocs li {
   color: var(--dodo-docs-text);
@@ -85,11 +95,11 @@
   color: var(--dodo-docs-text);
 }
 
-.dodo-grid {
+.sbdocs .dodo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px;
-  margin: 16px 0;
+  margin: 16px 0 28px !important;
 }
 
 .dodo-card {
@@ -172,6 +182,12 @@
 [data-theme='dark'] .sbdocs .docblock-argstable input[type='checkbox'],
 [data-theme='dark'] .sbdocs .docblock-argstable input[type='radio'] {
   accent-color: #6e8eff;
+  border-color: #4a5261 !important;
+  box-shadow: none !important;
+}
+[data-theme='dark'] .sbdocs .docblock-argstable input[type='checkbox']:not(:focus-visible),
+[data-theme='dark'] .sbdocs .docblock-argstable input[type='radio']:not(:focus-visible) {
+  outline: none !important;
 }
 
 [data-theme='dark'] .sbdocs .docblock-argstable button,
@@ -273,20 +289,120 @@
 [data-theme='dark'] .sbdocs .token.variable { color: #e6b3a2 !important; }
 
 /* Dark mode: boolean toggle control in args table */
-[data-theme='dark'] .sbdocs .docblock-argstable label {
-  background: #232730 !important;
+[data-theme='dark'] .sbdocs .docblock-argstable label,
+[data-theme='dark'] .sbdocs .docblock-argstable label[aria-label] {
+  background: #1a1d24 !important;
+  color: #a0a6b3 !important;
+  border: 1px solid #3a3f4a !important;
+}
+[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[type='radio']) {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
   color: #c9ced8 !important;
-  border-color: #3a3f4a !important;
 }
 [data-theme='dark'] .sbdocs .docblock-argstable label span {
-  color: #d7dce6 !important;
+  color: #a0a6b3 !important;
+  background: transparent !important;
 }
+
+/* Switch track */
 [data-theme='dark'] .sbdocs .docblock-argstable label input[role='switch'],
 [data-theme='dark'] .sbdocs .docblock-argstable label input[type='checkbox'] {
+  appearance: none;
   background: #4a5261 !important;
-  border-color: #5a6375 !important;
+  border: 1px solid #6a7385 !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04) !important;
 }
 [data-theme='dark'] .sbdocs .docblock-argstable label input[role='switch']:checked,
 [data-theme='dark'] .sbdocs .docblock-argstable label input[type='checkbox']:checked {
   background: #3e63dd !important;
+  border-color: #8da5ff !important;
+}
+
+/* Button-style boolean controls */
+[data-theme='dark'] .sbdocs .docblock-argstable button[role='switch'],
+[data-theme='dark'] .sbdocs .docblock-argstable button[aria-pressed] {
+  background: #2a2f39 !important;
+  color: #c9ced8 !important;
+  border: 1px solid #4a5261 !important;
+  box-shadow: none !important;
+}
+[data-theme='dark'] .sbdocs .docblock-argstable button[role='switch'][aria-checked='true'],
+[data-theme='dark'] .sbdocs .docblock-argstable button[aria-pressed='true'] {
+  background: #3e63dd !important;
+  color: #ffffff !important;
+  border-color: #8da5ff !important;
+}
+
+/* Segmented true/false label control (consistent sizing in both themes) */
+.sbdocs .docblock-argstable label:has(input[role='switch']),
+.sbdocs .docblock-argstable label:has(input[type='checkbox']) {
+  border-radius: 999px !important;
+  padding: 2px !important;
+  gap: 2px;
+}
+.sbdocs .docblock-argstable label:has(input[role='switch']) span,
+.sbdocs .docblock-argstable label:has(input[type='checkbox']) span {
+  border-radius: 999px !important;
+  padding: 2px 8px !important;
+  opacity: 0.45;
+  transition: background-color 120ms ease, color 120ms ease, opacity 120ms ease;
+}
+.sbdocs .docblock-argstable label:has(input[role='switch']:checked) span:last-child,
+.sbdocs .docblock-argstable label:has(input[type='checkbox']:checked) span:last-child,
+.sbdocs .docblock-argstable label:has(input[role='switch']:not(:checked)) span:first-of-type,
+.sbdocs .docblock-argstable label:has(input[type='checkbox']:not(:checked)) span:first-of-type {
+  font-weight: 600;
+  opacity: 1 !important;
+}
+.sbdocs .docblock-argstable label:has(input[role='switch']:checked) span:first-of-type,
+.sbdocs .docblock-argstable label:has(input[type='checkbox']:checked) span:first-of-type,
+.sbdocs .docblock-argstable label:has(input[role='switch']:not(:checked)) span:last-child,
+.sbdocs .docblock-argstable label:has(input[type='checkbox']:not(:checked)) span:last-child {
+  opacity: 0.45 !important;
+  background: transparent !important;
+}
+
+/* Dark theme colors */
+[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[role='switch']),
+[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[type='checkbox']) {
+  background: #1a1d24 !important;
+}
+[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[role='switch']:checked),
+[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[type='checkbox']:checked) {
+  background: #1a2235 !important;
+  border-color: #5f7fe6 !important;
+}
+[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[role='switch']:checked) span:last-child,
+[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[type='checkbox']:checked) span:last-child,
+[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[role='switch']:not(:checked)) span:first-of-type,
+[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[type='checkbox']:not(:checked)) span:first-of-type {
+  color: #ffffff !important;
+  background: #3e63dd !important;
+}
+
+/* Light theme colors */
+[data-theme='light'] .sbdocs .docblock-argstable label:has(input[role='switch']),
+[data-theme='light'] .sbdocs .docblock-argstable label:has(input[type='checkbox']) {
+  background: #f3f4f6 !important;
+}
+[data-theme='light'] .sbdocs .docblock-argstable label:has(input[role='switch']:checked) span:last-child,
+[data-theme='light'] .sbdocs .docblock-argstable label:has(input[type='checkbox']:checked) span:last-child,
+[data-theme='light'] .sbdocs .docblock-argstable label:has(input[role='switch']:not(:checked)) span:first-of-type,
+[data-theme='light'] .sbdocs .docblock-argstable label:has(input[type='checkbox']:not(:checked)) span:first-of-type {
+  color: #ffffff !important;
+  background: #1f66d1 !important;
+}
+
+[data-theme='dark'] .sbdocs .docblock-argstable td > span[class*='css-'] {
+  color: #d7dce6 !important;
+}
+
+/* Fallback: any active highlighted control pill inside args table */
+[data-theme='dark'] .sbdocs .docblock-argstable [class*='control'] [class*='active'],
+[data-theme='dark'] .sbdocs .docblock-argstable [class*='Boolean'] [class*='active'] {
+  background: #3e63dd !important;
+  color: #ffffff !important;
+  border-color: #8da5ff !important;
 }

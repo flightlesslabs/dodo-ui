@@ -8,7 +8,7 @@ const TOOL_ID = `${ADDON_ID}/tool`;
 const shared = {
   brandTitle: 'Dodo UI',
   brandUrl: 'https://flightlesslabs.github.io/dodo-ui/',
-  brandImage: 'https://flightlesslabs.github.io/branding/dodo-circle-2.png',
+  brandImage: 'https://flightlesslabs.github.io/branding/logo-with-text.png',
   brandTarget: '_self' as const,
   fontBase:
     "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
