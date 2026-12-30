@@ -16,6 +16,7 @@
     --_btn-border-width: var(--dodo-ui-border-width-thin);
     --_btn-border-style: solid;
 
+    box-sizing: border-box;
     appearance: none;
     border: 0;
     margin: 0;
@@ -75,6 +76,11 @@
     &.full-width {
       width: 100%;
     }
+  }
+
+  a.dodo-ui-Button {
+    display: inline-flex;
+    box-sizing: border-box;
   }
 
   .dodo-ui-Button__label {
