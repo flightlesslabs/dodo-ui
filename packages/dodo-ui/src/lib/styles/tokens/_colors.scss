@@ -113,6 +113,22 @@
     --dodo-ui-color-text-inverse: #ffffff;
     --dodo-ui-color-focus-ring: var(--dodo-ui-color-palette-primary-8);
 
+    /* Semantic - field/input */
+    --dodo-ui-field-bg: var(--dodo-ui-color-surface);
+    --dodo-ui-field-bg-hover: var(--dodo-ui-color-surface);
+    --dodo-ui-field-bg-disabled: var(--dodo-ui-color-palette-gray-2);
+    --dodo-ui-field-bg-readonly: var(--dodo-ui-color-palette-gray-2);
+    --dodo-ui-field-border: var(--dodo-ui-color-palette-gray-7);
+    --dodo-ui-field-border-hover: var(--dodo-ui-color-palette-gray-8);
+    --dodo-ui-field-border-focus: var(--dodo-ui-color-palette-primary-8);
+    --dodo-ui-field-border-invalid: var(--dodo-ui-color-palette-danger-8);
+    --dodo-ui-field-text: var(--dodo-ui-color-text);
+    --dodo-ui-field-placeholder: var(--dodo-ui-color-palette-gray-9);
+    --dodo-ui-field-affix: var(--dodo-ui-color-text-muted);
+    --dodo-ui-field-label: var(--dodo-ui-color-text);
+    --dodo-ui-field-message: var(--dodo-ui-color-text-muted);
+    --dodo-ui-field-message-error: var(--dodo-ui-color-palette-danger-11);
+
     /* Semantic - neutral */
     --dodo-ui-color-neutral-solid: var(--dodo-ui-color-palette-gray-9);
     --dodo-ui-color-neutral-solid-hover: var(--dodo-ui-color-palette-gray-10);
@@ -351,6 +367,22 @@
     --dodo-ui-color-text-muted: var(--dodo-ui-color-palette-gray-11);
     --dodo-ui-color-text-inverse: #111111;
     --dodo-ui-color-focus-ring: var(--dodo-ui-color-palette-primary-8);
+
+    /* Semantic - field/input */
+    --dodo-ui-field-bg: var(--dodo-ui-color-palette-gray-2);
+    --dodo-ui-field-bg-hover: var(--dodo-ui-color-palette-gray-2);
+    --dodo-ui-field-bg-disabled: var(--dodo-ui-color-palette-gray-3);
+    --dodo-ui-field-bg-readonly: var(--dodo-ui-color-palette-gray-3);
+    --dodo-ui-field-border: var(--dodo-ui-color-palette-gray-7);
+    --dodo-ui-field-border-hover: var(--dodo-ui-color-palette-gray-8);
+    --dodo-ui-field-border-focus: var(--dodo-ui-color-palette-primary-8);
+    --dodo-ui-field-border-invalid: var(--dodo-ui-color-palette-danger-8);
+    --dodo-ui-field-text: var(--dodo-ui-color-text);
+    --dodo-ui-field-placeholder: var(--dodo-ui-color-palette-gray-9);
+    --dodo-ui-field-affix: var(--dodo-ui-color-text-muted);
+    --dodo-ui-field-label: var(--dodo-ui-color-text);
+    --dodo-ui-field-message: var(--dodo-ui-color-text-muted);
+    --dodo-ui-field-message-error: var(--dodo-ui-color-palette-danger-11);
 
     /* Semantic - neutral */
     --dodo-ui-color-neutral-solid: var(--dodo-ui-color-palette-gray-9);
