@@ -30,6 +30,42 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[?]` blocked/needs de
 - [ ] Exact token naming/taxonomy and Radix scale mapping (spacing scale locked; color/semantic naming still open).
 - [x] Global store action shape kept small/explicit; `setResolvedTheme` retained as root-provider sync action.
 
+## Locked plan: Input / TextField system (token gaps first)
+
+> Locked direction (do this; don’t bikeshed during implementation unless a real blocker appears).
+
+- [ ] **Architecture (locked)**
+  - [ ] Build a **2-layer system**: `InputFrame` (public primitive) + `Input` (public default) / `Textarea` (public).
+  - [ ] `InputFrame` is the reusable visual shell for textbox-like controls (input, textarea, search, password, number/date/combo-style controls later).
+  - [ ] `Input`/`Textarea` handle native control semantics/bindings/attrs/refs; common cases should be one-liner.
+  - [ ] Keep inline `prefix` / `suffix` snippets (consistent with Button/Link). No attached InputGroup/addon system yet (later).
+- [ ] **Behavior/structure (locked)**
+  - [ ] Frame owns visual chrome: border/bg/radius/height/focus/invalid/disabled/readOnly states.
+  - [ ] Inner control is naked: no outline/border/background; fills available space (`flex:1; min-width:0`).
+  - [ ] Default focus behavior uses `:focus-within` on frame (no mandatory manual focus wiring). Optional forced `focused` prop allowed.
+  - [ ] Clicking frame padding/non-interactive affix area focuses inner control; do **not** steal clicks from interactive affix children (buttons/links/inputs).
+  - [ ] Use flex layout + gap/padding tokens (no negative-margin affix hacks like v1).
+  - [ ] Do not couple frame styles to a hardcoded child class (no `.InputBox` pattern). Style via frame contract (`input, textarea, [data-dodo-field-control]` / data attrs).
+  - [ ] Textarea/multiline support: frame supports top-aligned affixes and min-height behavior.
+- [ ] **Token gaps to close before component code (locked prerequisite)**
+  - [ ] Add/lock field semantic tokens (light + dark): `--dodo-ui-field-bg`, `--dodo-ui-field-bg-hover`, `--dodo-ui-field-bg-disabled`, `--dodo-ui-field-border`, `--dodo-ui-field-border-hover`, `--dodo-ui-field-border-invalid`, `--dodo-ui-field-text`, `--dodo-ui-field-placeholder`, `--dodo-ui-field-affix` (and readonly token only if needed).
+  - [ ] Define focus+invalid rule and map to tokens (reuse `--dodo-ui-focus-ring-*`; decide invalid+focused border/ring behavior).
+  - [ ] Decide initial `InputFrame`/`Input` variants (minimal set, e.g. `outline`/`surface`/`soft`) and map to existing palette/semantic tokens.
+  - [ ] Confirm control height/padding/gap/radius/density tokens work for text inputs; add field-specific tokens only where Button/control tokens don’t fit.
+  - [ ] Define disabled/readOnly visual distinction (readonly should not look identical to disabled unless explicitly decided).
+  - [ ] Confirm affix/icon sizing + spacing uses existing tokens (no ad-hoc px values).
+- [ ] **Implementation stages (locked sequence)**
+  - [ ] **Stage F0 — Token/design prep:** add field tokens to `_colors.scss`/`_primitives.scss` (and docs/tokens notes as needed); verify dark+density.
+  - [ ] **Stage F1 — `InputFrame` primitive:** types (`types.ts`), component, SCSS, data-state attrs, prefix/suffix, multiline, click-to-focus behavior, tests for focus/disabled/invalid class logic where practical.
+  - [ ] **Stage F2 — `Input`:** wraps native input in `InputFrame`; bindable `value`/`ref`; passthrough native attrs; size/variant/radius/invalid/disabled/prefix/suffix; Storybook stories (default, prefix/suffix, search, password toggle, invalid, disabled, readonly, sizes, density, dark).
+  - [ ] **Stage F3 — `Textarea`:** wraps native textarea in `InputFrame` (multiline); rows/resize handling; stories + parity with Input states.
+  - [ ] **Stage F4 — Docs/AI sync:** update `docs/ai/component-manifest.json`, regenerate/check llms (`pnpm gen:ai-docs`, `pnpm gen:ai-docs:check`), export from `index.ts`, add changeset(s).
+  - [ ] **Stage F5 — Follow-ups (after frame is proven):** `Field`/`Label`/`FormMessage` wiring, `SearchField` convenience (if needed), password/clear patterns as examples, then Select/Combobox can reuse frame.
+- [ ] **Definition of done (per component)**
+  - [ ] No Bits UI type leakage; public types in `types.ts` when 3+ or union-prop modes; exported from `index.ts`.
+  - [ ] Token-driven (`--dodo-ui-*`), dark + density aware, native attrs passthrough to real control.
+  - [ ] Storybook stories: description, controls/args, meaningful examples, copyable code matching render, dark example.
+  - [ ] Manifest + llms updated and checked; tests/svelte-check clean as applicable; changeset added.
 ## Backlog
 
 - [ ] `IconButton` component.
