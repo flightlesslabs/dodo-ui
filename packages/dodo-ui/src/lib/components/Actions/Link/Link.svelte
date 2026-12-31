@@ -50,6 +50,22 @@
       className,
     ),
   );
+
+  function handleClick(event: MouseEvent) {
+    if (isDisabled) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    const onclick = (restProps as unknown as { onclick?: (event: MouseEvent) => void }).onclick;
+    onclick?.(event);
+  }
+
+  const passthroughProps = $derived.by(() => {
+    const rest = { ...(forwardedProps as Record<string, unknown>) };
+    delete rest.onclick;
+    return rest;
+  });
 </script>
 
 {#if isAnchor}
@@ -59,9 +75,10 @@
     href={isDisabled ? undefined : href}
     aria-busy={loading || undefined}
     aria-disabled={isDisabled || undefined}
-    data-loading={loading || undefined}
+    data-loading={loading ? 'true' : undefined}
     tabindex={isDisabled ? -1 : undefined}
-    {...forwardedProps}
+    {...passthroughProps}
+    onclick={handleClick}
     target={computedTarget}
     rel={computedRel}
   >
@@ -85,8 +102,9 @@
     {type}
     disabled={isDisabled}
     aria-busy={loading || undefined}
-    data-loading={loading || undefined}
-    {...forwardedProps}
+    data-loading={loading ? 'true' : undefined}
+    {...passthroughProps}
+    onclick={handleClick}
   >
     {#if loading}
       <span class="dodo-ui-Link__spinner" aria-hidden="true">

@@ -1,3 +1,5 @@
+> **Internal spec (dev notes).** Not user-facing docs. Source of truth for public API = code/types + Storybook stories + `docs/ai/component-manifest.json` (and generated `packages/dodo-ui/public/llms.txt`).
+
 # Icon (spec draft)
 
 Status: **planned (3rd component, supports Button/DodoProvider)**

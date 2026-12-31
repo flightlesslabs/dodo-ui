@@ -5,7 +5,7 @@ export type DodoThemeMode = 'light' | 'dark' | 'auto';
 export type DodoResolvedTheme = 'light' | 'dark';
 
 /** Density modes for component spacing/size. */
-export type DodoDensity = 'comfortable' | 'compact';
+export type DodoDensity = 'compact' | 'normal' | 'comfortable';
 
 /** Icon style preference for role-based icons. */
 export type DodoIconStyle = 'line' | 'solid' | 'duotone' | 'color';

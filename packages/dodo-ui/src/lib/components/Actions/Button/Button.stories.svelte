@@ -4,18 +4,45 @@
   import Button from './Button.svelte';
   import Icon from '../../Media/Icon/Icon.svelte';
   import StoryRow from '../../_internal/StoryRow.svelte';
+  import DodoProvider from '../../Layout/DodoProvider/DodoProvider.svelte';
 
   type ButtonStoryProps = ComponentProps<typeof Button>;
 
   const description = `
-Button is the primary action component in Dodo UI. It wraps Bits UI Button behavior but exposes a Dodo-owned API.
+Primary action component for Dodo UI. Wraps Bits UI behavior internally but exposes a Dodo-owned API.
 
-Use it for actions (submit, confirm, open, save). When \`href\` is provided it renders as an anchor while keeping button styling.
+## When to use
+- Trigger an action (save, submit, confirm, open dialog)
+- Navigate when \`href\` is provided (renders as an anchor)
 
+## Import
 \`\`\`ts
 import { Button } from '@flightlesslabs/dodo-ui';
 import type { ButtonProps, ButtonVariant, ButtonColor, ButtonSize } from '@flightlesslabs/dodo-ui';
 \`\`\`
+
+## Basic usage
+\`\`\`html
+<Button color="primary">Save</Button>
+<Button variant="soft" color="neutral">Cancel</Button>
+<Button href="/docs">Docs</Button>
+\`\`\`
+
+## Behavior / accessibility
+- Renders a button by default; renders an anchor when \`href\` is set.
+- \`loading\` shows a spinner, keeps the label visible, sets \`aria-busy\`, and blocks interaction.
+- Disabled/loading anchors are rendered non-navigable and clicks are blocked.
+- Native button/anchor attributes pass through (\`id\`, \`aria-*\`, \`data-*\`, \`form\`, \`target\`, \`rel\`, etc.).
+- For custom loading announcements, pass \`aria-label\` (e.g. \`aria-label="Saving…"\`).
+
+## Theming
+- Uses Dodo tokens (\`--dodo-ui-*\`).
+- Border emphasis is controlled globally via \`DodoProvider borderTone\` and \`--dodo-ui-control-border-width\`.
+
+## Related
+- [Link](?path=/docs/components-actions-link--docs)
+- [DodoProvider](?path=/docs/components-layout-dodoprovider--docs)
+- [Icon](?path=/docs/components-media-icon--docs)
 `;
 
   const { Story } = defineMeta({
@@ -62,11 +89,14 @@ import type { ButtonProps, ButtonVariant, ButtonColor, ButtonSize } from '@fligh
       },
       color: {
         control: { type: 'select' },
-        options: ['primary', 'neutral', 'success', 'warning', 'danger', 'info'],
+        options: ['primary', 'secondary', 'neutral', 'success', 'warning', 'danger', 'info'],
         description: 'Semantic color role.',
         table: {
           category: 'Appearance',
-          type: { summary: "'primary' | 'neutral' | 'success' | 'warning' | 'danger' | 'info'" },
+          type: {
+            summary:
+              "'primary' | 'secondary' | 'neutral' | 'success' | 'warning' | 'danger' | 'info'",
+          },
           defaultValue: { summary: 'primary' },
         },
       },
@@ -83,11 +113,11 @@ import type { ButtonProps, ButtonVariant, ButtonColor, ButtonSize } from '@fligh
       radius: {
         control: { type: 'select' },
         options: ['none', 'sm', 'md', 'lg', 'full'],
-        description: 'Corner radius size.',
+        description: 'Corner radius override. When omitted, radius follows button size.',
         table: {
           category: 'Appearance',
           type: { summary: "'none' | 'sm' | 'md' | 'lg' | 'full'" },
-          defaultValue: { summary: 'md' },
+          defaultValue: { summary: 'follows size' },
         },
       },
       cornerShape: {
@@ -124,42 +154,14 @@ import type { ButtonProps, ButtonVariant, ButtonColor, ButtonSize } from '@fligh
 
       // Border
       border: {
-        control: { type: 'boolean' },
-        description: 'Enable border.',
+        control: { type: 'select' },
+        options: [false, true, 'solid', 'dashed'],
+        description:
+          'Border. `true`/`"solid"` enables a solid border; `"dashed"` enables a dashed border.',
         table: {
           category: 'Border',
-          type: { summary: 'boolean' },
+          type: { summary: "boolean | 'solid' | 'dashed'" },
           defaultValue: { summary: 'false' },
-        },
-      },
-      borderTone: {
-        control: { type: 'select' },
-        options: ['soft', 'strong'],
-        description: 'Border tone/strength.',
-        table: {
-          category: 'Border',
-          type: { summary: "'soft' | 'strong'" },
-          defaultValue: { summary: 'soft' },
-        },
-      },
-      borderStyle: {
-        control: { type: 'select' },
-        options: ['solid', 'dashed', 'dotted', 'double'],
-        description: 'Border line style.',
-        table: {
-          category: 'Border',
-          type: { summary: "'solid' | 'dashed' | 'dotted' | 'double'" },
-          defaultValue: { summary: 'solid' },
-        },
-      },
-      borderWidth: {
-        control: { type: 'select' },
-        options: ['thin', 'md', 'thick'],
-        description: 'Border width.',
-        table: {
-          category: 'Border',
-          type: { summary: "'thin' | 'md' | 'thick'" },
-          defaultValue: { summary: 'thin' },
         },
       },
       borderColor: {
@@ -226,6 +228,11 @@ import type { ButtonProps, ButtonVariant, ButtonColor, ButtonSize } from '@fligh
         description: 'Custom CSS class name.',
         table: { category: 'Advanced', type: { summary: 'string' } },
       },
+      style: {
+        control: { type: 'text' },
+        description: 'Inline styles (merged with internal corner-shape style when set).',
+        table: { category: 'Advanced', type: { summary: 'string' } },
+      },
       ref: {
         control: false,
         description: 'Bindable element reference (HTMLButtonElement/HTMLAnchorElement).',
@@ -236,13 +243,9 @@ import type { ButtonProps, ButtonVariant, ButtonColor, ButtonSize } from '@fligh
       variant: 'solid',
       color: 'primary',
       size: 'md',
-      radius: 'md',
       shadow: 'none',
       highlight: 'none',
       border: false,
-      borderTone: 'soft',
-      borderStyle: 'solid',
-      borderWidth: 'thin',
       borderColor: 'role',
       loading: false,
       disabled: false,
@@ -255,8 +258,6 @@ import type { ButtonProps, ButtonVariant, ButtonColor, ButtonSize } from '@fligh
 {#snippet template(args: ButtonStoryProps)}
   <Button {...args}>Button</Button>
 {/snippet}
-
-
 
 <Story name="Playground" args={{}} {template} />
 
@@ -290,6 +291,7 @@ import type { ButtonProps, ButtonVariant, ButtonColor, ButtonSize } from '@fligh
     docs: {
       source: {
         code: `<Button color="primary">Primary</Button>
+<Button color="secondary">Secondary</Button>
 <Button color="neutral">Neutral</Button>
 <Button color="success">Success</Button>
 <Button color="warning">Warning</Button>
@@ -302,6 +304,7 @@ import type { ButtonProps, ButtonVariant, ButtonColor, ButtonSize } from '@fligh
 >
   <StoryRow padding="4px">
     <Button color="primary">Primary</Button>
+    <Button color="secondary">Secondary</Button>
     <Button color="neutral">Neutral</Button>
     <Button color="success">Success</Button>
     <Button color="warning">Warning</Button>
@@ -390,19 +393,44 @@ import type { ButtonProps, ButtonVariant, ButtonColor, ButtonSize } from '@fligh
     backgrounds: { default: 'light' },
     docs: {
       source: {
-        code: `<Button variant="surface" color="neutral" border borderTone="soft">Soft border</Button>
-<Button variant="surface" color="neutral" border borderTone="strong">Strong border</Button>
-<Button variant="ghost" color="primary" border borderStyle="dashed">Dashed</Button>`,
+        code: `<Button variant="surface" color="neutral" border>Solid border</Button>
+<Button variant="soft" color="primary" border borderColor="neutral">Neutral border</Button>
+<Button variant="ghost" color="primary" border="dashed">Dashed border</Button>`,
       },
     },
   }}
   asChild
 >
   <StoryRow padding="4px">
-    <Button variant="surface" color="neutral" border borderTone="soft">Soft border</Button>
-    <Button variant="surface" color="neutral" border borderTone="strong">Strong border</Button>
-    <Button variant="ghost" color="primary" border borderStyle="dashed">Dashed</Button>
+    <Button variant="surface" color="neutral" border>Solid border</Button>
+    <Button variant="soft" color="primary" border borderColor="neutral">Neutral border</Button>
+    <Button variant="ghost" color="primary" border="dashed">Dashed border</Button>
   </StoryRow>
+</Story>
+
+<Story
+  name="Strong Border Tone (Provider)"
+  parameters={{
+    backgrounds: { default: 'light' },
+    docs: {
+      source: {
+        code: `<DodoProvider theme="light" borderTone="strong">
+  <Button variant="surface" color="neutral" border>Surface</Button>
+  <Button variant="soft" color="primary" border>Soft primary</Button>
+  <Button variant="ghost" color="secondary" border>Ghost secondary</Button>
+</DodoProvider>`,
+      },
+    },
+  }}
+  asChild
+>
+  <DodoProvider theme="light" borderTone="strong">
+    <StoryRow padding="4px">
+      <Button variant="surface" color="neutral" border>Surface</Button>
+      <Button variant="soft" color="primary" border>Soft primary</Button>
+      <Button variant="ghost" color="secondary" border>Ghost secondary</Button>
+    </StoryRow>
+  </DodoProvider>
 </Story>
 
 <Story
@@ -444,4 +472,3 @@ import type { ButtonProps, ButtonVariant, ButtonColor, ButtonSize } from '@fligh
     <Button href="https://example.com" variant="soft" color="neutral">Soft link</Button>
   </StoryRow>
 </Story>
-

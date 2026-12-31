@@ -1,4 +1,4 @@
-import { Meta } from '@storybook/addon-docs/blocks';
+﻿import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="Docs / Theming" />
 
@@ -26,8 +26,9 @@ Dodo UI is token-driven. Most visual changes should come from **tokens**, **prov
 
 Density remaps semantic control/spacing tokens.
 
-- `comfortable` (default)
 - `compact`
+- `normal` (default)
+- `comfortable`
 
 ```html
 <DodoProvider density="compact">
@@ -52,14 +53,13 @@ Density remaps semantic control/spacing tokens.
 
 ## Overrides (friendly)
 
-Use `overrides` for common customization (colors, radius, font, corner shape).
+Use `overrides` for common customization (colors, radius, font).
 
 ```html
 <DodoProvider
   global
   theme="light"
   overrides={{
-    cornerShape: 'squircle',
     radius: { md: '0.75rem' },
     font: { primary: 'Inter, sans-serif' },
   }}
@@ -92,3 +92,20 @@ Use `DodoPreview` to show a dark example inside a light page.
   <Button color="primary">Button</Button>
 </DodoPreview>
 ```
+
+## Border emphasis
+
+Border emphasis is a provider/global concern (not a per-button prop).
+
+```html
+<DodoProvider borderTone="strong">
+  <Button variant="surface" border>Strong border</Button>
+</DodoProvider>
+```
+
+## Next
+
+- [Components](?path=/docs/docs-components--docs)
+- [DodoProvider](?path=/docs/components-layout-dodoprovider--docs)
+- [DodoPreview](?path=/docs/components-layout-dodopreview--docs)
+

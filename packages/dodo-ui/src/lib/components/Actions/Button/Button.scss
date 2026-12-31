@@ -74,7 +74,7 @@
     }
 
     &[data-loading='true'] {
-      cursor: wait;
+      cursor: not-allowed;
       box-shadow: none;
     }
 
@@ -113,21 +113,24 @@
     --_btn-px: var(--dodo-ui-control-px-sm);
     --_btn-gap: var(--dodo-ui-control-gap-sm);
     --_btn-font-size: var(--dodo-ui-font-size-1);
+    --_btn-radius: var(--dodo-ui-control-radius-sm);
   }
   .dodo-ui-Button.size--md {
     --_btn-height: var(--dodo-ui-control-height-md);
     --_btn-px: var(--dodo-ui-control-px-md);
     --_btn-gap: var(--dodo-ui-control-gap-md);
     --_btn-font-size: var(--dodo-ui-font-size-2);
+    --_btn-radius: var(--dodo-ui-control-radius-md);
   }
   .dodo-ui-Button.size--lg {
     --_btn-height: var(--dodo-ui-control-height-lg);
     --_btn-px: var(--dodo-ui-control-px-lg);
     --_btn-gap: var(--dodo-ui-control-gap-lg);
     --_btn-font-size: var(--dodo-ui-font-size-3);
+    --_btn-radius: var(--dodo-ui-control-radius-lg);
   }
 
-  /* Radius */
+  /* Radius (explicit overrides) */
   .dodo-ui-Button.radius--none {
     --_btn-radius: var(--dodo-ui-radius-none);
   }
@@ -169,27 +172,12 @@
     --_btn-highlight: var(--dodo-ui-highlight-strong);
   }
 
-  /* Border width/style */
-  .dodo-ui-Button.border-width--thin {
-    --_btn-border-width: var(--dodo-ui-border-width-thin);
-  }
-  .dodo-ui-Button.border-width--md {
-    --_btn-border-width: var(--dodo-ui-border-width-md);
-  }
-  .dodo-ui-Button.border-width--thick {
-    --_btn-border-width: var(--dodo-ui-border-width-thick);
-  }
+  /* Border style (border width/tone come from provider/tokens) */
   .dodo-ui-Button.border-style--solid {
     --_btn-border-style: solid;
   }
   .dodo-ui-Button.border-style--dashed {
     --_btn-border-style: dashed;
-  }
-  .dodo-ui-Button.border-style--dotted {
-    --_btn-border-style: dotted;
-  }
-  .dodo-ui-Button.border-style--double {
-    --_btn-border-style: double;
   }
 
   .dodo-ui-Button.has-border {
@@ -208,6 +196,18 @@
     --_role-soft-fg: var(--dodo-ui-color-primary-soft-fg);
     --_role-border: var(--dodo-ui-color-primary-border);
     --_role-border-strong: var(--dodo-ui-color-primary-border-strong);
+  }
+  .dodo-ui-Button.color--secondary {
+    --_role-solid: var(--dodo-ui-color-secondary-solid);
+    --_role-solid-hover: var(--dodo-ui-color-secondary-solid-hover);
+    --_role-solid-active: var(--dodo-ui-color-secondary-solid-active);
+    --_role-solid-fg: var(--dodo-ui-color-secondary-solid-fg);
+    --_role-soft: var(--dodo-ui-color-secondary-soft);
+    --_role-soft-hover: var(--dodo-ui-color-secondary-soft-hover);
+    --_role-soft-active: var(--dodo-ui-color-secondary-soft-active);
+    --_role-soft-fg: var(--dodo-ui-color-secondary-soft-fg);
+    --_role-border: var(--dodo-ui-color-secondary-border);
+    --_role-border-strong: var(--dodo-ui-color-secondary-border-strong);
   }
   .dodo-ui-Button.color--neutral {
     --_role-solid: var(--dodo-ui-color-neutral-solid);
@@ -277,7 +277,7 @@
     --_btn-fg: var(--_role-solid-fg);
     --_btn-border-color: color-mix(in srgb, var(--_role-solid-fg) 30%, transparent);
   }
-  .dodo-ui-Button.variant--solid.border-tone--strong {
+  [data-dodo-ui-border-tone='strong'] .dodo-ui-Button.variant--solid.has-border {
     --_btn-border-color: color-mix(in srgb, var(--_role-solid-fg) 55%, transparent);
   }
 
@@ -288,7 +288,7 @@
     --_btn-fg: var(--_role-soft-fg);
     --_btn-border-color: var(--_role-border);
   }
-  .dodo-ui-Button.variant--soft.border-tone--strong {
+  [data-dodo-ui-border-tone='strong'] .dodo-ui-Button.variant--soft.has-border {
     --_btn-border-color: var(--_role-border-strong);
   }
 
@@ -299,7 +299,7 @@
     --_btn-fg: var(--_role-soft-fg);
     --_btn-border-color: var(--_role-border);
   }
-  .dodo-ui-Button.variant--ghost.border-tone--strong {
+  [data-dodo-ui-border-tone='strong'] .dodo-ui-Button.variant--ghost.has-border {
     --_btn-border-color: var(--_role-border-strong);
   }
 
@@ -310,7 +310,7 @@
     --_btn-fg: var(--_role-soft-fg);
     --_btn-border-color: var(--_role-border);
   }
-  .dodo-ui-Button.variant--surface.border-tone--strong {
+  [data-dodo-ui-border-tone='strong'] .dodo-ui-Button.variant--surface.has-border {
     --_btn-border-color: var(--_role-border-strong);
   }
 
@@ -318,7 +318,7 @@
   .dodo-ui-Button.border-color--neutral {
     --_btn-border-color: var(--dodo-ui-color-neutral-border);
   }
-  .dodo-ui-Button.border-color--neutral.border-tone--strong {
+  [data-dodo-ui-border-tone='strong'] .dodo-ui-Button.border-color--neutral.has-border {
     --_btn-border-color: var(--dodo-ui-color-neutral-border-strong);
   }
 

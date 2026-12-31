@@ -1,6 +1,8 @@
-# DodoProvider (spec draft)
+> **Internal spec (dev notes).** Not user-facing docs. Source of truth for public API = code/types + Storybook stories + `docs/ai/component-manifest.json` (and generated `packages/dodo-ui/public/llms.txt`).
 
-Status: **planned (first component)**
+# DodoProvider (spec)
+
+Status: **implemented (v1, polishing)**
 
 Category: `Layout`
 
@@ -8,72 +10,50 @@ Category: `Layout`
 
 Multi-purpose provider for Dodo UI. Works as **global root provider** and as **local nested scope**.
 
-## Confirmed decisions
+## Confirmed behavior
 
 - **Name**: `DodoProvider`.
-- **Theme modes**: `'light' | 'dark' | 'auto'` only.
-- **Default theme**: `'auto'` (recommended/accepted).
-- **Theme API**: controlled `theme` + `defaultTheme` supported.
-- **Density**: `'comfortable' | 'compact'`, default `'comfortable'`.
-- **Nesting**: nearest provider wins for context. Local provider does not overwrite global store.
-- **Global store**: rune-based global store, usable in `.svelte.ts`; small explicit API (state + actions). Root provider syncs global store only.
-- **Dark mode mechanism**: `data-theme="light" | "dark"` on provider wrapper + `color-scheme`.
-- **Icon roles**: accepts partial `iconRoles` override/merge over defaults.
-- **Icon style**: `iconStyle` prop; `line` required + fallback for role resolution.
-- **Customization v1**: CSS-var escape hatch / token overrides (details TBD), no Vite plugin now.
+- **Theme modes**: `'light' | 'dark' | 'auto'` (default `'auto'`).
+- **Theme API**: bindable `theme`, optional `defaultTheme`, `onThemeChange`, `onResolvedThemeChange`.
+- **Density**: `'compact' | 'normal' | 'comfortable'` (default `'normal'`, inheritable).
+- **Border tone**: `'soft' | 'strong'` (optional; inheritable via DOM scope attribute). Controls border emphasis for components that support borders (e.g. Button).
+- **Nesting**: nearest provider wins. Local provider inherits missing values from parent. Nested `global` is treated as local.
+- **Global store**: root/global provider syncs `dodoTheme` store (small explicit actions).
+- **Dark mode mechanism**: `data-theme` + `data-density` on provider wrapper (+ root `<html>` when global/root applies). `color-scheme` synced for global root.
+- **Icon roles**: accepts partial `iconRoles` override/merge over defaults/parent.
+- **Icon style**: `iconStyle` prop; default `'line'`.
+- **Customization**: `overrides` (friendly) + `tokens` (raw `--dodo-ui-*` escape hatch).
 
-## Responsibilities
-
-- Provide scoped context for components (theme, resolvedTheme, density, icon roles, iconStyle, config).
-- Apply theme/density via CSS variables/classes on a wrapper element (DOM scope).
-- Sync root/global provider state to global store.
-- Be SSR-safe.
-
-## API (draft)
+## API (current)
 
 ```ts
+export type DodoBorderTone = 'soft' | 'strong';
+
 export type DodoProviderProps = {
   children?: Snippet;
-
-  // theme
+  global?: boolean;
   theme?: 'light' | 'dark' | 'auto';
-  defaultTheme?: 'light' | 'dark' | 'auto'; // default: 'auto'
-
-  // density
-  density?: 'comfortable' | 'compact'; // default: 'comfortable'
-
-  // icons
+  defaultTheme?: 'light' | 'dark' | 'auto';
+  onThemeChange?: (next: DodoThemeMode) => void;
+  onResolvedThemeChange?: (next: DodoResolvedTheme) => void;
+  density?: 'compact' | 'normal' | 'comfortable';
+  borderTone?: DodoBorderTone; // inherited when omitted
+  iconStyle?: IconStyle;
   iconRoles?: Partial<IconRoleMap>;
-  iconStyle?: IconStyle; // default TBD (likely 'line')
-
+  overrides?: DodoOverrides;
+  tokens?: Partial<Record<`--dodo-ui-${string}`, string | number>>;
+  applyThemeToRoot?: boolean; // default true for global
   class?: string;
-  // token override escape hatch TBD
+  style?: string;
 };
 ```
 
-## Global store (draft)
+## Notes
 
-```ts
-export const dodoTheme = {
-  get theme(): 'light' | 'dark' | 'auto',
-  get resolvedTheme(): 'light' | 'dark',
-  get density(): 'comfortable' | 'compact',
-  setTheme(next: 'light' | 'dark' | 'auto'): void,
-  setDensity(next: 'comfortable' | 'compact'): void,
-};
-```
-
-(Exact name/API TBD, but keep small explicit actions; no ad-hoc mutation.)
+- `borderTone` is applied as `data-dodo-ui-border-tone` on the provider scope (and root when global applies). Absence means soft/default.
+- Prefer `overrides` for common customization; use `tokens` for low-level escape hatches.
 
 ## Open items
 
-- [x] Name: `DodoProvider`.
-- [x] Category: `Layout`.
-- [x] Global store name: `dodoTheme`.
-- [x] Default theme: `'auto'`.
-- [x] Default `iconStyle`: `'line'`.
-- [x] Wrapper: `div` with `display: contents` by default.
-- [ ] Final controlled/bindable pattern details for Svelte 5.
-- [ ] Token override prop shape.
 - [ ] Portal/overlay strategy for future Modal/Toast (store/context + portal root theme scope).
-- [ ] Exact shared file placement (`stores/`, config) following hashira rules.
+- [ ] Final controlled/bindable pattern details for Svelte 5 (current pattern works; revisit if API changes).

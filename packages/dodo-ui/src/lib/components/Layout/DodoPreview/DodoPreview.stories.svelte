@@ -7,14 +7,32 @@
   type DodoPreviewStoryProps = ComponentProps<typeof DodoPreview>;
 
   const description = `
-DodoPreview is a small themed preview frame for docs/examples. It wraps content in a local DodoProvider and applies Dodo background/border styling.
+Themed preview frame for docs/examples. Wraps content in a local DodoProvider and applies Dodo background/border styling.
 
-Use it in Storybook/docs to show a component in a specific theme or density without changing the global page theme.
+## When to use
+- Show light/dark previews side-by-side
+- Preview a component in a scoped density/theme without changing the app
 
+## Import
 \`\`\`ts
 import { DodoPreview } from '@flightlesslabs/dodo-ui';
 import type { DodoPreviewProps, DodoPreviewPadding } from '@flightlesslabs/dodo-ui';
 \`\`\`
+
+## Basic usage
+\`\`\`html
+<DodoPreview theme="dark" label="Dark">
+  <Button color="primary">Button</Button>
+</DodoPreview>
+\`\`\`
+
+## Notes
+- Built on \`DodoProvider\` (local scope).
+- Good for Storybook/docs demos; use \`DodoProvider global\` for app root.
+
+## Related
+- [DodoProvider](?path=/docs/components-layout-dodoprovider--docs)
+- [Theming](?path=/docs/docs-theming--docs)
 `;
 
   const { Story } = defineMeta({
@@ -77,19 +95,19 @@ import type { DodoPreviewProps, DodoPreviewPadding } from '@flightlesslabs/dodo-
       // Layout
       density: {
         control: { type: 'select' },
-        options: ['comfortable', 'compact'],
+        options: ['compact', 'normal', 'comfortable'],
         description: 'Density for this preview frame.',
         table: {
           category: 'Layout',
-          type: { summary: "'comfortable' | 'compact'" },
-          defaultValue: { summary: 'comfortable' },
+          type: { summary: "'compact' | 'normal' | 'comfortable'" },
+          defaultValue: { summary: 'normal' },
         },
       },
 
       // Icons
       iconStyle: {
         control: { type: 'select' },
-        options: ['line', 'fill', 'duotone', 'bold', 'thin'],
+        options: ['line', 'solid', 'duotone', 'color'],
         description: 'Icon style for this preview frame.',
         table: { category: 'Icons', type: { summary: 'DodoIconStyle' } },
       },
@@ -113,7 +131,7 @@ import type { DodoPreviewProps, DodoPreviewPadding } from '@flightlesslabs/dodo-
     },
     args: {
       theme: 'dark',
-      density: 'comfortable',
+      density: 'normal',
       padding: 'md',
       border: true,
       label: 'Preview',

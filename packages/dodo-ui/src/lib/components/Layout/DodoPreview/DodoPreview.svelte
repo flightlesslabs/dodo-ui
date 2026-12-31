@@ -11,7 +11,7 @@
   let {
     children,
     theme = 'dark',
-    density = 'comfortable',
+    density = 'normal',
     iconStyle,
     iconRoles,
     overrides,

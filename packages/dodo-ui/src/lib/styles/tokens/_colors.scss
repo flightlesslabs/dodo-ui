@@ -31,6 +31,20 @@
     --dodo-ui-color-palette-primary-11: #3a5bc7;
     --dodo-ui-color-palette-primary-12: #1f2d5c;
 
+    /* Palette - Secondary (Violet) */
+    --dodo-ui-color-palette-secondary-1: #fdfcfe;
+    --dodo-ui-color-palette-secondary-2: #faf8ff;
+    --dodo-ui-color-palette-secondary-3: #f4f0fe;
+    --dodo-ui-color-palette-secondary-4: #ebe4ff;
+    --dodo-ui-color-palette-secondary-5: #e1d9ff;
+    --dodo-ui-color-palette-secondary-6: #d4cafe;
+    --dodo-ui-color-palette-secondary-7: #c2b5f5;
+    --dodo-ui-color-palette-secondary-8: #aa99ec;
+    --dodo-ui-color-palette-secondary-9: #6e56cf;
+    --dodo-ui-color-palette-secondary-10: #654dc4;
+    --dodo-ui-color-palette-secondary-11: #6550b9;
+    --dodo-ui-color-palette-secondary-12: #2f265f;
+
     /* Palette - Success (Green) */
     --dodo-ui-color-palette-success-1: #fbfefc;
     --dodo-ui-color-palette-success-2: #f4fbf6;
@@ -130,6 +144,22 @@
     --dodo-ui-color-primary-soft-fg: var(--dodo-ui-color-palette-primary-11);
     --dodo-ui-color-primary-border: var(--dodo-ui-color-palette-primary-7);
     --dodo-ui-color-primary-border-strong: var(--dodo-ui-color-palette-primary-8);
+
+    /* Semantic - secondary */
+    --dodo-ui-color-secondary-solid: var(--dodo-ui-color-palette-secondary-9);
+    --dodo-ui-color-secondary-solid-hover: var(--dodo-ui-color-palette-secondary-10);
+    --dodo-ui-color-secondary-solid-active: color-mix(
+      in srgb,
+      var(--dodo-ui-color-palette-secondary-10) 82%,
+      black
+    );
+    --dodo-ui-color-secondary-solid-fg: #ffffff;
+    --dodo-ui-color-secondary-soft: var(--dodo-ui-color-palette-secondary-3);
+    --dodo-ui-color-secondary-soft-hover: var(--dodo-ui-color-palette-secondary-4);
+    --dodo-ui-color-secondary-soft-active: var(--dodo-ui-color-palette-secondary-5);
+    --dodo-ui-color-secondary-soft-fg: var(--dodo-ui-color-palette-secondary-11);
+    --dodo-ui-color-secondary-border: var(--dodo-ui-color-palette-secondary-7);
+    --dodo-ui-color-secondary-border-strong: var(--dodo-ui-color-palette-secondary-8);
 
     /* Semantic - success */
     --dodo-ui-color-success-solid: var(--dodo-ui-color-palette-success-9);
@@ -240,6 +270,20 @@
     --dodo-ui-color-palette-primary-11: #9eb1ff;
     --dodo-ui-color-palette-primary-12: #d6e1ff;
 
+    /* Palette - Secondary (Violet dark) */
+    --dodo-ui-color-palette-secondary-1: #14121f;
+    --dodo-ui-color-palette-secondary-2: #1b1525;
+    --dodo-ui-color-palette-secondary-3: #291f43;
+    --dodo-ui-color-palette-secondary-4: #33255b;
+    --dodo-ui-color-palette-secondary-5: #3c2e69;
+    --dodo-ui-color-palette-secondary-6: #473876;
+    --dodo-ui-color-palette-secondary-7: #56468b;
+    --dodo-ui-color-palette-secondary-8: #6958ad;
+    --dodo-ui-color-palette-secondary-9: #6e56cf;
+    --dodo-ui-color-palette-secondary-10: #7d66d9;
+    --dodo-ui-color-palette-secondary-11: #baa7ff;
+    --dodo-ui-color-palette-secondary-12: #e2ddfe;
+
     /* Palette - Success (Green dark) */
     --dodo-ui-color-palette-success-1: #0e1512;
     --dodo-ui-color-palette-success-2: #121b17;
@@ -331,6 +375,18 @@
     --dodo-ui-color-primary-soft-fg: var(--dodo-ui-color-palette-primary-11);
     --dodo-ui-color-primary-border: var(--dodo-ui-color-palette-primary-7);
     --dodo-ui-color-primary-border-strong: var(--dodo-ui-color-palette-primary-8);
+
+    /* Semantic - secondary */
+    --dodo-ui-color-secondary-solid: var(--dodo-ui-color-palette-secondary-9);
+    --dodo-ui-color-secondary-solid-hover: var(--dodo-ui-color-palette-secondary-10);
+    --dodo-ui-color-secondary-solid-active: #5f4ab8;
+    --dodo-ui-color-secondary-solid-fg: #ffffff;
+    --dodo-ui-color-secondary-soft: var(--dodo-ui-color-palette-secondary-3);
+    --dodo-ui-color-secondary-soft-hover: var(--dodo-ui-color-palette-secondary-4);
+    --dodo-ui-color-secondary-soft-active: var(--dodo-ui-color-palette-secondary-5);
+    --dodo-ui-color-secondary-soft-fg: var(--dodo-ui-color-palette-secondary-11);
+    --dodo-ui-color-secondary-border: var(--dodo-ui-color-palette-secondary-7);
+    --dodo-ui-color-secondary-border-strong: var(--dodo-ui-color-palette-secondary-8);
 
     /* Semantic - success */
     --dodo-ui-color-success-solid: var(--dodo-ui-color-palette-success-9);

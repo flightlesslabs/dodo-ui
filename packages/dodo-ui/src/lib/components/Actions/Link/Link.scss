@@ -49,9 +49,13 @@
       border-radius: var(--dodo-ui-radius-sm);
     }
 
-    &:disabled,
-    &[aria-disabled='true'] {
+    &:disabled:not([data-loading='true']),
+    &[aria-disabled='true']:not([data-loading='true']) {
       opacity: var(--dodo-ui-opacity-disabled);
+      cursor: not-allowed;
+    }
+
+    &[data-loading='true'] {
       cursor: not-allowed;
     }
   }
@@ -104,6 +108,11 @@
     --_link-color: var(--dodo-ui-color-primary-solid);
     --_link-color-hover: var(--dodo-ui-color-primary-solid-hover);
     --_link-color-active: var(--dodo-ui-color-primary-solid-active);
+  }
+  .dodo-ui-Link.color--secondary {
+    --_link-color: var(--dodo-ui-color-secondary-solid);
+    --_link-color-hover: var(--dodo-ui-color-secondary-solid-hover);
+    --_link-color-active: var(--dodo-ui-color-secondary-solid-active);
   }
   .dodo-ui-Link.color--neutral {
     --_link-color: var(--dodo-ui-color-text);

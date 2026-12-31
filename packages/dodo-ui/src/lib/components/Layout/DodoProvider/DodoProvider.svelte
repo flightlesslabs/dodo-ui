@@ -11,6 +11,8 @@
 
   export type DodoTokenOverrides = Partial<Record<`--dodo-ui-${string}`, string | number>>;
 
+  export type DodoBorderTone = 'soft' | 'strong';
+
   export interface DodoProviderProps {
     /** Content to render inside the provider scope. */
     children?: Snippet;
@@ -26,6 +28,8 @@
     onResolvedThemeChange?: (next: DodoResolvedTheme) => void;
     /** Density mode for the scoped UI. Inherits nearest provider when omitted. */
     density?: DodoDensity;
+    /** Border emphasis for components that support borders (e.g. Button). Inherits nearest provider when omitted. */
+    borderTone?: DodoBorderTone;
     /** Preferred icon style for role-based icons. Inherits nearest provider when omitted. */
     iconStyle?: DodoIconStyle;
     /** Partial icon role overrides merged over defaults/parent context. */
@@ -60,6 +64,7 @@
     onThemeChange,
     onResolvedThemeChange,
     density,
+    borderTone,
     iconStyle,
     iconRoles,
     overrides,
@@ -75,8 +80,14 @@
   const isGlobal = $derived(globalProp && !parentContext);
   const shouldApplyToRoot = $derived(isGlobal && (applyThemeToRoot ?? true));
 
+  function detectDomTheme(): DodoThemeMode | undefined {
+    if (typeof document === 'undefined') return undefined;
+    const t = document.documentElement.dataset.theme;
+    return t === 'light' || t === 'dark' ? t : undefined;
+  }
+
   let internalTheme = $state<DodoThemeMode>(
-    untrack(() => theme ?? defaultTheme ?? parentContext?.theme ?? 'auto'),
+    untrack(() => theme ?? defaultTheme ?? parentContext?.theme ?? detectDomTheme() ?? 'auto'),
   );
   let resolvedTheme = $state<DodoResolvedTheme>('light');
 
@@ -93,7 +104,23 @@
     if (isGlobal) return dodoTheme.theme;
     return internalTheme;
   });
-  const activeDensity = $derived(density ?? parentContext?.density ?? 'comfortable');
+
+  // For local rootless providers with no explicit theme/defaultTheme, follow root data-theme
+  // (helps Storybook/external theme controllers; explicit theme/defaultTheme still win).
+  $effect(() => {
+    if (theme !== undefined || defaultTheme !== undefined || parentContext) return;
+    if (typeof document === 'undefined') return;
+    const root = document.documentElement;
+    const read = () => {
+      const t = root.dataset.theme;
+      if (t === 'light' || t === 'dark') internalTheme = t;
+    };
+    read();
+    const obs = new MutationObserver(read);
+    obs.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => obs.disconnect();
+  });
+  const activeDensity = $derived(density ?? parentContext?.density ?? 'normal');
   const activeIconStyle = $derived(iconStyle ?? parentContext?.iconStyle ?? 'line');
   const mergedIconRoles = $derived({
     ...(parentContext?.iconRoles ?? defaultIconRoles),
@@ -155,10 +182,14 @@
     const root = document.documentElement;
     root.dataset.theme = resolvedTheme;
     root.dataset.density = activeDensity;
+    if (borderTone) root.dataset.dodoUiBorderTone = borderTone;
+    else delete root.dataset.dodoUiBorderTone;
     root.style.colorScheme = resolvedTheme;
     return () => {
       if (root.dataset.theme === resolvedTheme) delete root.dataset.theme;
       if (root.dataset.density === activeDensity) delete root.dataset.density;
+      if (borderTone && root.dataset.dodoUiBorderTone === borderTone)
+        delete root.dataset.dodoUiBorderTone;
       if (root.style.colorScheme === resolvedTheme) root.style.colorScheme = '';
     };
   });
@@ -221,6 +252,7 @@
   class={classes}
   data-theme={resolvedTheme}
   data-density={activeDensity}
+  data-dodo-ui-border-tone={borderTone}
   style={mergedStyle || undefined}
 >
   {@render children?.()}

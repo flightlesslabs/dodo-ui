@@ -9,6 +9,7 @@
     | 'inherit'
     | 'current'
     | 'primary'
+    | 'secondary'
     | 'neutral'
     | 'success'
     | 'warning'
@@ -74,6 +75,7 @@
 
   const colorMap: Record<string, string> = {
     primary: 'var(--dodo-ui-color-primary-solid)',
+    secondary: 'var(--dodo-ui-color-secondary-solid)',
     neutral: 'var(--dodo-ui-color-neutral-solid)',
     success: 'var(--dodo-ui-color-success-solid)',
     warning: 'var(--dodo-ui-color-warning-solid)',

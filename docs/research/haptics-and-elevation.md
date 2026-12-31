@@ -113,9 +113,16 @@ Or component-scoped internal vars (`--_btn-shadow-rest/hover/active`) mapped fro
 - Ensure focus ring remains visible (shadow is not a focus indicator).
 - Dark mode shadows need separate tuning (often lower opacity / different blur).
 
+## Decisions locked (later implementation)
+
+- **Scope/API:** Provider-only for v1 (no Button feedback prop). Global `DodoProvider` sets app default; nested local `DodoProvider` overrides a subtree. Nearest provider wins (same pattern as theme/density).
+- **Architecture:** No store/event bus for interactions. Use **Dodo context for policy** + **small feedback utility for side effects** + **component triggers at interaction point** (press/click/keyboard action). No hover feedback.
+- **Defaults/safety:** Default off. Trigger only after explicit user interaction. Silent no-op when unsupported. Respect user settings/accessibility; no meaning conveyed only by haptics/sound.
+- **Platform notes:** Web Vibration API support is limited/inconsistent (especially iOS/Safari); sound has gesture/autoplay constraints. Haptics first candidate, sound later.
+
 ## Open questions (later)
 - Do we want elevation tokens globally or per-component first?
 - Should "raised on hover" be default for Button, or opt-in variant/prop?
 - Should search/input use shadow elevation on focus-within by default?
-- Do we want a shared `feedback` provider API for haptics/sound, or keep it app-level?
+- Exact feedback config shape (`feedback={{ haptics: 'off' | 'on' }}` vs boolean) and event types (`press` only vs `press/success/error`).
 - Browser support threshold for making squircle a documented feature (vs experimental).

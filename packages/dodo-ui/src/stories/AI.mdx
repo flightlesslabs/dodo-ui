@@ -1,12 +1,12 @@
-import { Meta } from '@storybook/addon-docs/blocks';
+﻿import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="AI / Reference" />
 
-# Dodo UI â€” AI Reference
+# Dodo UI AI Reference
 
 Compact reference for AI/tools generating code with Dodo UI.
 
-> Source of truth in repo: `docs/ai/component-manifest.json` (keep in sync with types/docs).
+> Source of truth in repo: `docs/ai/component-manifest.json` (keep in sync with types/docs). Generated: `packages/dodo-ui/public/llms.txt` and `llms-full.txt` (`pnpm gen:ai-docs`, check: `pnpm gen:ai-docs:check`).
 
 ## Package
 
@@ -23,7 +23,7 @@ pnpm add @flightlesslabs/dodo-ui
 ```
 
 ```html
-<script>
+<script lang="ts">
   import { DodoProvider, DodoPreview, Button, Link, Icon } from '@flightlesslabs/dodo-ui';
 </script>
 ```
@@ -31,14 +31,12 @@ pnpm add @flightlesslabs/dodo-ui
 ## App setup
 
 ```html
-<script>
+<script lang="ts">
   import { DodoProvider } from '@flightlesslabs/dodo-ui';
   let { children } = $props();
 </script>
 
-<DodoProvider global theme="light">
-  {@render children()}
-</DodoProvider>
+<DodoProvider global theme="auto" density="normal"> {@render children()} </DodoProvider>
 ```
 
 ## DodoProvider (key props)
@@ -46,24 +44,28 @@ pnpm add @flightlesslabs/dodo-ui
 - `global`: boolean (default `false`)
 - `theme`: `light | dark | auto` (bindable)
 - `defaultTheme`: `light | dark | auto`
-- `density`: `comfortable | compact`
+- `density`: `compact | normal | comfortable`
+- `borderTone`: `soft | strong`
+- `iconStyle`: icon style for role icons
 - `overrides`: friendly token overrides
 - `tokens`: raw `--dodo-ui-*` overrides
 
 ## Button
 
 ```html
-<Button variant="solid" color="primary">Save</Button>
-<Button variant="soft" color="primary" border borderColor="neutral">Neutral border</Button>
-<Button loading>Loading</Button>
-<Button href="https://example.com">Open link</Button>
-<Button>
-  {#snippet prefix()}<Icon name="ph:paper-plane-right" />{/snippet}
-  Send
-</Button>
+<button variant="solid" color="primary">Save</button>
+<button variant="soft" color="primary" border borderColor="neutral">Neutral border</button>
+<button loading aria-label="Saving">Saving</button>
+<button href="https://example.com">Open link</button>
+<button>{#snippet prefix()}<Icon role="add" />{/snippet} Create</button>
 ```
 
-Main props: `variant`, `color`, `size`, `radius`, `shadow`, `highlight`, `border`, `borderTone`, `borderStyle`, `borderWidth`, `borderColor`, `loading`, `fullWidth`, `disabled`, `href`, `prefix`, `suffix`.
+Main props: `variant`, `color`, `size`, `radius`, `cornerShape`, `shadow`, `highlight`, `border`, `borderColor`, `loading`, `fullWidth`, `disabled`, `href`, `type`, `class`, `style`, `ref`, `prefix`, `suffix`.
+
+Notes:
+
+- Native button/anchor attributes pass through.
+- Border width/tone is global/provider-controlled (`--dodo-ui-control-border-width`, `DodoProvider borderTone`).
 
 ## Link
 
@@ -77,8 +79,8 @@ Main props: `color`, `underline`, `size`, `external`, `loading`, `disabled`, `hr
 ## DodoPreview
 
 ```html
-<DodoPreview theme="dark">
-  <Button color="primary">Button</Button>
+<DodoPreview theme="dark" label="Dark">
+  <button color="primary">Button</button>
 </DodoPreview>
 ```
 
@@ -95,3 +97,11 @@ Don't:
 - Don't use Bits UI types directly.
 - Don't hardcode random colors/spacing when tokens exist.
 - Don't wrap every story with provider when global preview/root provider exists.
+
+## Links
+
+- [Components index](?path=/docs/docs-components--docs)
+- <a href="/llms.txt" target="_blank" rel="noreferrer">llms.txt</a>
+- <a href="/llms-full.txt" target="_blank" rel="noreferrer">llms-full.txt</a>
+
+

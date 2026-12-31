@@ -32,6 +32,50 @@
 .sbdocs.sbdocs-content {
   max-width: 1100px;
   color: var(--dodo-docs-text);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.sbdocs .sbdocs-content p,
+.sbdocs .sbdocs-content li,
+.sbdocs .sbdocs-content td,
+.sbdocs .sbdocs-content th {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.sbdocs .sbdocs-content h1 {
+  font-size: 2.25rem;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.sbdocs .sbdocs-content h2 {
+  font-size: 1.6rem;
+  line-height: 1.3;
+}
+
+.sbdocs .sbdocs-content h3 {
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.sbdocs .docblock-source pre,
+.sbdocs pre.prismjs {
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+}
+
+.sbdocs code:not(pre code) {
+  font-size: 0.9em;
+}
+
+.sbdocs .docblock-argstable td,
+.sbdocs .docblock-argstable th,
+.sbdocs .docblock-argstable span,
+.sbdocs .docblock-argstable p {
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .sbdocs h1,
@@ -152,7 +196,6 @@
   background: transparent;
 }
 
-
 /* Dark mode: args table / controls / code / preview blocks */
 [data-theme='dark'] .sbdocs .docblock-argstable,
 [data-theme='dark'] .sbdocs .docblock-argstable tbody > tr > *,
@@ -243,7 +286,6 @@
   box-shadow: none !important;
 }
 
-
 /* Dark mode: inline code */
 [data-theme='dark'] .sbdocs code:not(pre code) {
   background: #1f2430 !important;
@@ -259,34 +301,50 @@
 [data-theme='dark'] .sbdocs .token.comment,
 [data-theme='dark'] .sbdocs .token.prolog,
 [data-theme='dark'] .sbdocs .token.doctype,
-[data-theme='dark'] .sbdocs .token.cdata { color: #8b93a1 !important; }
-[data-theme='dark'] .sbdocs .token.punctuation { color: #c3cad7 !important; }
+[data-theme='dark'] .sbdocs .token.cdata {
+  color: #8b93a1 !important;
+}
+[data-theme='dark'] .sbdocs .token.punctuation {
+  color: #c3cad7 !important;
+}
 [data-theme='dark'] .sbdocs .token.property,
 [data-theme='dark'] .sbdocs .token.tag,
 [data-theme='dark'] .sbdocs .token.boolean,
 [data-theme='dark'] .sbdocs .token.number,
 [data-theme='dark'] .sbdocs .token.constant,
 [data-theme='dark'] .sbdocs .token.symbol,
-[data-theme='dark'] .sbdocs .token.deleted { color: #f29b8f !important; }
+[data-theme='dark'] .sbdocs .token.deleted {
+  color: #f29b8f !important;
+}
 [data-theme='dark'] .sbdocs .token.selector,
 [data-theme='dark'] .sbdocs .token.attr-name,
 [data-theme='dark'] .sbdocs .token.string,
 [data-theme='dark'] .sbdocs .token.char,
 [data-theme='dark'] .sbdocs .token.builtin,
-[data-theme='dark'] .sbdocs .token.inserted { color: #9fd3a6 !important; }
+[data-theme='dark'] .sbdocs .token.inserted {
+  color: #9fd3a6 !important;
+}
 [data-theme='dark'] .sbdocs .token.operator,
 [data-theme='dark'] .sbdocs .token.entity,
 [data-theme='dark'] .sbdocs .token.url,
 [data-theme='dark'] .sbdocs .language-css .token.string,
-[data-theme='dark'] .sbdocs .style .token.string { color: #d7dce6 !important; }
+[data-theme='dark'] .sbdocs .style .token.string {
+  color: #d7dce6 !important;
+}
 [data-theme='dark'] .sbdocs .token.atrule,
 [data-theme='dark'] .sbdocs .token.attr-value,
-[data-theme='dark'] .sbdocs .token.keyword { color: #8db2ff !important; }
+[data-theme='dark'] .sbdocs .token.keyword {
+  color: #8db2ff !important;
+}
 [data-theme='dark'] .sbdocs .token.function,
-[data-theme='dark'] .sbdocs .token.class-name { color: #f0c674 !important; }
+[data-theme='dark'] .sbdocs .token.class-name {
+  color: #f0c674 !important;
+}
 [data-theme='dark'] .sbdocs .token.regex,
 [data-theme='dark'] .sbdocs .token.important,
-[data-theme='dark'] .sbdocs .token.variable { color: #e6b3a2 !important; }
+[data-theme='dark'] .sbdocs .token.variable {
+  color: #e6b3a2 !important;
+}
 
 /* Dark mode: boolean toggle control in args table */
 [data-theme='dark'] .sbdocs .docblock-argstable label,
@@ -347,7 +405,10 @@
   border-radius: 999px !important;
   padding: 2px 8px !important;
   opacity: 0.45;
-  transition: background-color 120ms ease, color 120ms ease, opacity 120ms ease;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    opacity 120ms ease;
 }
 .sbdocs .docblock-argstable label:has(input[role='switch']:checked) span:last-child,
 .sbdocs .docblock-argstable label:has(input[type='checkbox']:checked) span:last-child,
@@ -374,10 +435,26 @@
   background: #1a2235 !important;
   border-color: #5f7fe6 !important;
 }
-[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[role='switch']:checked) span:last-child,
-[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[type='checkbox']:checked) span:last-child,
-[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[role='switch']:not(:checked)) span:first-of-type,
-[data-theme='dark'] .sbdocs .docblock-argstable label:has(input[type='checkbox']:not(:checked)) span:first-of-type {
+[data-theme='dark']
+  .sbdocs
+  .docblock-argstable
+  label:has(input[role='switch']:checked)
+  span:last-child,
+[data-theme='dark']
+  .sbdocs
+  .docblock-argstable
+  label:has(input[type='checkbox']:checked)
+  span:last-child,
+[data-theme='dark']
+  .sbdocs
+  .docblock-argstable
+  label:has(input[role='switch']:not(:checked))
+  span:first-of-type,
+[data-theme='dark']
+  .sbdocs
+  .docblock-argstable
+  label:has(input[type='checkbox']:not(:checked))
+  span:first-of-type {
   color: #ffffff !important;
   background: #3e63dd !important;
 }
@@ -387,10 +464,26 @@
 [data-theme='light'] .sbdocs .docblock-argstable label:has(input[type='checkbox']) {
   background: #f3f4f6 !important;
 }
-[data-theme='light'] .sbdocs .docblock-argstable label:has(input[role='switch']:checked) span:last-child,
-[data-theme='light'] .sbdocs .docblock-argstable label:has(input[type='checkbox']:checked) span:last-child,
-[data-theme='light'] .sbdocs .docblock-argstable label:has(input[role='switch']:not(:checked)) span:first-of-type,
-[data-theme='light'] .sbdocs .docblock-argstable label:has(input[type='checkbox']:not(:checked)) span:first-of-type {
+[data-theme='light']
+  .sbdocs
+  .docblock-argstable
+  label:has(input[role='switch']:checked)
+  span:last-child,
+[data-theme='light']
+  .sbdocs
+  .docblock-argstable
+  label:has(input[type='checkbox']:checked)
+  span:last-child,
+[data-theme='light']
+  .sbdocs
+  .docblock-argstable
+  label:has(input[role='switch']:not(:checked))
+  span:first-of-type,
+[data-theme='light']
+  .sbdocs
+  .docblock-argstable
+  label:has(input[type='checkbox']:not(:checked))
+  span:first-of-type {
   color: #ffffff !important;
   background: #1f66d1 !important;
 }

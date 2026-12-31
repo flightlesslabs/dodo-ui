@@ -1,9 +1,7 @@
 <script lang="ts" module>
   export type {
+    ButtonBorder,
     ButtonBorderColor,
-    ButtonBorderStyle,
-    ButtonBorderTone,
-    ButtonBorderWidth,
     ButtonColor,
     ButtonCornerShape,
     ButtonHighlight,
@@ -29,14 +27,11 @@
     variant = 'solid',
     color = 'primary',
     size = 'md',
-    radius = 'md',
+    radius,
     cornerShape,
     shadow = 'none',
     highlight = 'none',
     border = false,
-    borderTone = 'soft',
-    borderStyle = 'solid',
-    borderWidth = 'thin',
     borderColor = 'role',
     loading = false,
     fullWidth = false,
@@ -47,15 +42,31 @@
     style: styleProp = undefined,
     ref = $bindable(null),
     ...restProps
-  }: ButtonProps & { style?: string } = $props();
+  }: ButtonProps = $props();
 
   const isDisabled = $derived(disabled || loading);
-  const forwardedProps = $derived(restProps as unknown as Record<string, unknown>);
+  const hasBorder = $derived(border === true || border === 'solid' || border === 'dashed');
+  const borderStyle = $derived(border === 'dashed' ? 'dashed' : 'solid');
+  const forwardedProps = $derived.by(() => {
+    const rest = { ...(restProps as unknown as Record<string, unknown>) };
+    delete rest.onclick;
+    return rest;
+  });
   const mergedStyle = $derived(
     [cornerShape ? `--dodo-ui-corner-shape: ${cornerShape}` : undefined, styleProp]
       .filter(Boolean)
       .join('; ') || undefined,
   );
+
+  function handleClick(event: MouseEvent) {
+    if (isDisabled) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    const onclick = (restProps as unknown as { onclick?: (event: MouseEvent) => void }).onclick;
+    onclick?.(event);
+  }
 
   const classes = $derived(
     cn(
@@ -63,14 +74,12 @@
       `variant--${variant}`,
       `color--${color}`,
       `size--${size}`,
-      `radius--${radius}`,
+      radius && `radius--${radius}`,
       `shadow--${shadow}`,
       `highlight--${highlight}`,
-      `border-tone--${borderTone}`,
-      `border-style--${borderStyle}`,
-      `border-width--${borderWidth}`,
+      hasBorder && 'has-border',
+      hasBorder && `border-style--${borderStyle}`,
       `border-color--${borderColor}`,
-      border && 'has-border',
       loading && 'is-loading',
       fullWidth && 'full-width',
       className,
@@ -89,6 +98,7 @@
     data-loading={loading ? 'true' : undefined}
     tabindex={isDisabled ? -1 : undefined}
     {...forwardedProps}
+    onclick={handleClick}
   >
     {#if loading}
       <span class="dodo-ui-Button__spinner" aria-hidden="true">
@@ -113,6 +123,7 @@
     aria-busy={loading || undefined}
     data-loading={loading ? 'true' : undefined}
     {...forwardedProps}
+    onclick={handleClick}
   >
     {#if loading}
       <span class="dodo-ui-Button__spinner" aria-hidden="true">

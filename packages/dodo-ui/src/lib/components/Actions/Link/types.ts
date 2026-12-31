@@ -1,7 +1,8 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 
-export type LinkColor = 'primary' | 'neutral' | 'success' | 'warning' | 'danger' | 'info';
+export type LinkColor =
+  'primary' | 'secondary' | 'neutral' | 'success' | 'warning' | 'danger' | 'info';
 export type LinkUnderline = 'none' | 'hover' | 'always';
 export type LinkSize = 'sm' | 'md' | 'lg' | 'inherit';
 

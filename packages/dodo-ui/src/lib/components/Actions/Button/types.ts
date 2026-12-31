@@ -2,15 +2,14 @@ import type { Snippet } from 'svelte';
 import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 
 export type ButtonVariant = 'solid' | 'soft' | 'ghost' | 'surface';
-export type ButtonColor = 'primary' | 'neutral' | 'success' | 'warning' | 'danger' | 'info';
+export type ButtonColor =
+  'primary' | 'secondary' | 'neutral' | 'success' | 'warning' | 'danger' | 'info';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 export type ButtonRadius = 'none' | 'sm' | 'md' | 'lg' | 'full';
 export type ButtonCornerShape = 'round' | 'squircle';
 export type ButtonShadow = 'none' | 'sm' | 'md' | 'lg';
 export type ButtonHighlight = 'none' | 'subtle' | 'strong';
-export type ButtonBorderTone = 'soft' | 'strong';
-export type ButtonBorderStyle = 'solid' | 'dashed' | 'dotted' | 'double';
-export type ButtonBorderWidth = 'thin' | 'md' | 'thick';
+export type ButtonBorder = boolean | 'solid' | 'dashed';
 export type ButtonBorderColor = 'role' | 'neutral';
 
 type CommonProps = {
@@ -26,7 +25,7 @@ type CommonProps = {
   color?: ButtonColor;
   /** Size. */
   size?: ButtonSize;
-  /** Corner radius. */
+  /** Corner radius. When omitted, radius follows the button size. */
   radius?: ButtonRadius;
   /** Corner shape (progressive enhancement; falls back to normal round corners). */
   cornerShape?: ButtonCornerShape;
@@ -34,14 +33,8 @@ type CommonProps = {
   shadow?: ButtonShadow;
   /** Inner highlight/reflection. */
   highlight?: ButtonHighlight;
-  /** Enable border. */
-  border?: boolean;
-  /** Border tone/strength. */
-  borderTone?: ButtonBorderTone;
-  /** Border line style. */
-  borderStyle?: ButtonBorderStyle;
-  /** Border width. */
-  borderWidth?: ButtonBorderWidth;
+  /** Border. `true`/`"solid"` enables a solid border; `"dashed"` enables a dashed border. */
+  border?: ButtonBorder;
   /** Border color source. Use neutral to keep border gray regardless of color role. */
   borderColor?: ButtonBorderColor;
   /** Show loading state and block interaction. */
@@ -50,6 +43,8 @@ type CommonProps = {
   fullWidth?: boolean;
   /** Custom class name. */
   class?: string;
+  /** Inline styles (merged with internal corner-shape style when `cornerShape` is set). */
+  style?: string;
   /** Bindable element reference. */
   ref?: HTMLElement | null;
 };

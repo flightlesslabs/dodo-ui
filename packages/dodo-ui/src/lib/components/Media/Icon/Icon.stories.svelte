@@ -9,12 +9,35 @@
   const description = `
 Icon renders semantic role-based icons or direct Iconify icons in Dodo UI.
 
-Resolution priority: \`children\` > \`name\` > \`role\`. Role icons use the DodoProvider icon role map and bundled Phosphor data (offline). The \`name\` prop supports Iconify icon names like \`ph:heart\`.
+## When to use
+- Show a semantic UI icon (search, close, status, spinner)
+- Render a specific Iconify icon by name
 
+## Import
 \`\`\`ts
 import { Icon } from '@flightlesslabs/dodo-ui';
 import type { IconProps, IconRoleName, IconSize, IconColor } from '@flightlesslabs/dodo-ui';
 \`\`\`
+
+## Basic usage
+\`\`\`html
+<Icon role="search" />
+<Icon name="ph:heart" />
+<Icon role="loading" spin label="Loading" />
+\`\`\`
+
+## Behavior / accessibility
+- Resolution priority: \`children\` > \`name\` > \`role\`.
+- Role icons use the DodoProvider icon role map and bundled Phosphor data (offline).
+- Decorative by default (no \`label\` => hidden). Provide \`label\` for meaningful icons.
+
+## Theming
+- Size/color can use Dodo tokens via props.
+- Role icon style can be controlled by \`DodoProvider iconStyle\`.
+
+## Related
+- [Button](?path=/docs/components-actions-button--docs)
+- [DodoProvider](?path=/docs/components-layout-dodoprovider--docs)
 `;
 
   const { Story } = defineMeta({
@@ -76,7 +99,7 @@ import type { IconProps, IconRoleName, IconSize, IconColor } from '@flightlessla
           category: 'Appearance',
           type: {
             summary:
-              "'inherit' | 'current' | 'primary' | 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'text' | 'muted'",
+              "'inherit' | 'current' | 'primary' | 'secondary' | 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'text' | 'muted'",
           },
         },
       },
@@ -117,18 +140,23 @@ import type { IconProps, IconRoleName, IconSize, IconColor } from '@flightlessla
   <Icon {...args} />
 {/snippet}
 
-
 <Story name="Playground" args={{}} {template} />
 
-<Story name="Common Roles"
+<Story
+  name="Common Roles"
   parameters={{
-    docs: { source: { code: `<Icon role="add" />
+    docs: {
+      source: {
+        code: `<Icon role="add" />
 <Icon role="close" />
 <Icon role="search" />
 <Icon role="loading" spin />
-<Icon role="check" />` } },
+<Icon role="check" />`,
+      },
+    },
   }}
-  asChild>
+  asChild
+>
   <StoryRow gap={16} color="var(--dodo-ui-color-text)">
     <Icon role="add" label="Add" />
     <Icon role="close" label="Close" />
@@ -142,13 +170,19 @@ import type { IconProps, IconRoleName, IconSize, IconColor } from '@flightlessla
   </StoryRow>
 </Story>
 
-<Story name="Sizes"
+<Story
+  name="Sizes"
   parameters={{
-    docs: { source: { code: `<Icon role="search" size="sm" />
+    docs: {
+      source: {
+        code: `<Icon role="search" size="sm" />
 <Icon role="search" size="md" />
-<Icon role="search" size="lg" />` } },
+<Icon role="search" size="lg" />`,
+      },
+    },
   }}
-  asChild>
+  asChild
+>
   <StoryRow gap={16} align="end" color="var(--dodo-ui-color-text)">
     <Icon role="search" size="sm" label="Small" />
     <Icon role="search" size="md" label="Medium" />
@@ -159,15 +193,22 @@ import type { IconProps, IconRoleName, IconSize, IconColor } from '@flightlessla
   </StoryRow>
 </Story>
 
-<Story name="Semantic Colors"
+<Story
+  name="Semantic Colors"
   parameters={{
-    docs: { source: { code: `<Icon role="info" color="primary" />
+    docs: {
+      source: {
+        code: `<Icon role="info" color="primary" />
 <Icon role="check" color="success" />
-<Icon role="danger" color="danger" />` } },
+<Icon role="danger" color="danger" />`,
+      },
+    },
   }}
-  asChild>
+  asChild
+>
   <StoryRow gap={16}>
     <Icon role="info" color="primary" size="md" label="Primary" />
+    <Icon role="info" color="secondary" size="md" label="Secondary" />
     <Icon role="info" color="neutral" size="md" label="Neutral" />
     <Icon role="check" color="success" size="md" label="Success" />
     <Icon role="warning" color="warning" size="md" label="Warning" />
@@ -175,4 +216,3 @@ import type { IconProps, IconRoleName, IconSize, IconColor } from '@flightlessla
     <Icon role="info" color="info" size="md" label="Info" />
   </StoryRow>
 </Story>
-

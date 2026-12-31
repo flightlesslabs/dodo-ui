@@ -19,7 +19,7 @@ export interface DodoThemeStore {
 function createDodoThemeStore(): DodoThemeStore {
   let theme = $state<DodoThemeMode>('auto');
   let resolvedTheme = $state<DodoResolvedTheme>('light');
-  let density = $state<DodoDensity>('comfortable');
+  let density = $state<DodoDensity>('normal');
   let iconStyle = $state<DodoIconStyle>('line');
 
   return {

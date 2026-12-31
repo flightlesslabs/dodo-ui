@@ -7,14 +7,37 @@
   type LinkStoryProps = ComponentProps<typeof Link>;
 
   const description = `
-Link is an anchor-first component in Dodo UI. It uses Bits UI Button behavior internally but exposes a Dodo-owned API.
+Anchor-first link component for Dodo UI. Uses Bits UI behavior internally but exposes a Dodo-owned API.
 
-When \`href\` is provided it renders as an anchor. Without \`href\` it can act as a button-style action while keeping link styling.
+## When to use
+- Navigate to another page/URL (anchor mode with \`href\`)
+- Perform a lightweight action with link styling (button mode without \`href\`)
 
+## Import
 \`\`\`ts
 import { Link } from '@flightlesslabs/dodo-ui';
 import type { LinkProps, LinkColor, LinkUnderline, LinkSize } from '@flightlesslabs/dodo-ui';
 \`\`\`
+
+## Basic usage
+\`\`\`html
+<Link href="https://example.com">Open docs</Link>
+<Link href="https://example.com" external>External site</Link>
+<Link onclick={() => doSomething()}>Action</Link>
+\`\`\`
+
+## Behavior / accessibility
+- \`href\` renders an anchor; without \`href\` renders a button.
+- \`external\` opens in a new tab and adds safe \`rel\` defaults.
+- \`loading\` and \`disabled\` block interaction.
+- Native anchor/button attributes pass through.
+
+## Theming
+- Uses Dodo tokens (\`--dodo-ui-*\`) and semantic color roles.
+
+## Related
+- [Button](?path=/docs/components-actions-button--docs)
+- [DodoProvider](?path=/docs/components-layout-dodoprovider--docs)
 `;
 
   const { Story } = defineMeta({
@@ -51,11 +74,14 @@ import type { LinkProps, LinkColor, LinkUnderline, LinkSize } from '@flightlessl
       // Appearance
       color: {
         control: { type: 'select' },
-        options: ['primary', 'neutral', 'success', 'warning', 'danger', 'info'],
+        options: ['primary', 'secondary', 'neutral', 'success', 'warning', 'danger', 'info'],
         description: 'Semantic link color.',
         table: {
           category: 'Appearance',
-          type: { summary: "'primary' | 'neutral' | 'success' | 'warning' | 'danger' | 'info'" },
+          type: {
+            summary:
+              "'primary' | 'secondary' | 'neutral' | 'success' | 'warning' | 'danger' | 'info'",
+          },
           defaultValue: { summary: 'primary' },
         },
       },
@@ -154,7 +180,6 @@ import type { LinkProps, LinkColor, LinkUnderline, LinkSize } from '@flightlessl
   <Link {...args}>Link</Link>
 {/snippet}
 
-
 <Story name="Playground" args={{}} {template} />
 
 <Story
@@ -177,7 +202,8 @@ import type { LinkProps, LinkColor, LinkUnderline, LinkSize } from '@flightlessl
   </StoryRow>
 </Story>
 
-<Story name="Semantic Colors"
+<Story
+  name="Semantic Colors"
   parameters={{
     docs: {
       source: {
@@ -190,9 +216,11 @@ import type { LinkProps, LinkColor, LinkUnderline, LinkSize } from '@flightlessl
       },
     },
   }}
-  asChild>
+  asChild
+>
   <StoryRow gap={16}>
     <Link href="https://example.com" color="primary">Primary</Link>
+    <Link href="https://example.com" color="secondary">Secondary</Link>
     <Link href="https://example.com" color="neutral">Neutral</Link>
     <Link href="https://example.com" color="success">Success</Link>
     <Link href="https://example.com" color="warning">Warning</Link>
@@ -201,7 +229,8 @@ import type { LinkProps, LinkColor, LinkUnderline, LinkSize } from '@flightlessl
   </StoryRow>
 </Story>
 
-<Story name="States"
+<Story
+  name="States"
   parameters={{
     docs: {
       source: {
@@ -211,11 +240,11 @@ import type { LinkProps, LinkColor, LinkUnderline, LinkSize } from '@flightlessl
       },
     },
   }}
-  asChild>
+  asChild
+>
   <StoryRow gap={16}>
     <Link href="https://example.com" loading>Loading</Link>
     <Link href="https://example.com" disabled>Disabled</Link>
     <Link disabled>Disabled action</Link>
   </StoryRow>
 </Story>
-

@@ -1,3 +1,5 @@
+> **Internal spec (dev notes).** Not user-facing docs. Source of truth for public API = code/types + Storybook stories + `docs/ai/component-manifest.json` (and generated `packages/dodo-ui/public/llms.txt`).
+
 # Component Spec Template
 
 ## Purpose

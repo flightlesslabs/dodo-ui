@@ -15,11 +15,11 @@ export type IconRoleValue = IconRoleName | IconRoleStyles;
 
 /** Built-in semantic icon roles used by Dodo UI components. */
 export const defaultIconRoles = {
-  close: { line: 'ph:x', solid: 'ph:x-bold' },
-  add: { line: 'ph:plus', solid: 'ph:plus-bold' },
-  minus: { line: 'ph:minus', solid: 'ph:minus-bold' },
-  check: { line: 'ph:check', solid: 'ph:check-bold' },
-  search: { line: 'ph:magnifying-glass', solid: 'ph:magnifying-glass-bold' },
+  close: { line: 'ph:x-bold', solid: 'ph:x-bold' },
+  add: { line: 'ph:plus-bold', solid: 'ph:plus-bold' },
+  minus: { line: 'ph:minus-bold', solid: 'ph:minus-bold' },
+  check: { line: 'ph:check-bold', solid: 'ph:check-bold' },
+  search: { line: 'ph:magnifying-glass-bold', solid: 'ph:magnifying-glass-bold' },
   'chevron-down': { line: 'ph:caret-down', solid: 'ph:caret-down-fill' },
   'chevron-up': { line: 'ph:caret-up', solid: 'ph:caret-up-fill' },
   'chevron-left': { line: 'ph:caret-left', solid: 'ph:caret-left-fill' },
@@ -31,7 +31,7 @@ export const defaultIconRoles = {
   calendar: { line: 'ph:calendar-blank', solid: 'ph:calendar-blank-fill' },
   clock: { line: 'ph:clock', solid: 'ph:clock-fill' },
   clear: { line: 'ph:x-circle', solid: 'ph:x-circle-fill' },
-  spinner: { line: 'ph:circle-notch', solid: 'ph:circle-notch-bold' },
+  spinner: { line: 'ph:spinner-gap-bold', solid: 'ph:spinner-gap-bold' },
 } as const satisfies Record<string, IconRoleValue>;
 
 export type IconRole = keyof typeof defaultIconRoles;

@@ -7,95 +7,235 @@
 - Primary color: Radix Indigo
 - Tokens: --dodo-ui-*
 - Theme modes: light|dark|auto
-- Densities: comfortable|compact
+- Densities: compact|normal|comfortable
 - Source manifest: docs/ai/component-manifest.json
 
 ## Setup
 
 ```svelte
-<script>
+<script lang="ts">
   import { DodoProvider } from '@flightlesslabs/dodo-ui';
   let { children } = $props();
 </script>
 
-<DodoProvider global theme="light">
+<DodoProvider global theme="auto" density="normal">
   {@render children()}
 </DodoProvider>
 ```
 
 ## Components
 
-### DodoProvider
+### DodoProvider (Layout / stable)
 Purpose: Theme/density/icon-role context provider. Global provider can sync store and root html attributes.
 Import: `import { DodoProvider } from '@flightlesslabs/dodo-ui';`
+When to use:
+- Wrap app root once (global) for theme/density/icon context
+- Create a local scoped theme/density/token override
 Props:
 - global: boolean (default false)
 - theme: 'light'|'dark'|'auto' (bindable)
 - defaultTheme: 'light'|'dark'|'auto'
-- density: 'comfortable'|'compact'
+- density: 'compact'|'normal'|'comfortable' (inherited; default normal at root)
+- borderTone: 'soft'|'strong' (inherited/soft)
+- iconStyle: 'line'|'solid'|'duotone'|'color' (inherited; default line)
+- iconRoles: partial role overrides (merged over parent/default)
+- overrides: DodoOverrides (friendly colors/radius/font + raw tokens)
+- tokens: CSS var overrides (--dodo-ui-*)
+- applyThemeToRoot: boolean (default true for global)
+Notes:
+- Global provider syncs dodoTheme store and can apply root data-theme/data-density/color-scheme.
+- Local providers inherit missing values from nearest parent DodoProvider.
+- If a local rootless provider omits theme/defaultTheme, it follows document root data-theme (interop/Storybook).
+- Border emphasis for components like Button is controlled by borderTone / --dodo-ui-control-border-width.
+Accessibility:
+- Sets color-scheme on root when global provider applies to root.
+Examples:
+- App root:
+```svelte
+<script lang="ts">
+  import { DodoProvider } from '@flightlesslabs/dodo-ui';
+  let { children } = $props();
+</script>
+
+<DodoProvider global theme="auto" density="normal">
+  {@render children()}
+</DodoProvider>
+```
+- Local dark scope:
+```svelte
+<DodoProvider theme="dark">
+  <Button variant="surface" border>Dark scoped</Button>
+</DodoProvider>
+```
+Related: DodoPreview, Button, Icon
+
+### DodoPreview (Layout / stable)
+Purpose: Local themed preview frame (uses DodoProvider).
+Import: `import { DodoPreview } from '@flightlesslabs/dodo-ui';`
+When to use:
+- Show light/dark or density previews in docs/examples
+- Scope a theme locally without making provider global
+Props:
+- theme: 'light'|'dark'|'auto' (dark)
+- density: 'compact'|'normal'|'comfortable' (normal)
+- padding: 'sm'|'md'|'lg' (md)
+- border: boolean (true)
+- label: string
 - iconStyle: IconStyle
 - iconRoles: partial role overrides
 - overrides: DodoOverrides
-- tokens: CSS var overrides
-- applyThemeToRoot: boolean (default true for global)
+- class: string
+Notes:
+- Built on DodoProvider (local scope).
+- Use DodoProvider global for app root.
+Examples:
+- Dark preview:
+```svelte
+<DodoPreview theme="dark" label="Dark">
+  <Button color="primary">Button</Button>
+</DodoPreview>
+```
+Related: DodoProvider
 
-### Button
+### Button (Actions / stable)
 Purpose: Action button / anchor button.
 Import: `import { Button } from '@flightlesslabs/dodo-ui';`
+When to use:
+- Trigger an action
+- Navigate when href is provided (anchor mode)
 Props:
 - variant: solid|soft|ghost|surface (solid)
-- color: primary|neutral|success|warning|danger|info (primary)
+- color: primary|secondary|neutral|success|warning|danger|info (primary)
 - size: sm|md|lg (md)
-- radius: none|sm|md|lg|full (md)
+- radius: none|sm|md|lg|full (default follows size)
+- cornerShape: round|squircle (round/progressive enhancement)
 - shadow: none|sm|md|lg (none)
 - highlight: none|subtle|strong (none)
-- border: boolean (false)
-- borderTone: soft|strong (soft)
-- borderStyle: solid|dashed|dotted|double (solid)
-- borderWidth: thin|md|thick (thin)
+- border: boolean|'solid'|'dashed' (false)
 - borderColor: role|neutral (role)
 - loading: boolean (false)
 - fullWidth: boolean (false)
-- disabled: boolean
+- disabled: boolean (false)
 - href: string (anchor mode)
-- prefix: snippet
-- suffix: snippet
+- type: 'button'|'submit'|'reset' (button)
+- class: string
+- style: string
+- ref: HTMLElement|null (bindable)
+- prefix: Snippet
+- suffix: Snippet
+- children: Snippet
+Notes:
+- Wraps Bits UI Button internally (no Bits UI type leakage).
+- Native button/anchor attributes pass through (id, aria-*, data-*, form, target, rel, etc.).
+- Border width is global token (--dodo-ui-control-border-width). Border emphasis is provider-controlled (DodoProvider borderTone / data-dodo-ui-border-tone).
+Accessibility:
+- loading sets aria-busy and blocks interaction; label remains visible.
+- Disabled/loading anchors are rendered non-navigable (no href/tabindex=-1/aria-disabled) and click is blocked.
+- For custom loading announcements pass aria-label (e.g. aria-label="Saving…").
+Examples:
+- Basic:
+```svelte
+<Button color="primary">Save</Button>
+```
+- With icon:
+```svelte
+<Button color="primary">
+  {#snippet prefix()}<Icon role="add" />{/snippet}
+  Create
+</Button>
+```
+- Loading:
+```svelte
+<Button loading aria-label="Saving">Saving</Button>
+```
+- Anchor mode:
+```svelte
+<Button href="/docs" variant="soft" color="neutral">Docs</Button>
+```
+Related: Link, Icon, DodoProvider
 
-### Link
+### Link (Actions / stable)
 Purpose: Anchor-first link; can act as button-style action when no href.
 Import: `import { Link } from '@flightlesslabs/dodo-ui';`
+When to use:
+- Navigate to a URL
+- Perform a lightweight action with link styling (no href)
 Props:
-- color: primary|neutral|success|warning|danger|info (primary)
+- color: primary|secondary|neutral|success|warning|danger|info (primary)
 - underline: none|hover|always (hover)
 - size: inherit|sm|md|lg (inherit)
 - external: boolean (false)
 - loading: boolean (false)
 - disabled: boolean (false)
 - href: string (anchor mode)
-- prefix: snippet
-- suffix: snippet
+- type: 'button'|'submit'|'reset' (button mode)
+- class: string
+- ref: HTMLElement|null (bindable)
+- prefix: Snippet
+- suffix: Snippet
+- children: Snippet
+Notes:
+- Anchor mode when href is present; button mode when omitted.
+- external adds target=_blank and safe rel defaults.
+- Native anchor/button attributes pass through.
+Accessibility:
+- Disabled/loading state blocks interaction.
+- Use meaningful link text; avoid icon-only links without label.
+Examples:
+- Basic:
+```svelte
+<Link href="https://example.com">Open docs</Link>
+```
+- External:
+```svelte
+<Link href="https://example.com" external>External</Link>
+```
+- Action (no href):
+```svelte
+<Link onclick={() => doSomething()}>Run action</Link>
+```
+Related: Button, DodoProvider
 
-### DodoPreview
-Purpose: Local themed preview frame (uses DodoProvider).
-Import: `import { DodoPreview } from '@flightlesslabs/dodo-ui';`
-Props:
-- theme: light|dark|auto (dark)
-- density: comfortable|compact (comfortable)
-- padding: sm|md|lg (md)
-- border: boolean (true)
-- label: string
-
-### Icon
+### Icon (Media / stable)
 Purpose: Icon component. Uses bundled role icons or Iconify name.
 Import: `import { Icon } from '@flightlesslabs/dodo-ui';`
+When to use:
+- Render semantic UI icons (role)
+- Render a specific Iconify icon (name)
 Props:
 - name: Iconify name, e.g. ph:paper-plane-right
-- role: semantic role name (e.g. check, spinner)
-- color: primary|neutral|success|warning|danger|info|text|muted|inherit|current
-- size: sm|md|lg|inherit
+- role: semantic role name (e.g. add, close, search, spinner, check, info, warning, danger)
+- size: 'sm'|'md'|'lg'|'inherit' (inherit)
+- color: inherit|current|primary|secondary|neutral|success|warning|danger|info|text|muted (inherit)
+- spin: boolean (false)
+- label: string (accessible label; omit for decorative icon)
+- class: string
+- children: Snippet (custom SVG/content, highest priority)
+Notes:
+- Resolution priority: children > name > role.
+- Role icons use DodoProvider iconRoles/iconStyle and bundled Phosphor data (offline).
+- name uses Iconify (e.g. ph:*).
+Accessibility:
+- No label => decorative (aria-hidden).
+- Provide label when icon conveys meaning.
+Examples:
+- Role icon:
+```svelte
+<Icon role="search" />
+```
+- Named icon:
+```svelte
+<Icon name="ph:heart" />
+```
+- Loading spinner:
+```svelte
+<Icon role="spinner" spin label="Loading" />
+```
+Related: Button, DodoProvider
 
 ## Rules
 - Use Dodo components and --dodo-ui-* tokens.
 - Do not use Bits UI types directly.
 - Use DodoProvider global at app root when global theme control is needed.
 - For local dark/light demos use DodoPreview.
+- Prefer overrides/tokens over ad-hoc CSS when customizing theme.

@@ -5,6 +5,7 @@ export { default as DodoProvider } from './components/Layout/DodoProvider/DodoPr
 export type {
   DodoProviderProps,
   DodoTokenOverrides,
+  DodoBorderTone,
 } from './components/Layout/DodoProvider/DodoProvider.svelte';
 
 export { default as DodoPreview } from './components/Layout/DodoPreview/DodoPreview.svelte';
@@ -42,9 +43,7 @@ export type {
   ButtonCornerShape,
   ButtonShadow,
   ButtonHighlight,
-  ButtonBorderTone,
-  ButtonBorderStyle,
-  ButtonBorderWidth,
+  ButtonBorder,
   ButtonBorderColor,
 } from './components/Actions/Button/types.js';
 

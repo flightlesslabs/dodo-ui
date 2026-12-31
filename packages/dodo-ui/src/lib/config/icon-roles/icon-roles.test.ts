@@ -3,7 +3,7 @@ import { defaultIconRoles, resolveIconRole } from './icon-roles.js';
 
 describe('resolveIconRole', () => {
   it('resolves a line icon by default', () => {
-    expect(resolveIconRole('close', defaultIconRoles, 'line')).toBe('ph:x');
+    expect(resolveIconRole('close', defaultIconRoles, 'line')).toBe('ph:x-bold');
   });
 
   it('resolves requested style when available', () => {

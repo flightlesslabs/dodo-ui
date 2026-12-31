@@ -5,7 +5,7 @@ describe('dodoTheme store', () => {
   it('has expected defaults', () => {
     expect(dodoTheme.theme).toBe('auto');
     expect(dodoTheme.resolvedTheme).toBe('light');
-    expect(dodoTheme.density).toBe('comfortable');
+    expect(dodoTheme.density).toBe('normal');
     expect(dodoTheme.iconStyle).toBe('line');
   });
 

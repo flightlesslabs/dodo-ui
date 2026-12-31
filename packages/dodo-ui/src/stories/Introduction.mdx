@@ -1,4 +1,4 @@
-import { Meta } from '@storybook/addon-docs/blocks';
+﻿import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="Docs / Introduction" />
 
@@ -45,7 +45,7 @@ Dodo UI provides a small, consistent foundation: predictable props, semantic tok
   let { children } = $props();
 </script>
 
-<DodoProvider global theme="light">
+<DodoProvider global theme="auto">
   {@render children()}
 
   <Button color="primary">
@@ -55,14 +55,15 @@ Dodo UI provides a small, consistent foundation: predictable props, semantic tok
 </DodoProvider>
 ```
 
-## What's in this docs site
+## Docs
 
-- **Getting Started** - install and app setup
-- **Theming** - theme, density, overrides, tokens
-- **Tokens** - design token system
-- **Components** - props, examples, and playgrounds
-- **AI / Reference** - compact machine-friendly reference
+- [Getting Started](?path=/docs/docs-getting-started--docs) - install and app setup
+- [Theming](?path=/docs/docs-theming--docs) - theme, density, overrides, tokens
+- [Components](?path=/docs/docs-components--docs) - component docs and copyable examples
+- [AI / Reference](?path=/docs/ai-reference--docs) - compact machine-friendly reference
 
 <div className="dodo-callout">
-  <strong>Tip:</strong> Use tokens and provider overrides for consistency, and keep custom styling scoped when possible.
+  <strong>Tip:</strong> Use tokens and provider overrides for consistency, and keep custom styling
+  scoped when possible.
 </div>
+

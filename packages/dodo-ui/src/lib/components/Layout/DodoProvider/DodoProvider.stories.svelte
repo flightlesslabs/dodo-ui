@@ -8,14 +8,34 @@
   type DodoProviderStoryProps = ComponentProps<typeof DodoProvider>;
 
   const description = `
-DodoProvider is the root styling/context provider for Dodo UI. It provides theme, density, icon role configuration, and token overrides to descendant components.
+Root styling/context provider for Dodo UI (theme, density, icon roles, token overrides).
 
-Use a local provider to scope a theme/density. Use \`global\` on the app root provider to sync the Dodo theme store and (by default) apply theme/density to \`document.documentElement\`.
+## When to use
+- Wrap your app once with a global provider
+- Create a local scoped theme/density/token override for a section
 
+## Import
 \`\`\`ts
 import { DodoProvider } from '@flightlesslabs/dodo-ui';
 import type { DodoProviderProps, DodoTokenOverrides } from '@flightlesslabs/dodo-ui';
 \`\`\`
+
+## Basic usage
+\`\`\`html
+<DodoProvider global theme="auto" density="normal">
+  {@render children()}
+</DodoProvider>
+\`\`\`
+
+## Behavior notes
+- \`global\` provider syncs the Dodo theme store and (by default) applies root \`data-theme\` / \`data-density\`.
+- Local providers inherit missing values from the nearest parent DodoProvider.
+- \`borderTone\` controls border emphasis for components like Button (soft/strong).
+
+## Related
+- [Theming](?path=/docs/docs-theming--docs)
+- [DodoPreview](?path=/docs/components-layout-dodopreview--docs)
+- [Button](?path=/docs/components-actions-button--docs)
 `;
 
   const { Story } = defineMeta({
@@ -77,19 +97,30 @@ import type { DodoProviderProps, DodoTokenOverrides } from '@flightlesslabs/dodo
       // Layout
       density: {
         control: { type: 'select' },
-        options: ['comfortable', 'compact'],
+        options: ['compact', 'normal', 'comfortable'],
         description: 'Density mode for the scoped UI. Inherits nearest provider when omitted.',
         table: {
           category: 'Layout',
-          type: { summary: "'comfortable' | 'compact'" },
-          defaultValue: { summary: 'comfortable (inherited)' },
+          type: { summary: "'compact' | 'normal' | 'comfortable'" },
+          defaultValue: { summary: 'normal (inherited)' },
+        },
+      },
+      borderTone: {
+        control: { type: 'select' },
+        options: [undefined, 'soft', 'strong'],
+        description:
+          'Border emphasis for components that support borders (e.g. Button). Inherits nearest provider when omitted.',
+        table: {
+          category: 'Layout',
+          type: { summary: "'soft' | 'strong'" },
+          defaultValue: { summary: 'soft (inherited)' },
         },
       },
 
       // Icons
       iconStyle: {
         control: { type: 'select' },
-        options: ['line', 'fill', 'duotone', 'bold', 'thin'],
+        options: ['line', 'solid', 'duotone', 'color'],
         description: 'Preferred icon style for role-based icons.',
         table: {
           category: 'Icons',
@@ -140,7 +171,7 @@ import type { DodoProviderProps, DodoTokenOverrides } from '@flightlesslabs/dodo
     },
     args: {
       theme: 'light',
-      density: 'comfortable',
+      density: 'normal',
     },
   });
 </script>
@@ -158,7 +189,7 @@ import type { DodoProviderProps, DodoTokenOverrides } from '@flightlesslabs/dodo
   </DodoProvider>
 {/snippet}
 
-<Story name="Playground" args={{ theme: 'light', density: 'comfortable' }} {template} />
+<Story name="Playground" args={{ theme: 'light', density: 'normal' }} {template} />
 
 <Story name="Dark Scope" asChild>
   <DodoProvider theme="dark">
@@ -201,9 +232,23 @@ import type { DodoProviderProps, DodoTokenOverrides } from '@flightlesslabs/dodo
   </DodoProvider>
 </Story>
 
+<Story name="Border Tone (Strong)" asChild>
+  <DodoProvider theme="light" borderTone="strong">
+    <div
+      style="padding: 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; background: var(--dodo-ui-color-bg); color: var(--dodo-ui-color-text);"
+    >
+      <Button variant="surface" color="neutral" border>Surface</Button>
+      <Button variant="soft" color="primary" border>Soft primary</Button>
+      <Button variant="ghost" color="secondary" border>Ghost secondary</Button>
+      <Button variant="soft" color="danger" border borderColor="neutral">Neutral border</Button>
+      <span style="font: var(--dodo-ui-type-body-md);">Strong border tone</span>
+    </div>
+  </DodoProvider>
+</Story>
+
 <Story
   name="Dark"
-  args={{ theme: 'dark', density: 'comfortable' }}
+  args={{ theme: 'dark', density: 'normal' }}
   {template}
   parameters={{
     backgrounds: { default: 'dark' },

@@ -30,7 +30,8 @@ export type DodoColorScale =
       12: string;
     };
 
-export type DodoColorRole = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
+export type DodoColorRole =
+  'neutral' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info';
 
 export type DodoColorRoleInput =
   | DodoColorScale

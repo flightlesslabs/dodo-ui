@@ -1,11 +1,16 @@
-import type { Preview } from '@storybook/svelte-vite';
+﻿import type { Preview } from '@storybook/svelte-vite';
 import { addons } from 'storybook/preview-api';
 import '../src/lib/styles/index.scss';
 import './docs.css';
 
 function applyThemeGlobals(globals: Record<string, unknown> = {}) {
   const theme = globals.theme === 'dark' ? 'dark' : 'light';
-  const density = globals.density === 'compact' ? 'compact' : 'comfortable';
+  const density =
+    globals.density === 'compact'
+      ? 'compact'
+      : globals.density === 'comfortable'
+        ? 'comfortable'
+        : 'normal';
 
   document.documentElement.dataset.theme = theme;
   document.documentElement.dataset.density = density;
@@ -28,12 +33,13 @@ const preview: Preview = {
     density: {
       name: 'Density',
       description: 'Dodo UI density',
-      defaultValue: 'comfortable',
+      defaultValue: 'normal',
       toolbar: {
         icon: 'unfold',
         items: [
-          { value: 'comfortable', title: 'Comfortable' },
           { value: 'compact', title: 'Compact' },
+          { value: 'normal', title: 'Normal' },
+          { value: 'comfortable', title: 'Comfortable' },
         ],
         dynamicTitle: true,
       },
@@ -41,16 +47,21 @@ const preview: Preview = {
   },
   initialGlobals: {
     theme: 'light',
-    density: 'comfortable',
+    density: 'normal',
   },
   decorators: [
     (Story, context) => {
-      applyThemeGlobals(context.globals as Record<string, unknown>);
+      applyThemeGlobals((context.globals ?? {}) as Record<string, unknown>);
       return Story();
     },
   ],
   parameters: {
     layout: 'padded',
+    docs: {
+      source: {
+        language: 'html',
+      },
+    },
     backgrounds: {
       default: 'light',
       values: [
@@ -63,7 +74,7 @@ const preview: Preview = {
       storySort: {
         order: [
           'Docs',
-          ['Introduction', 'Getting Started', 'Theming', 'Tokens'],
+          ['Introduction', 'Getting Started', 'Theming', 'Components'],
           'Components',
           [
             'Layout',

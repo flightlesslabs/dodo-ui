@@ -14,6 +14,7 @@
     "storybook": "pnpm --filter @flightlesslabs/dodo-ui storybook",
     "build-storybook": "pnpm --filter @flightlesslabs/dodo-ui build-storybook",
     "gen:ai-docs": "node scripts/generate-ai-docs.mjs",
+    "gen:ai-docs:check": "node scripts/generate-ai-docs.mjs --check",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "pnpm build:packages && changeset publish"

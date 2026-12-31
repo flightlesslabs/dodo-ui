@@ -38,4 +38,5 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[?]` blocked/needs de
 - [ ] Future packages in monorepo (e.g. data grid).
 - [ ] Publish pipeline / npm release flow with Changesets.
 - [ ] Migration notes from v1 (optional).
-- [ ] (Parked research) Decide on elevation/shadow interaction tokens and optional haptic/sound feedback API (`docs/research/haptics-and-elevation.md`).
+- [ ] (Parked research) Decide on elevation/shadow interaction tokens (`docs/research/haptics-and-elevation.md`).
+- [x] (Parked/locked) Haptics/sound feedback API decisions locked for later: provider-only (global + nested local scope, nearest wins), no Button prop in v1, no store/event bus; context for policy + utility for side effect + component triggers on interaction; default off (`docs/research/haptics-and-elevation.md`).
